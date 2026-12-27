@@ -52,6 +52,12 @@ body.oy{height:100dvh;background:#300432;--m:#1d0120;--kg:min(59vw,106dvh);--ky:
 .tanitim dl div{display:flex;gap:4cqw;padding:1.5cqh 0 .8cqh;border-top:3px solid var(--m)}
 .tanitim dt{flex:none;width:21cqw;color:#7b4a8c}.tanitim dd{margin:0}
 
+/* Mağaza düğmeleri */
+.indir{display:grid;grid-template-columns:1fr 1.14fr;gap:2.4cqw;width:100%;margin:2cqh 0}
+.oy .indir a{display:flex;align-items:center;justify-content:center;gap:1.6cqw;min-height:44px;box-sizing:border-box;padding:3px 4px 1px;font:clamp(13px,min(4.1cqw,3.6cqh),21px)/1 Kalam;white-space:nowrap;color:var(--m);text-decoration:none;background:#fff;border:4px solid var(--m);border-radius:12px 10px 13px 9px;box-shadow:3px 4px 0 #1d012066;cursor:pointer;transition:translate .15s,background .15s}
+.indir svg{width:clamp(22px,6.6cqw,32px);aspect-ratio:1;flex:none;margin-top:-2px}
+.oy .indir a:hover{background:#f4ff36;translate:0 -2px}.oy .indir a:active{translate:2px 3px;box-shadow:none}
+
 /* Yeri hazır sayfalar */
 .bos .disk{background:none;border:5px dashed #bd9dff;box-shadow:none}.bos .disk::before,.bos .sahne{display:none}.bos .disk::after{background:none;border:4px dashed #bd9dff}
 .bos .disk b{position:absolute;left:0;right:0;top:9%;text-align:center;font:17cqmin/1 Marker;color:#bd9dff}
@@ -76,8 +82,10 @@ body.oy{--kg:86vw;--ky:51dvh}
 .yuz>.ust,.yuz>.alt{position:absolute;left:0;right:0;container-type:size}.yuz>.ust{top:0;height:49%}.yuz>.alt{top:49%;height:51%}
 .cep{inset:3cqh 3cqw 0}.disk{width:88cqh}
 .kutulu{--cik:-95% -50%}.kutu{left:12cqw;bottom:auto;top:50%;width:80cqh;translate:0 -50%;border-width:4px}.kutulu .disk{top:50%;left:calc(12cqw + 88cqh);width:76cqh}
-.tanitim{inset:4cqh 3cqw 5cqh;padding:4.5cqh 4.5cqw 1cqh}.oy .tanitim h2{font-size:min(7.4cqw,14cqh);margin-bottom:3cqh;padding:6px 11px 3px;border-width:4px}
+.tanitim{inset:4cqh 3cqw 5cqh;padding:4.5cqh 4.5cqw 1cqh}.oy .tanitim h2{font-size:min(7.4cqw,14cqh);margin-bottom:5.5cqh;padding:6px 11px 3px;border-width:4px}
 .tanitim p{font-size:clamp(13px,min(4.5cqw,8.6cqh),19px);line-height:1.22}.tanitim dl{display:none}
+/* Telefonda yalnız ikonlar, başlığın yanında */
+.indir{position:absolute;right:3.5cqw;top:2.5cqh;width:auto;display:flex;gap:8px;margin:0}.oy .indir a{font-size:0;gap:0;width:44px;height:44px;padding:0;border-width:3px}.indir svg{width:29px;margin:0}
 .bos .disk b{font-size:20cqh}
 .etiketler{gap:6px;padding:0 4px}.etiketler button{padding:14px 9px 5px;font-size:15px;border-width:4px}.oklar{gap:0}
 #pc{right:4vw;bottom:3.4dvh;width:min(46vw,18.4dvh)}.yer{height:7dvh}
