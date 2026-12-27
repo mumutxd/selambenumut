@@ -1,7 +1,7 @@
 // Bütün bölümler tek uzun sayfada alt alta. Her bölüm kendi dosyasında durur, burada sıralanır.
 const BOLUMLER=[ // ad, dosya
   ['giris','giris.html'],
-  ['posterler','islerim.html'],
+  ['posterler','islerim.html?v=2'],
   ['kimlik','kimlik.html'],
   ['video','video.html'],
   ['oyunlar','oyunlar.html'],
