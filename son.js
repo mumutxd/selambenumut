@@ -60,6 +60,21 @@ function davetOn(ms,k,x,y,H){
   for(let i=0;i<11;i++){ const z=t*.62+zar(i+3), v=z%1, no=Math.floor(z), a=zar(i*5+no)*Math.PI*2, r=H*(.68+zar(i+no*3)*.75); yildiz(x+Math.cos(a)*r,y+Math.sin(a)*r,Math.sin(v*Math.PI)*H*(.07+zar(i)*.085)*k,['#fff2ff','#f4ff36','#23edff','#ff9fd6'][i%4]) }
   const g=(t*.42)%1; if(g<.4){ const [gx,gy]=[[.02,-.09],[.19,-.17]][Math.floor(t*.42)%2]; yildiz(x+gx*H,y+gy*H,Math.sin(g/.4*Math.PI)*H*.1*k,'#fffaff',1.5) }
 }
+// ---- Eldiven: açılıştaki el yüze iki kez basar gibi yapar, yüz yaylanır. Fare yüze gelince çekilir.
+const elResim=new Image; elResim.src='assets/hand.png'
+const BASLAR=[.5,.95], TUR=2.7 // saniye: iki dokunuş ve bir turun süresi
+const basim=ms=>sakin.matches?0:Math.max(...BASLAR.map(b=>{ const q=((ms/1000)%TUR-b)/.34; return q>0&&q<1?Math.sin(q*Math.PI):0 }))
+let elKacti=0
+function elCiz(ms,k,x,y,H){
+  if(!elResim.complete) return
+  const t=sakin.matches?0:(ms/1000)%TUR, p=basim(ms), fare=(sx||sy)&&matchMedia('(hover:hover)').matches&&uzerinde(x,y,H); elKacti+=((fare?1:0)-elKacti)*.12
+  const ux=x+H*.27, uy=y+H*.33, geri=H*((1-p)*(.2+Math.sin(ms/420)*.02)+(1-k)*2.4+elKacti*2.4), a=.82, o=H*.88/600
+  for(const b of BASLAR){ const q=(t-b-.12)/.42; if(q<=0||q>=1||elKacti>.3) continue // basınca sıçrayan çizgiler
+    for(let i=0;i<7;i++){ const g=a+Math.PI+(i-3)*.62, r1=H*(.1+q*.2), r2=r1+H*.13*(1-q); for(const [w,f] of [[H*.055,MUR],[H*.028,i%2?'#23edff':'#ff6a4d']]){ c.beginPath(); c.moveTo(ux+Math.cos(g)*r1,uy+Math.sin(g)*r1); c.lineTo(ux+Math.cos(g)*r2,uy+Math.sin(g)*r2); KALEM(c,w*(1-q*.6),f); c.stroke() } } }
+  c.save(); c.translate(ux+Math.cos(a)*geri,uy+Math.sin(a)*geri); c.rotate(a); c.scale(o,o); c.translate(-22,-208); c.lineCap='butt'
+  for(const [w,f] of [[106,ACIK],[79,KOYU]]){ c.beginPath(); c.moveTo(514,289); c.lineTo(2600,289); c.lineWidth=w; c.strokeStyle=f; c.stroke() }
+  c.drawImage(elResim,0,0); c.restore()
+}
 function finalYuz(ms,t,x,y,H){
   const ac=t<YUTMA?yumusak(ara(t/.35,0,1)):yumusak(ara((YUTMA+.18-t)/.18,0,1)), sis=yumusak(ara((t-YUTMA)/(SISME-YUTMA),0,1)), tit=sis*sis*H*.035
   const b=1+ara(t/YUTMA,0,1)*.16+sis*.4+Math.sin(t*26)*.02*sis+Math.max(0,.12-(t-son.yut))*.9*(t<YUTMA+.2), k=H*1.15/512*b

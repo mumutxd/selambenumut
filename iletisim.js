@@ -30,3 +30,7 @@ $('.kart').onsubmit=async e=>{
   durum.textContent=ok?'E-posta uygulamanız açılıyor. Açılmazsa mesajınız kopyalandı, adrese yapıştırın.':'E-posta uygulamanız açılıyor. Açılmazsa yukarıdaki adrese yazın.'
 }
 mesaj.oninput=()=>$('#kutu').classList.remove('dolu')
+
+// Grafiti sayfaya gelince sıkılır, sayfa ekranda değilken parıltılar durur
+$('#grafiti').onclick=()=>window.gomulu?akis(1):location.assign('index.html#final')
+new IntersectionObserver(([e])=>{ document.documentElement.classList.toggle('goz',e.isIntersecting); if(e.isIntersecting) $('#grafiti').classList.add('geldi') },{threshold:.45}).observe($('#posta'))

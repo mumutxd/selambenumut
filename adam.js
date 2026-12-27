@@ -215,7 +215,7 @@ function ciz(ms){
   const o=Math.min(A.net||2,devicePixelRatio), W=Math.round(A.G*o), Yy=Math.round(A.Y*o); if(tv.width!==W||tv.height!==Yy){ tv.width=W; tv.height=Yy }
   c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,W,Yy); const g=pencere(B[0]), bende=A.s>.004||u.mod!=='yol'; if(g) g.yuzYok=bende; if(son?.dondu&&g) g.yuzYok=false
   dokun.style.touchAction=finalde()?'pan-y':''; dokun.classList.toggle('tikla',finalde()); dokun.style.display=A.engel||A.s<.3&&u.mod==='yol'?'none':'block'; if(A.engel) return
-  c.setTransform(o,0,0,o,0,0); c.lineCap=c.lineJoin='round'; gecisCiz(c,ms); if(!bende&&!son||!normal.complete) return
+  c.setTransform(o,0,0,o,0,0); c.globalAlpha=1; c.lineCap=c.lineJoin='round'; gecisCiz(c,ms); if(!bende&&!son||!YUZ['12']) return
   if(sonCiz(ms)) return
   const h=u.hedef, {H,b}=u, yol=u.mod==='yol'
   masaCiz(); const davet=ara((A.s-(B.length-1.4))/.36,0,1); if(davet) davetArka(ms,davet,u.x,u.y,H)
@@ -223,8 +223,9 @@ function ciz(ms){
   if(yol&&h.halat>.1&&u.uc[1]){ c.save(); c.globalAlpha=h.halat; const x=u.x+u.uc[1].x, y=u.y+u.uc[1].y; for(const [g2,r2] of [[7,'#1d0120'],[3,'#d6a564']]){ c.lineWidth=g2; c.strokeStyle=r2; c.beginPath(); c.moveTo(x-H*.35,y-H*1.5); c.quadraticCurveTo(x-H*.02,y-H*.4,x,y); c.lineTo(x+H*.1,y+H*1.75); c.stroke() } c.restore() }
   izler.unshift([u.x,u.y+A.s*A.Y]); izler.length=Math.min(izler.length,22)
   if(yol&&h.iz>.1) for(const n of [18,12,6]) if(izler[n]){ const x=izler[n][0]-u.x+n*H*.045, y=izler[n][1]-A.s*A.Y-u.y-n*H*.05; govde(ms,x,y,h.iz*(.42-n*.017)) }
-  const [kx,ky]=govde(ms,0,0,1)
-  if(davet) davetOn(ms,davet,u.x+kx*H,u.y+ky*H,H)
+  const bas=davet>.9&&elKacti<.3?basim(ms):0; c.save(); if(bas){ c.translate(u.x,u.y); c.rotate(-bas*.05); c.scale(1+bas*.06,1-bas*.1); c.translate(-u.x,-u.y) }
+  const [kx,ky]=govde(ms,0,0,1); c.restore()
+  if(davet){ davetOn(ms,davet,u.x+kx*H,u.y+ky*H,H); elCiz(ms,davet,u.x+kx*H,u.y+ky*H,H) }
   if(u.tepki?.ad==='kiz') kizgilCiz(kx,ky)
   if(u.gz&&!u.gozluk){ c.save(); c.translate(u.gz.x,u.gz.y); c.rotate(u.gz.r); c.scale(H*1.15/512,H*1.15/512); gozlukCiz(); c.restore() }
   const mx=u.x+kx*H*.6, my=ara(u.y+ky*H*.6,0,A.Y-H*.4), cap=H*(1.1+b*.6); dokun.style.transform=`translate(${mx}px,${my}px) scale(${cap/100})`; u.mx=mx; u.my=my; u.cap=cap
