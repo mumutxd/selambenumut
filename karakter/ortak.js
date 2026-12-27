@@ -3,6 +3,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 
 export const RENK = { mor:'#300432', murekkep:'#1d0120', limon:'#f4ff36', kagit:'#fff2ff', leylak:'#bd9dff', mavi:'#0566ff', camgobegi:'#03ecff' }
 export const sakin = matchMedia('(prefers-reduced-motion: reduce)')
+const kucuk=matchMedia('(pointer:coarse)').matches // telefonda kaplama yarıya iner, ekran kartı dolmasın
 export const clamp = (x,a=0,b=1) => Math.min(b,Math.max(a,x))
 // Yay: hedefe esneyerek gider. {x,v}
 export function yay(s,hedef,dt,sertlik=170,sonum=15){
@@ -31,8 +32,8 @@ export function metalCevre(cizer){
   }
   const t=g.fromScene(s,.03).texture; g.dispose(); return t
 }
-export function boya(doku,u,noktali=false,yuzey=null){
-  const m=new THREE.MeshStandardMaterial(yuzey?{map:doku,normalMap:yuzey,roughness:.24,metalness:.92,envMapIntensity:2.1}:{map:doku,roughness:.82,metalness:0})
+export function boya(doku,u,noktali=false,yuzey=null,tas=null){
+  const m=new THREE.MeshStandardMaterial(tas?{map:doku,normalMap:yuzey,normalScale:new THREE.Vector2(1,-1),roughness:tas.puruz,metalness:0,envMapIntensity:tas.yansima}:yuzey?{map:doku,normalMap:yuzey,roughness:.24,metalness:.92,envMapIntensity:2.1}:{map:doku,roughness:.82,metalness:0})
   m.onBeforeCompile=sh=>{
     verteks(sh,u)
     sh.uniforms.uKil=u.kil; sh.uniforms.uSil=u.sil
@@ -42,6 +43,9 @@ export function boya(doku,u,noktali=false,yuzey=null){
       if(abs(vYer.y-sinir)<.022) diffuseColor.rgb=vec3(.9,1.,.04);`)
     sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,vec3(.012,0.,.014),uSil);\n#include <opaque_fragment>')
     if(yuzey) sh.fragmentShader=sh.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(vYer.y<sinir){ metalnessFactor=0.; roughnessFactor=.82; }')
+    if(tas?.kor) sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`float kor=smoothstep(.1,.38,diffuseColor.r-diffuseColor.b)*step(sinir,vYer.y)*(1.-uSil);
+      outgoingLight+=vec3(1.,.42,.05)*kor*${tas.kor.toFixed(2)};
+#include <opaque_fragment>`) // altın ve kor kendi ışığını verir
     if(noktali) sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`
       vec2 kare=floor(gl_FragCoord.xy/2.);
       float gurultu=fract(52.9829189*fract(dot(kare,vec2(.06711056,.00583715))));
@@ -49,7 +53,7 @@ export function boya(doku,u,noktali=false,yuzey=null){
       outgoingLight=mix(vec3(.012,.001,.016),outgoingLight,smoothstep(gurultu*.075,gurultu*.075+.015,isik));
       #include <opaque_fragment>`)
   }
-  m.customProgramCacheKey=()=>'boya'+noktali+!!yuzey
+  m.customProgramCacheKey=()=>'boya'+noktali+!!yuzey+(tas?.kor||0)
   return m
 }
 export function kontur(u,renk=RENK.murekkep,kalin=.018){
@@ -69,7 +73,7 @@ async function hafifYukle(k){
   const y=await fetch(new URL('model/'+k.dosya+'.hafif',import.meta.url)); if(!y.ok) return null
   const b=await y.arrayBuffer(), n=new DataView(b).getUint32(0,true), d=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))), i0=4+n
   const [h,resim]=await Promise.all([new Response(new Blob([new Uint8Array(b,i0,d.gz)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(x=>new Uint8Array(x)),
-    createImageBitmap(new Blob([new Uint8Array(b,i0+d.gz)],{type:'image/webp'}),{colorSpaceConversion:'none'})])
+    createImageBitmap(new Blob([new Uint8Array(b,i0+d.gz)],{type:'image/webp'}),{colorSpaceConversion:'none',...(kucuk&&{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'})})])
   let o=0; const N=d.nokta
   const oku=(hedef,adet,ek,kac,nb,f)=>{ const m=(1<<8*nb)-1; let v=0; for(let i=0;i<adet;i++){ let z=0; for(let j=0;j<nb;j++) z|=h[o+j*adet+i]<<8*j; v=(v+(z&1?-(z+1>>1):z>>1))&m; hedef[i*kac+ek]=f?f(v):v } o+=adet*nb }
   const yer=new Float32Array(N*3), yon=new Float32Array(N*3), uv=new Float32Array(N*2), uc=new Uint32Array(d.ucgen*3), es=new Uint32Array(N)
@@ -92,7 +96,7 @@ async function asilYukle(k){
 }
 // Her modeli aynı boya getirir: tabanı y=0, en büyük ölçüsü 2 birim.
 export async function modelYukle(k){
-  const [{geo,doku,birlestir},yuzey]=await Promise.all([hafifYukle(k).then(x=>x||asilYukle(k)),k.metal&&new THREE.TextureLoader().loadAsync(new URL('model/'+k.metal,import.meta.url).href)]); await nefes()
+  const [{geo,doku,birlestir},yuzey]=await Promise.all([hafifYukle(k).then(x=>x||asilYukle(k)),(k.metal||k.heykel)&&new THREE.TextureLoader().loadAsync(new URL('model/'+(k.metal||k.dosya+'-yuzey.webp'),import.meta.url).href)]); await nefes()
   if(yuzey) yuzey.flipY=false
   geo.rotateY(k.don*Math.PI/180)
   geo.computeBoundingBox()
@@ -102,10 +106,10 @@ export async function modelYukle(k){
   doku.anisotropy=8
   return {...k,geo,dis,doku,yuzey,boy:o.y*s,en:o.x*s,derin:o.z*s}
 }
-export function figur(m,{noktali=false,konturRenk,kalin}={}){
-  const u={burul:{value:0},kil:{value:-1},sil:{value:0}}
+export function figur(m,{noktali=false,konturRenk,kalin,u}={}){
+  u??={burul:{value:0},kil:{value:-1},sil:{value:0}}
   const grup=new THREE.Group()
-  grup.add(new THREE.Mesh(m.geo,boya(m.doku,u,noktali,m.yuzey)))
+  grup.add(new THREE.Mesh(m.geo,boya(m.doku,u,noktali,m.yuzey,m.heykel)))
   if(kalin!==0) grup.add(new THREE.Mesh(m.dis,kontur(u,konturRenk,m.kontur??kalin)))
   grup.userData={u,m}
   return grup

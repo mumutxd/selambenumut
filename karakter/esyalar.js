@@ -83,6 +83,31 @@ export const ESYALAR={
       p.push([silindir(.085,.085,u,16),r,x-Math.sin(e)*u/2,.1+Math.cos(e)*u/2,z,0,0,e],[silindir(.05,.05,.02,12),KOYU,x-Math.sin(e)*u,.105+Math.cos(e)*u,z,0,0,e]))
     return esya(p)
   },
+  kaykay(){
+    // Duvara yaslanmış kaykay, altı bize dönük, yanında basket topu
+    const p=[], a=-.13, yer=(x,y)=>[-.2+x*Math.cos(a)-y*Math.sin(a),.03+x*Math.sin(a)+y*Math.cos(a)], koy=(g,r,x,y,z,rx=0,ry=0,rz=0)=>{ const [X,Y]=yer(x,y); p.push([g,r,X,Y,z,rx,ry,a+rz]) }
+    koy(new THREE.CapsuleGeometry(.235,1.36,8,24).scale(1,1,.13),MERCAN,0,.92,-.12)
+    koy(kutu(.473,.16,.064),HARDAL,0,.78,-.12); koy(kutu(.473,.1,.064),KAGIT,0,.98,-.12); koy(kutu(.473,.16,.064),MAVI,0,1.16,-.12)
+    for(const y of [.42,1.44]){ koy(kutu(.17,.2,.07),KAGIT,0,y,-.05); koy(silindir(.028,.028,.42,10),KOYU,0,y,.02,0,0,Math.PI/2); for(const s of [-1,1]) koy(silindir(.085,.085,.1,18),HARDAL,s*.2,y,.03,0,0,Math.PI/2) }
+    p.push([kure(.27,26,18),'#d98a4e',.34,.27,.12],[new THREE.TorusGeometry(.268,.011,6,40),KOYU,.34,.27,.12,.3,.5],[new THREE.TorusGeometry(.268,.011,6,40),KOYU,.34,.27,.12,1.5,.3])
+    return esya(p)
+  },
+  lav(){
+    // Lav lambası
+    const p=[[silindir(.17,.27,.36),HARDAL,0,.18],[silindir(.255,.17,.62),ERIK,0,.67],[silindir(.13,.255,.5),ERIK,0,1.23],[silindir(.07,.14,.2),HARDAL,0,1.57]]
+    for(const [x,y,r,b] of [[.02,.55,.13,1.25],[-.05,.86,.11,1],[.05,1.1,.08,1.2],[-.01,1.32,.05,1]]) p.push([kure(r),'#ff8fc4',x,y,.13,0,0,0,1,b,.9])
+    return esya(p)
+  },
+  atari(){
+    // Küçük oyun salonu makinesi
+    const s=.8, p=[[kutu(s,.62,.66),ERIK,0,.31],[kutu(s,.86,.44),ERIK,0,1.03,-.11],[kutu(s,.24,.62),MERCAN,0,1.52,-.02],[kutu(s-.1,.15,.02),HARDAL,0,1.52,.3],
+      [kutu(s-.08,.56,.03),KOYU,0,1.08,.12,-.12],[kutu(s-.2,.42,.03),MAVI,0,1.08,.14,-.12],[kutu(s,.07,.42),HARDAL,0,.67,.19,.16],
+      [silindir(.018,.018,.16,8),KAGIT,-.2,.77,.22],[kure(.05,12,8),MERCAN,-.2,.86,.22],[kutu(.2,.26,.02),KOYU,0,.3,.335],[kutu(.03,.09,.02),HARDAL,-.04,.34,.35],[kutu(.03,.09,.02),HARDAL,.04,.34,.35]]
+    for(const [x,r] of [[.06,HARDAL],[.17,KAGIT],[.28,YESIL]]) p.push([silindir(.038,.038,.05,12),r==HARDAL?MERCAN:r,x,.715,.22,.16])
+    // Ekrandaki uzaylı
+    ;['01010','11111','10101','11111','01010'].forEach((q,j)=>[...q].forEach((v,i)=>{ if(+v) p.push([kutu(.05,.05,.02),KAGIT,(i-2)*.052,1.19-j*.052,.155-(2-j)*.006,-.12]) }))
+    return esya(p)
+  },
   karton(){
     return esya([[kutu(1,.72,.8),AHSAP,0,.36],[kutu(.16,.725,.81),HARDAL,0,.36],[kutu(.72,.5,.6),'#a97a50',-.08,.97,0,0,.14],[kutu(.12,.505,.61),KAGIT,-.08,.97,0,0,.14]])
   },

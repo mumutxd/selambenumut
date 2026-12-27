@@ -39,3 +39,12 @@
 .raflar .controls #kapat{font-size:17px;padding:12px 11px 9px}
 }
 @media(max-height:530px) and (min-aspect-ratio:1/1){#sahnealt{grid-auto-flow:column;justify-content:center;align-items:center}#bilgi h1{font-size:34px}}
+/* Dioramada yakın bakış: geniş ekranda yazı köşeye çekilir, sahne bütün ekrana yayılır */
+#bilgi>*{transition:opacity .3s}
+@media(min-aspect-ratio:1/1){
+#sahnealt{transition:width .5s cubic-bezier(.3,.8,.3,1)}
+#sahnealt.yakin{width:100%}
+#bilgi.yakin{left:5vw;right:auto;width:27vw;overflow:hidden;pointer-events:none;padding-top:1dvh}
+#bilgi.yakin>:not(.ust){display:none}
+#bilgi.yakin h1{font-size:clamp(30px,3.4vw,52px)}
+}
