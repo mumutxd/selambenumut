@@ -23,8 +23,16 @@ function verteks(sh,u){
     .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=burul(objectNormal,position.y);')
     .replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=burul(transformed,position.y); vYer=position;')
 }
-export function boya(doku,u,noktali=false){
-  const m=new THREE.MeshStandardMaterial({map:doku,roughness:.82,metalness:0})
+// Metal karakterler (kayıtta metal:'yüzey haritası') bu küçük stüdyoyu yansıtır: solda sıcak altın, sağda mavi, üstte beyaz ışık
+export function metalCevre(cizer){
+  const s=new THREE.Scene(), g=new THREE.PMREMGenerator(cizer); s.background=new THREE.Color('#1a0d24')
+  for(const [renk,guc,w,h,x,y,z] of [['#ffb45e',9,3,7,-6,1,3],['#4aa3ff',9,3,7,6,1,2],['#ffffff',8,7,3,0,7,2],['#fff2ff',5,1,5,-1.6,2,8],['#ffffff',5,.7,5,2.6,2,8],['#b77dff',4,10,2,0,-5,3]]){
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(renk).multiplyScalar(guc),side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m)
+  }
+  const t=g.fromScene(s,.03).texture; g.dispose(); return t
+}
+export function boya(doku,u,noktali=false,yuzey=null){
+  const m=new THREE.MeshStandardMaterial(yuzey?{map:doku,normalMap:yuzey,roughness:.24,metalness:.92,envMapIntensity:2.1}:{map:doku,roughness:.82,metalness:0})
   m.onBeforeCompile=sh=>{
     verteks(sh,u)
     sh.uniforms.uKil=u.kil; sh.uniforms.uSil=u.sil
@@ -33,6 +41,7 @@ export function boya(doku,u,noktali=false){
       if(vYer.y<sinir) diffuseColor.rgb=vec3(.60,.43,.86);
       if(abs(vYer.y-sinir)<.022) diffuseColor.rgb=vec3(.9,1.,.04);`)
     sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,vec3(.012,0.,.014),uSil);\n#include <opaque_fragment>')
+    if(yuzey) sh.fragmentShader=sh.fragmentShader.replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nif(vYer.y<sinir){ metalnessFactor=0.; roughnessFactor=.82; }')
     if(noktali) sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',`
       vec2 kare=floor(gl_FragCoord.xy/2.);
       float gurultu=fract(52.9829189*fract(dot(kare,vec2(.06711056,.00583715))));
@@ -40,7 +49,7 @@ export function boya(doku,u,noktali=false){
       outgoingLight=mix(vec3(.012,.001,.016),outgoingLight,smoothstep(gurultu*.075,gurultu*.075+.015,isik));
       #include <opaque_fragment>`)
   }
-  m.customProgramCacheKey=()=>'boya'+noktali
+  m.customProgramCacheKey=()=>'boya'+noktali+!!yuzey
   return m
 }
 export function kontur(u,renk=RENK.murekkep,kalin=.018){
@@ -83,20 +92,21 @@ async function asilYukle(k){
 }
 // Her modeli aynı boya getirir: tabanı y=0, en büyük ölçüsü 2 birim.
 export async function modelYukle(k){
-  const {geo,doku,birlestir}=await hafifYukle(k)||await asilYukle(k); await nefes()
+  const [{geo,doku,birlestir},yuzey]=await Promise.all([hafifYukle(k).then(x=>x||asilYukle(k)),k.metal&&new THREE.TextureLoader().loadAsync(new URL('model/'+k.metal,import.meta.url).href)]); await nefes()
+  if(yuzey) yuzey.flipY=false
   geo.rotateY(k.don*Math.PI/180)
   geo.computeBoundingBox()
   const b=geo.boundingBox, o=b.getSize(new THREE.Vector3()), s=2/Math.max(o.x,o.y,o.z*.85)
   geo.translate(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2).scale(s,s,s)
   await nefes(); const dis=birlestir(geo); dis.computeVertexNormals(); await nefes()
   doku.anisotropy=8
-  return {...k,geo,dis,doku,boy:o.y*s,en:o.x*s,derin:o.z*s}
+  return {...k,geo,dis,doku,yuzey,boy:o.y*s,en:o.x*s,derin:o.z*s}
 }
 export function figur(m,{noktali=false,konturRenk,kalin}={}){
   const u={burul:{value:0},kil:{value:-1},sil:{value:0}}
   const grup=new THREE.Group()
-  grup.add(new THREE.Mesh(m.geo,boya(m.doku,u,noktali)))
-  if(kalin!==0) grup.add(new THREE.Mesh(m.dis,kontur(u,konturRenk,kalin)))
+  grup.add(new THREE.Mesh(m.geo,boya(m.doku,u,noktali,m.yuzey)))
+  if(kalin!==0) grup.add(new THREE.Mesh(m.dis,kontur(u,konturRenk,m.kontur??kalin)))
   grup.userData={u,m}
   return grup
 }

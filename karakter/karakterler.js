@@ -2,8 +2,14 @@
 // kimlik: adres çubuğunda görünen kısa ad   dosya: model/ içindeki .glb adı
 // don: modeli öne çevirmek için derece      renk: kutunun zemini
 // Üçgen sayısı, kaplama boyutu ve renk paleti modelden okunur, elle yazılmaz.
+// metal: yüzey haritası dosyası, verilirse model metal gibi yansır   kontur: çizgi kalınlığı (ince uçlu modelde küçült)
 // araclar ve yil boş bırakılırsa görünmez. ornek:true olan metinler temsilîdir.
 export const KARAKTERLER = [
+  { kimlik:'uzayli', dosya:'uzayli', ad:'Tüketici', don:0, renk:'#ff8a3c', metal:'uzayli-yuzey.webp', kontur:.007, araclar:'Blender',
+    kim:'Yıldızları söndüren uzaylı avcı',
+    hikaye:'Geldiği dünyada yiyecek hiçbir şey kalmamıştı, çünkü hepsini o yemişti. Şimdi yıldızdan yıldıza gider, bir gezegenin en güçlü canlısını bulur ve yalnız onu avlar. Yediği her avın kemiği sırtında yeni bir diken olur. Sırtında yer azaldı. Son iniş izi Dünya’nın yakınında görüldü.',
+    kisilik:'Sabırlı, sessiz, hiç doymayan',
+    fikir:'Yüzü yok, çünkü avına bakmaz, onu duyar. Yere uzanan bıçak kollar ve öne düşen omuzlar durduğu yerde bile atlayacakmış gibi gösterir. Sırttaki dikenler av sayısıdır. Koyu metal kabuğun kenarlarındaki altın, yediği yıldızlardan kalan ışık.' },
   { kimlik:'kraken', dosya:'boss-kraken', ad:'Kraken', don:0, renk:'#83deff', ornek:true,
     kim:'Zincirini koparan liman bekçisi',
     hikaye:'Limanı korusun diye onu iskeleye zincirlediler. Yıllar geçti, gemiler başka limana taşındı, kimse gelip zinciri çözmedi. Bir gece iskeleyi de peşine takıp açığa yüzdü.',

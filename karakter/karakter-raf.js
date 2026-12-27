@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { RENK, modelYukle, nefes, figur, yay, clamp, sakin } from './ortak.js'
+import { RENK, modelYukle, metalCevre, nefes, figur, yay, clamp, sakin } from './ortak.js'
 import { KARAKTERLER } from './karakterler.js'
 import { ESYALAR } from './esyalar.js'
 const bul=s=>document.querySelector(s), tuval=bul('#tuval')
@@ -70,10 +70,12 @@ function kart(m){
   g.restore(); g.fillStyle='#300432'; g.fillRect(0,0,600,232)
   g.save(); g.translate(300,142); g.rotate(-.05); g.fillStyle='#f4ff36'; g.textAlign='center'; g.textBaseline='middle'
   const satir=m.ad.split(' ')
-  satir.forEach((s,i)=>{ let p=satir.length>1?80:116; do g.font=(--p)+'px Marker,Kalam'; while(g.measureText(s).width>510); g.fillText(s,0,(i-(satir.length-1)/2)*76) })
+  satir.forEach((s,i)=>{ let p=satir.length>1?80:116; do g.font=(--p)+'px Marker,Kalam'; while(g.measureText(s).width>510); const y=(i-(satir.length-1)/2)*84-(satir.length>1?9:0), en=g.measureText(s).width; g.fillText(s,0,y)
+    ;[...s].forEach((h,j)=>{ if(!'iİ'.includes(h)) return; g.beginPath(); g.arc(-en/2+g.measureText(s.slice(0,j)).width+g.measureText(h).width/2+p*.03,y-p*.47,p*.065,0,7); g.fill() }) }) // Marker'da İ noktası yok
   g.restore(); g.fillStyle='#4a0f56'; g.beginPath(); g.roundRect(245,20,110,28,14); g.fill()
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t
 }
+let cevre
 function urunKur(m,i){
   const g=new THREE.Group(), y=yuva(i); g.position.set(y.x,y.y,0); raflar.add(g)
   kutu(EN+.05,BOY+.03,.03,mur,0,BOY/2,-.42,g)
@@ -84,7 +86,7 @@ function urunKur(m,i){
   const kenar=new THREE.LineSegments(new THREE.EdgesGeometry(saydam.geometry),new THREE.LineBasicMaterial({color:'#fff'})); kenar.renderOrder=3; kenar.raycast=()=>{}; ic.add(kenar)
   const parlak=new THREE.Shape([[-.5,-.62],[-.34,-.62],[.02,.62],[-.14,.62]].map(p=>new THREE.Vector2(...p)))
   const pa=new THREE.Mesh(new THREE.ShapeGeometry(parlak),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.24,depthWrite:false})); pa.position.z=kd/2+.004; pa.renderOrder=3; ic.add(pa)
-  const f=figur(m,{kalin:.022}); sahne.add(f)
+  const f=figur(m,{kalin:.022}); sahne.add(f); if(m.yuzey) f.children[0].material.envMap=cevre??=metalCevre(cizer)
   return {g,kapak,f,m,yuva:y,cik:{x:0,v:0},egX:{x:0,v:0},egY:{x:0,v:0},bur:{x:0,v:0},aci:0,hiz:0}
 }
 
@@ -157,6 +159,7 @@ function paletCikar(m){
 }
 function bilgiYaz(m){
   for(const k of ['ad','kim','hikaye','kisilik','fikir']){ const e=bul('#'+k); e.textContent=m[k]||''; if(e.previousElementSibling?.tagName==='H2') e.hidden=e.previousElementSibling.hidden=!m[k] }
+  bul('#ad').replaceChildren(...m.ad.split(/([iİ])/).map(h=>{ if(!/^[iİ]$/.test(h)) return h; const s=document.createElement('span'); s.className='noktali'; s.textContent=h; return s }))
   bul('#palet').replaceChildren(...(m.palet??=paletCikar(m)).map(r=>{ const li=document.createElement('li'); li.style.background=r; li.title=r; li.setAttribute('aria-label',r); return li }))
   bul('#teknik').textContent=[m.geo.index.count/3,].map(n=>n.toLocaleString('tr-TR')+' üçgen')[0]+', '+m.doku.image.width+' piksel kaplama'+(m.araclar?'. '+m.araclar:'')+(m.yil?', '+m.yil:'')
   bul('#ornek').hidden=!m.ornek
@@ -267,7 +270,7 @@ Promise.all([Promise.all(KARAKTERLER.map(model)),yazi('Marker','../assets/marker
   bul('#liste').replaceChildren(...KARAKTERLER.map((k,i)=>{ const li=document.createElement('li'), b=document.createElement('button'); b.textContent=k.ad+' kutusunu aç'; b.onclick=()=>git(i); b.onfocus=()=>{ if(b.matches(':focus-visible')){ uzeri=i; if(enCok>.01) rafaGit(raflar.userData.sol+yuva(i).x); uyan() } }; b.onblur=()=>{ uzeri=-1; uyan() }; li.append(b); return li }))
   // Ekran kartına parça parça gönder: tek seferde gidince sayfa donuyordu
   boyutla(); try{ await cizer.compileAsync(sahne,kamera) }catch{}
-  const dokular=new Set; sahne.traverse(o=>{ for(const x of [o.material].flat()) if(x?.map) dokular.add(x.map) }); for(const d of dokular){ await sakinken(); cizer.initTexture(d) }
+  const dokular=new Set; sahne.traverse(o=>{ for(const x of [o.material].flat()) for(const t of [x?.map,x?.normalMap]) if(t) dokular.add(t) }); for(const d of dokular){ await sakinken(); cizer.initTexture(d) }
   const agir=urunler.map(u=>u.f); for(const f of agir) f.visible=false
   for(const f of agir){ await sakinken(); f.visible=true; cizer.render(sahne,kamera) }
   bul('#durum').textContent=''
