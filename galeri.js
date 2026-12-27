@@ -41,7 +41,11 @@ function texture(index){
   if(item.file){
     const img=new Image()
     textures.set(index,img)
-    img.onload=render
+    img.onload=()=>{ // kıvrılırken her kare çizilir, küçük kopya akıcı tutar
+      const k=document.createElement('canvas');k.width=720;k.height=Math.round(720*img.height/img.width)
+      const c=k.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(img,0,0,k.width,k.height)
+      textures.set(index,k);render()
+    }
     img.src='assets/posterler/'+item.file
     return img
   }
