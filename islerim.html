@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posterler — Umut Seçkin</title>
+<link rel="icon" href="assets/normal.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="galeri.css">
+<script src="bolum.js"></script>
+</head>
+<body class="works">
+<header>
+<a href="./index.html"><img src="assets/normal.webp" alt="">← Ana sayfa</a>
+<nav aria-label="İşlerim"><a href="#posterler">Posterler</a><a href="kimlik.html"><span class="uzun">Kurumsal&nbsp;</span>Kimlik</a><a href="video.html">Video<span class="uzun">&nbsp;Kurgu</span></a><a href="oyunlar.html">Oyunlar</a><a href="karakterler.html">Karakter<span class="kisa">ler</span></a><a href="iletisim.html">İletişim</a></nav>
+</header>
+<section id="posterler" aria-label="Poster kütüphanesi">
+<h1>Posterler</h1>
+<div id="track" tabindex="0" role="region" aria-roledescription="döngüsel galeri" aria-label="Posterler. Yön tuşlarıyla gez, Enter ile büyüt."></div>
+<div class="controls">
+<button id="prev" aria-label="Önceki poster">←</button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="Sonraki poster">→</button>
+</div>
+<p id="caption"></p>
+</section>
+<dialog aria-label="Poster önizlemesi"><button aria-label="Kapat">×</button><div id="large"></div></dialog>
+<div id="grain" aria-hidden="true"></div>
+<script src="posterler.js"></script>
+<script src="galeri.js"></script>
+</body>
+</html>

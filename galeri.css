@@ -1,0 +1,59 @@
+.works [hidden]{display:none!important}
+.works header{width:91vw;height:12dvh;min-height:58px;padding:0}
+.works nav{display:flex;gap:clamp(16px,3vw,46px)}
+.works a{color:#fcefff;font-size:clamp(16px,1.55vw,24px)}
+.works a:hover{color:#20ecff}
+.works a[aria-current]{color:#f4ff36;text-decoration:underline wavy;text-underline-offset:7px;text-decoration-thickness:2px}
+#posterler{text-align:center;overflow:hidden;--card:min(36dvh,25vw);--paper:#fff3e6}
+#posterler h1{font-size:clamp(35px,8dvh,90px);line-height:1.26;rotate:-4deg;position:relative;z-index:1;pointer-events:none}
+#track{height:62dvh;position:relative;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;outline-offset:-5px;perspective:calc(var(--card)*4.8);perspective-origin:50% 48%}
+#track:focus-visible{outline:2px dashed #23edff}
+#track:active,#track:active *{cursor:grabbing}
+.slot{position:absolute;top:47%;left:50%;width:var(--card);aspect-ratio:2/3;transform-origin:center;will-change:transform;cursor:pointer;touch-action:pan-y pinch-zoom;box-shadow:0 14px 22px -10px #0d0018a8}
+.slot.current{cursor:zoom-in}
+.poster{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.poster img{width:100%;height:100%;min-height:0;object-fit:contain}
+.placeholder{background:var(--tint);color:#300432;font:clamp(42px,calc(var(--card)*.41),190px)/1 Marker;position:relative}
+.placeholder::before,.placeholder::after{content:"";position:absolute;inset:5% 7%;background:linear-gradient(currentColor,currentColor) left top/7% 2px,linear-gradient(currentColor,currentColor) left top/2px 5%,linear-gradient(currentColor,currentColor) right bottom/7% 2px,linear-gradient(currentColor,currentColor) right bottom/2px 5%;background-repeat:no-repeat;opacity:.46}
+.placeholder::after{transform:scaleX(-1)}
+.controls{display:flex;align-items:center;justify-content:center;gap:20px}
+.controls button,dialog button{font:30px/1 Arial;color:#f4ff36;width:50px;height:46px;cursor:pointer}
+.controls button:hover,dialog button:hover{color:#23edff;scale:1.15}
+.controls output{min-width:78px;font:24px Marker}
+#caption{font:18px/1.25 Kalam;margin:4px auto 20px;color:#e6cce9}
+dialog{border:0;background:transparent;padding:0;overflow:visible;--card:min(56dvh,84vw)}
+dialog::backdrop{background:#17001bf5}
+dialog button{position:fixed;right:2vw;top:1vh;font-size:42px}
+#large{width:var(--card);height:calc(var(--card)*1.5);animation:enter .24s both}
+#large:has(img){width:90vw;height:84dvh}
+@media(max-aspect-ratio:1/1){
+#posterler{--card:min(36dvh,59vw)}
+#posterler h1{font-size:clamp(40px,11vw,72px);margin-top:3vh}
+#track{height:clamp(48dvh,112vw,61dvh)}
+.works header{width:93vw}
+.works header a{gap:4px}
+}
+@media(max-height:530px){
+#posterler{--card:min(28dvh,32vw)}
+#posterler h1{font-size:30px}
+#track{height:51dvh}
+#caption{font-size:15px}
+.controls button{height:34px}
+}
+#track{perspective:none}
+.slot{top:50%;aspect-ratio:1/1.68;box-shadow:none}
+.slot canvas{position:static;display:block;width:100%;height:100%;pointer-events:none}
+#posterler{--card:min(35dvh,31vw)}
+@media(max-aspect-ratio:1/1){#posterler{--card:min(34dvh,60vw)}}
+@media(max-height:530px){#posterler{--card:min(28dvh,32vw)}}
+@media(max-width:700px){
+.works nav{gap:clamp(5px,1.7vw,16px)}
+.works nav a{font-size:clamp(11px,3.4vw,18px);white-space:nowrap}
+.works nav .kisa{display:none}
+.works header>a{font-size:0}
+.works header>a img{width:40px}
+}
+
+.works header nav a{gap:0;white-space:nowrap}
+@media(min-width:701px){.works nav{gap:clamp(14px,2vw,46px)}}
+@media(max-width:1240px){.works nav .uzun{display:none}}

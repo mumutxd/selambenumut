@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umut Seçkin</title>
+<link rel="icon" href="assets/normal.webp">
+<style>
+body{margin:0;height:100dvh;overflow:hidden;background:#300432;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* Işınlar yüze doğru toplanır */
+.isin{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;background:repeating-conic-gradient(#3c0a40 0 9deg,#300432 9deg 18deg);will-change:rotate;animation:don 90s linear infinite}
+@keyframes don{to{rotate:360deg}}
+/* Yüzün üstündeki görünmez düğme: klavye ve ekran okuyucu için */
+button{position:absolute;left:50%;top:50%;width:min(46dvh,61vw);aspect-ratio:1;translate:-50% -50%;border:0;border-radius:50%;background:none;cursor:pointer}
+button:focus-visible{outline:5px dashed #23edff;outline-offset:14px}
+.akti button{visibility:hidden}.akti .isin{animation-duration:3s;animation-direction:reverse}
+@media(prefers-reduced-motion:reduce){.isin{animation:none}}
+</style>
+<script src="bolum.js"></script>
+</head>
+<body>
+<div class="isin" aria-hidden="true"></div>
+<button aria-label="Yüzüme tıkla, sayfanın başına dön"></button>
+<script>document.querySelector('button').onclick=()=>window.gomulu?parent.akis.patla():location.assign('index.html')</script>
+</body>
+</html>

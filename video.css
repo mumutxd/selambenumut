@@ -1,0 +1,114 @@
+body.oda{overflow:hidden;height:100dvh;background:#4a0f56;--m:#1d0120;--tahta:max(4.4dvh,34px);--govde:21dvh;--raf:calc(var(--tahta) + var(--govde) + 3dvh);--e:54dvh;--gec:.5s cubic-bezier(.3,1.25,.5,1)}
+body.yatay{--e:min(46dvh,46vw)}
+.oda::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6dvh;background:#300432;border-top:5px solid var(--m)}
+.oda header{position:relative;z-index:5}
+.oda button{touch-action:manipulation;cursor:pointer}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#grain{z-index:9}
+
+/* Cihaz: dikey videoda telefon, body.yatay olunca monitör */
+#tv{position:absolute;left:50%;bottom:var(--raf);translate:-50% 0;transform-origin:50% 100%;z-index:2;transition:transform var(--gec),bottom var(--gec)}
+.kasa{position:relative;background:#fff2ff;border:5px solid var(--m);border-radius:5.2dvh;padding:1.3dvh;box-shadow:inset -7px -5px 0 #d9b9e6}
+/* Telefonun yan tuşları */
+.kasa::before,.kasa::after{content:"";position:absolute;left:calc(100% + 5px);width:7px;background:var(--m);border-radius:0 5px 5px 0}
+.kasa::before{top:20%;height:9%}.kasa::after{top:32%;height:15%}
+#ekran{box-sizing:content-box;position:relative;height:var(--e);aspect-ratio:9/16;overflow:hidden;border:5px solid var(--m);border-radius:3.9dvh;cursor:pointer;background:#120016}
+#ekran video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#ekran:fullscreen{box-sizing:border-box;height:100%;width:100%;border:0;border-radius:0}
+#ekran::after{content:"";position:absolute;left:50%;top:50%;translate:-42% -50%;width:78px;height:88px;background:#f4ff36;clip-path:polygon(12% 4%,96% 50%,6% 97%);transition:opacity .15s,scale .15s;pointer-events:none;z-index:2}
+#ekran:hover::after{scale:1.12}.oynuyor #ekran::after{opacity:0}
+#ekran:focus-visible{outline:4px dashed #23edff;outline-offset:-10px}
+.ayak{margin:auto;width:62%;height:1.5dvh;background:var(--m);border-radius:8px 8px 0 0}
+.yatay .kasa{background:#bd9dff;border-radius:20px 24px 18px 22px;padding-bottom:3.4dvh;box-shadow:inset -8px -6px 0 #8d68d6}
+.yatay .kasa::before{left:50%;top:auto;bottom:1.1dvh;width:1.3dvh;height:1.3dvh;border-radius:50%;translate:-50% 0}
+.yatay .kasa::after{display:none}
+.yatay #ekran{aspect-ratio:16/9;border-radius:11px}
+.yatay .ayak{width:30%;height:5dvh;background:linear-gradient(var(--m),var(--m)) 50% 100%/100% 1.5dvh no-repeat,linear-gradient(90deg,var(--m) 5px,#8d68d6 5px calc(100% - 5px),var(--m) calc(100% - 5px)) 50% 0/36% 100% no-repeat;border-radius:0}
+.maskot{position:absolute;width:13.5dvh;left:22%;bottom:calc(100% - 1dvh);translate:-50% 0;z-index:2;transform-origin:50% 100%}
+.oynuyor .maskot{animation:salla 1.1s ease-in-out infinite alternate}
+@keyframes salla{from{rotate:-3deg}to{rotate:3deg}}
+#karinca{position:absolute;inset:0;width:100%;height:100%;opacity:0;image-rendering:pixelated;z-index:1}#karinca.acik{opacity:1}
+
+/* Telefonun arkasındaki ışık ve yanındaki ad, videonun renginde */
+#isik{position:absolute;left:50%;bottom:calc(var(--raf) - 5dvh);width:70dvh;height:70dvh;translate:-50% 0;border-radius:50%;border:5px solid var(--m);background:repeating-conic-gradient(from 3deg,color-mix(in srgb,var(--r),#fff 38%) 0 10deg,var(--r) 10deg 20deg);transition:scale var(--gec),opacity .2s}
+#ad{position:absolute;left:3vw;width:calc(47vw - 38dvh);top:44dvh;translate:0 -50%;margin:0;font:min(8.6dvh,5vw)/1.02 Marker,Kalam;color:#f4ff36;text-align:center;rotate:-6deg;transition:opacity .2s}
+#ad small{display:block;font:.5em/1.2 Kalam;color:#fff2ff;margin-top:.35em}
+.yatay #ad,.acik #ad{opacity:0}
+.yatay #isik,.acik #isik{scale:.2;opacity:0}
+
+/* Yanda bekleyen öbür cihaz */
+#yedek{position:absolute;right:5vw;bottom:var(--raf);z-index:1;height:25dvh;padding:.8dvh!important;border:5px solid var(--m)!important;border-radius:14px;background:#bd9dff!important;margin-bottom:3.4dvh;transition:translate .25s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+#yedek span{display:block;height:100%;aspect-ratio:16/9;border:4px solid var(--m);border-radius:7px;background:center/cover;filter:brightness(.55)}
+#yedek{height:21dvh}
+#yedek::after{content:"";position:absolute;left:50%;top:calc(100% + 5px);translate:-50% 0;width:34%;height:3.4dvh;background:linear-gradient(var(--m),var(--m)) 50% 100%/100% 1.1dvh no-repeat,linear-gradient(var(--m),var(--m)) 50% 0/26% 100% no-repeat}
+.yatay #yedek{height:26dvh;right:3.6vw;border-radius:2.6dvh;background:#fff2ff!important;margin-bottom:0;rotate:5deg}
+.yatay #yedek span{aspect-ratio:9/16;border-radius:1.7dvh}.yatay #yedek::after{display:none}
+#yedek:hover{translate:0 -8px}#yedek:hover span{filter:none}
+.acik #yedek{opacity:0;pointer-events:none}
+
+/* Televizyon ünitesi: üst tahtada cihazlar durur, bölmelerde kasetler, ortada oynatıcı. Tüm kasetler deyince yükselir */
+#raf{position:absolute;left:4vw;right:4vw;bottom:0;height:var(--raf);z-index:3;transition:height var(--gec)}
+#raf::before,#raf::after{content:"";position:absolute;bottom:.9dvh;width:5dvh;height:3.4dvh;background:#bd9dff;border:5px solid var(--m);z-index:-1}
+#raf::before{left:7%;transform:skewX(14deg)}#raf::after{right:7%;transform:skewX(-14deg)}
+.kapak{position:absolute;left:-14px;right:-14px;top:0;height:var(--tahta);background:linear-gradient(#f4ff36 68%,#c9b52e 68%);border:5px solid var(--m);border-radius:5px;z-index:2}
+.tuslar{display:flex;align-items:center;gap:6px;color:#fff2ff;width:100%}.tuslar button{flex:none}
+.oynatici{flex-direction:column;align-items:stretch!important;justify-content:center;gap:1.2dvh;padding:1.4dvh 2.4dvh!important}
+.agiz{position:relative;height:5.6dvh;background:#8d68d6;border:4px solid var(--m);border-radius:8px}
+.agiz::before{content:"";position:absolute;left:12%;right:26%;top:24%;height:42%;background:#120016;border:3px solid var(--m);border-radius:4px;box-shadow:inset 0 -4px 0 #4a0f56}
+.agiz i{position:absolute;right:8%;top:50%;width:1.7dvh;height:1.7dvh;translate:0 -50%;border:3px solid var(--m);border-radius:50%;background:var(--r)}
+#oynat,.ok{width:42px;height:42px;position:relative;padding:8px}
+.ok svg{display:block;fill:none;stroke:currentColor;stroke-width:4.5}
+.ok:hover,#oynat:hover{scale:1.15}
+#oynat::before{content:"";position:absolute;inset:8px 7px 8px 10px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.oynuyor #oynat::before{inset:9px 10px;clip-path:polygon(0 0,34% 0,34% 100%,0 100%,0 0,66% 0,100% 0,100% 100%,66% 100%,66% 0)}
+#ilerle{flex:1;min-width:40px;height:40px;margin:0 6px;appearance:none;background:linear-gradient(90deg,#f4ff36 var(--p,0%),#8d68d6 var(--p,0%)) center/100% 5px no-repeat;cursor:pointer}
+#ilerle::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#bd9dff;border:4px solid var(--m)}
+#ilerle::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#bd9dff;border:4px solid var(--m)}
+#sure{font-size:18px;line-height:1;padding-top:4px;white-space:nowrap}
+#tumu{position:absolute;right:26px;top:50%;translate:0 -50%;rotate:-2deg;background:#23edff;color:#300432;border:4px solid var(--m);border-radius:11px 9px 13px 8px;font:19px/1 Kalam;padding:9px 15px 5px;white-space:nowrap}
+#tumu:hover{background:#fff2ff}
+#kutular{--k:calc(var(--govde) - 5.4dvh);position:absolute;inset:calc(var(--tahta) - 5px) 0 3dvh;display:grid;grid-template-columns:1fr minmax(290px,30%) 1fr;gap:1.6dvh;padding:0 1.6dvh 1.6dvh;background:#f4ff36;border:5px solid var(--m);border-radius:0 0 6px 6px}
+.goz{min-width:0;display:flex;align-items:flex-end;justify-content:safe center;gap:3px;padding:0 1.4dvh;overflow:auto hidden;scrollbar-width:none;background:linear-gradient(#1d0120 0 1.6dvh,transparent 1.6dvh),#3a0a45;border:4px solid var(--m);box-shadow:inset 9px 0 0 #2a0730,inset -9px 0 0 #2a0730}
+.yuva{flex:none;display:flex}
+.kutu b{font-weight:400}.kutu{position:relative;transition:translate .25s cubic-bezier(.3,1.6,.5,1)}
+/* Rafta: kasetin sırtı görünür */
+body:not(.acik) .kutu,.sus i{height:var(--k);width:max(30px,calc(var(--k)*.29));border:3px solid var(--m)!important;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#ffffff30 0 5px,transparent 5px),#7a4a94!important}
+.sus i{display:block;background:linear-gradient(90deg,#ffffff1c 0 4px,transparent 4px),linear-gradient(transparent 12%,#0000 12% 74%,#1d0120 74% 77%,transparent 77% 81%,#1d0120 81% 84%,transparent 84%),#56296b!important}
+.sus:nth-child(3n) i{height:calc(var(--k)*.93);background-color:#6a3580!important}
+.sus:last-child{transform:rotate(-9deg);transform-origin:100% 100%;margin-left:1.4dvh}
+#yataylar .sus:last-child{order:-1;transform:rotate(9deg);transform-origin:0 100%;margin:0 1.4dvh 0 0}
+body:not(.acik) .kutu span{position:absolute;inset:7% 9% 17%;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;background:var(--r);border:2px solid var(--m);border-radius:2px;color:#300432;font:max(13px,calc(var(--k)*.125))/1 Kalam;white-space:nowrap}
+body:not(.acik) .kutu small{font-size:1em}body:not(.acik) .kutu b{display:none}
+body:not(.acik) .kutu:hover,body:not(.acik) .kutu:focus-visible{translate:0 -1.6dvh}
+body:not(.acik) .kutu[aria-pressed=true]{opacity:.16}
+/* Raf açıkken: ön yüzü görünür */
+.acik .kutu{height:var(--k);aspect-ratio:1.62;border:4px solid var(--m)!important;border-radius:7px 7px 4px 4px;background:#7a4a94!important;box-shadow:inset 0 -5px 0 #59306f}
+.acik .yuva{height:var(--sira);align-items:flex-end}.acik .goz{display:contents}.acik .oynatici,.acik .sus{display:none}
+/* Kasetin penceresi ve makaraları */
+.acik .kutu::before{content:"";position:absolute;left:11%;right:11%;bottom:13%;height:36%;border:3px solid var(--m);border-radius:5px;background:radial-gradient(circle at 21% 50%,var(--m) 0 calc(var(--k)*.045),#fff2ff calc(var(--k)*.05) calc(var(--k)*.105),transparent calc(var(--k)*.11)),radial-gradient(circle at 79% 50%,var(--m) 0 calc(var(--k)*.045),#fff2ff calc(var(--k)*.05) calc(var(--k)*.105),transparent calc(var(--k)*.11)),radial-gradient(circle at 21% 50%,#300432 0 calc(var(--k)*.19),transparent calc(var(--k)*.195)),#4a0f56}
+.acik .kutu:hover,.acik .kutu:focus-visible{translate:0 -6px}
+.acik .kutu[aria-pressed=true]{opacity:.35}
+.acik .kutu span{position:absolute;left:7%;right:7%;top:8%;height:35%;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:calc(var(--k)*.03) calc(var(--k)*.07) 0;background:var(--r);border:3px solid var(--m);border-radius:3px;color:#300432;font:max(12px,calc(var(--k)*.15))/1 Kalam;white-space:nowrap;overflow:hidden}
+.acik .kutu small{font-size:.8em}
+.ornek #oynat,.ornek #ilerle,.ornek #sure,.ornek #tam,.ornek #ekran::after{display:none}
+.ornek .tuslar{justify-content:center;gap:3dvh}
+.acik{--raf:62dvh!important}
+.acik #tv{transform:scale(.36)}
+.acik #kutular{display:flex;justify-content:center;border-top:0;--k:min(19dvh,16vw);--sira:27dvh;align-content:flex-start;gap:0 4dvh;flex-wrap:wrap;overflow:hidden auto;scrollbar-width:thin;padding-bottom:3dvh;scrollbar-color:#bd9dff transparent;background:repeating-linear-gradient(transparent 0 calc(var(--sira) - 5.2dvh),var(--m) 0 calc(var(--sira) - 4.8dvh),#f4ff36 0 calc(var(--sira) - 3dvh),var(--m) 0 calc(var(--sira) - 2.6dvh),transparent 0 var(--sira)) local,#3a0a45}
+.acik .kutu{margin-bottom:5.2dvh}
+#durum{position:fixed;left:0;right:0;top:12dvh;text-align:center;z-index:6;margin:0}
+
+@media(max-aspect-ratio:14/10){#yedek{display:none}}
+@media(max-aspect-ratio:1/1){
+body.oda{--tahta:42px;--govde:calc(17dvh + 74px);--e:min(calc(57dvh - 104px),138vw)}
+#raf{left:3vw;right:3vw}
+body.yatay{--e:48vw}
+#ad{display:none}#isik{width:min(96vw,62dvh);height:auto;aspect-ratio:1;bottom:calc(var(--raf) + 4dvh)}
+.maskot{width:9.5dvh;left:50%}
+#tumu{right:14px;font-size:17px}
+#kutular{--k:13dvh;grid-template:64px 1fr/1fr 1fr;gap:8px;padding:0 8px 8px}
+.oynatici{grid-column:1/3;grid-row:1;flex-direction:row;align-items:center!important;padding:0 10px!important;gap:10px}.agiz{flex:0 0 34%;height:34px}.tuslar{gap:0}#sure{font-size:14px}.ok,#oynat{width:40px}
+.goz{padding:0 6px}.sus:nth-child(n+6){display:none}
+.acik{--raf:calc(100dvh - 240px)!important}.acik #tv{transform:scale(.26)}
+.acik #kutular{--k:min(25dvh,46vw);--sira:33dvh;gap:0 20px;background:repeating-linear-gradient(transparent 0 calc(var(--sira) - 5.2dvh),var(--m) 0 calc(var(--sira) - 4.8dvh),#f4ff36 0 calc(var(--sira) - 3dvh),var(--m) 0 calc(var(--sira) - 2.6dvh),transparent 0 var(--sira)) local,#3a0a45}
+}

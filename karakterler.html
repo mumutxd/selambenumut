@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karakterler — Umut Seçkin</title>
+<link rel="icon" href="assets/normal.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="galeri.css">
+<link rel="stylesheet" href="karakter/karakterler.css">
+<script type="importmap">{"imports":{"three":"./karakter/three/three.module.min.js","three/addons/":"./karakter/three/addons/"}}</script>
+<script src="bolum.js"></script>
+</head>
+<body class="works raflar">
+<canvas id="tuval" aria-hidden="true"></canvas>
+<header>
+<a href="index.html"><img src="assets/normal.webp" alt="">← Ana sayfa</a>
+<nav aria-label="İşlerim"><a href="islerim.html#posterler">Posterler</a><a href="kimlik.html"><span class="uzun">Kurumsal&nbsp;</span>Kimlik</a><a href="video.html">Video<span class="uzun">&nbsp;Kurgu</span></a><a href="oyunlar.html">Oyunlar</a><a href="#" aria-current="page">Karakter<span class="kisa">ler</span></a><a href="iletisim.html">İletişim</a></nav>
+</header>
+<ul id="liste" aria-label="Raftaki karakterler"></ul>
+<p id="durum" role="status">Raf diziliyor</p>
+<div id="kaydir" class="controls" hidden><button aria-label="Rafı sola kaydır">←</button><button aria-label="Rafı sağa kaydır">→</button></div>
+<section id="bilgi" aria-labelledby="ad" hidden>
+<div class="ust"><h1 id="ad" tabindex="-1"></h1><p id="kim"></p></div>
+<h2>Hikâyesi</h2><p id="hikaye"></p>
+<h2>Kişiliği</h2><p id="kisilik"></p>
+<h2>Tasarım fikri</h2><p id="fikir"></p>
+<h2>Renkleri</h2><ul id="palet"></ul>
+<h2>Modeli</h2><p id="teknik"></p>
+<p id="ornek">Hikâye ve notlar örnek metindir.</p>
+</section>
+<div id="sahnealt" hidden>
+<div id="gorunum" role="group" aria-label="Görünüm"><button data-g="boya" aria-pressed="true">Boyalı</button><button data-g="kil" aria-pressed="false">Kil</button><button data-g="siluet" aria-pressed="false">Siluet</button></div>
+<div class="controls"><button id="onceki" aria-label="Önceki karakter">←</button><button id="kapat">Rafa koy</button><button id="sonraki" aria-label="Sonraki karakter">→</button></div>
+</div>
+<div id="grain" aria-hidden="true"></div>
+<script type="module" src="karakter/karakter-raf.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İletişim — Umut Seçkin</title>
+<link rel="icon" href="assets/normal.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="galeri.css">
+<link rel="stylesheet" href="iletisim.css">
+<script src="bolum.js"></script>
+</head>
+<body class="works il">
+<header>
+<a href="index.html"><img src="assets/normal.webp" alt="">← Ana sayfa</a>
+<nav aria-label="İşlerim"><a href="islerim.html#posterler">Posterler</a><a href="kimlik.html"><span class="uzun">Kurumsal&nbsp;</span>Kimlik</a><a href="video.html">Video<span class="uzun">&nbsp;Kurgu</span></a><a href="oyunlar.html">Oyunlar</a><a href="karakterler.html">Karakter<span class="kisa">ler</span></a><a href="iletisim.html" aria-current="page">İletişim</a></nav>
+</header>
+<main id="posta">
+<h1>Bana yaz</h1>
+<div class="yer" aria-hidden="true"></div>
+<svg id="kutu" viewBox="0 0 120 210" aria-hidden="true">
+<g stroke="#1d0120" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M47 112h26v95H47z" fill="#c98a4b"/>
+<g class="bayrak"><path d="M116 74V14" fill="none"/><path d="M116 10h28v21h-28z" fill="#f4ff36"/></g>
+<path d="M4 114V48C4 20 26 4 60 4s56 16 56 44v66z" fill="#ff6a4d"/>
+<path d="M22 50h76v13H22z" fill="#1d0120"/><path d="M34 80h52v20H34z" fill="#fff2ff"/><path d="M36 82l24 11 24-11" fill="none" stroke-width="4"/>
+</g></svg>
+<form class="kart">
+<div class="yazi"><label for="mesaj">Mesajınız</label><textarea id="mesaj" maxlength="900" placeholder="Projenizi birkaç cümleyle anlatın."></textarea></div>
+<div class="adres">
+<div class="pul" aria-hidden="true"><img src="assets/normal.webp" alt=""></div>
+<p class="not">Projenizi konuşmak veya teklif almak için bana e-posta ile ulaşabilirsiniz.</p>
+<ul id="hesaplar"></ul>
+<button>E-posta gönder</button>
+<p id="durum" role="status">Mesajınız e-posta uygulamanızda hazır açılır.</p>
+</div>
+</form>
+</main>
+<div id="grain" aria-hidden="true"></div>
+<script src="iletisim.js"></script>
+</body>
+</html>

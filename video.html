@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Kurgu — Umut Seçkin</title>
+<link rel="icon" href="assets/normal.webp">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="galeri.css">
+<link rel="stylesheet" href="video.css">
+<script src="bolum.js"></script>
+</head>
+<body class="works oda">
+<header>
+<a href="index.html"><img src="assets/normal.webp" alt="">← Ana sayfa</a>
+<nav aria-label="İşlerim"><a href="islerim.html#posterler">Posterler</a><a href="kimlik.html"><span class="uzun">Kurumsal&nbsp;</span>Kimlik</a><a href="video.html" aria-current="page">Video<span class="uzun">&nbsp;Kurgu</span></a><a href="oyunlar.html">Oyunlar</a><a href="karakterler.html">Karakter<span class="kisa">ler</span></a><a href="iletisim.html">İletişim</a></nav>
+</header>
+<h1 class="gizli">Video Kurgu</h1>
+<p id="ad"></p>
+<div id="isik" aria-hidden="true"></div>
+<section id="tv" aria-label="Oynatıcı">
+<img class="maskot" src="assets/projeksiyon.webp" alt="">
+<div class="kasa">
+<div id="ekran" role="button" tabindex="0">
+<video playsinline></video>
+<canvas id="karinca" width="90" height="90"></canvas>
+</div>
+</div>
+<div class="ayak"></div>
+</section>
+<button id="yedek"><span></span></button>
+<section id="raf" aria-label="Kaset rafı">
+<div class="kapak"><button id="tumu" aria-expanded="false" aria-controls="kutular">Tüm kasetler</button></div>
+<div id="kutular">
+<div class="goz" id="dikeyler"></div>
+<div class="goz oynatici">
+<div class="agiz" aria-hidden="true"><i></i></div>
+<div class="tuslar">
+<button id="oynat" aria-label="Oynat"></button>
+<input id="ilerle" type="range" min="0" max="1" step="0.01" value="0" aria-label="Videoda ilerle">
+<output id="sure">00:00</output>
+<button class="ok" id="onceki" aria-label="Önceki kaset"><svg viewBox="0 0 32 32"><path d="M20 5 9 16l11 11"/></svg></button>
+<button class="ok" id="sonraki" aria-label="Sonraki kaset"><svg viewBox="0 0 32 32"><path d="m12 5 11 11-11 11"/></svg></button>
+<button class="ok" id="tam" aria-label="Tam ekran"><svg viewBox="0 0 32 32"><path d="M4 12V4H12M20 4H28V12M28 20V28H20M12 28H4V20"/></svg></button>
+</div>
+</div>
+<div class="goz" id="yataylar"></div>
+</div>
+</section>
+<p id="durum" role="alert"></p>
+<div id="grain" aria-hidden="true"></div>
+<script src="video.js"></script>
+</body>
+</html>

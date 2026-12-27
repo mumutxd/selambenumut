@@ -1,0 +1,85 @@
+/* Oyunlar: açık duran CD çantası. Sol cepte oyunun diski, sağ cepte kitapçığı. Sağ altta bilgisayar masası (adam.js çizer). */
+body.oy{height:100dvh;background:#300432;--m:#1d0120;--kg:min(59vw,106dvh);--ky:62dvh}
+.oy header{position:relative;z-index:6}
+#masa{transform:none;touch-action:none;cursor:grab;overflow:hidden;outline-offset:-6px}
+.oy :focus-visible{outline:4px dashed #23edff;outline-offset:3px}
+.oy h1{position:absolute;left:4.5vw;top:12dvh;margin:0;font:min(7.4dvh,8vw)/1 Marker,Kalam;color:#f4ff36;rotate:-3deg;pointer-events:none}
+.yer{position:absolute;left:0;right:0;bottom:0;height:10dvh;background:#4a0f56;border-top:5px solid var(--m)}
+#pc{position:absolute;right:3vw;bottom:5dvh;width:min(29vw,49dvh);height:1px;pointer-events:none}
+
+.kitap{will-change:translate;position:absolute;left:calc(4.5vw + 15px);top:23dvh;width:var(--kg);height:var(--ky)}
+.kapak{position:absolute;inset:-17px -19px;background:#ff6a4d;border:5px solid var(--m);border-radius:30px 26px 32px 27px}
+.kapak::before{content:"";position:absolute;inset:4px;border:4px dashed #fff2ff;border-radius:22px;opacity:.85}
+.kapak::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:38px;translate:-50% 0;background:#c94530;border:solid var(--m);border-width:0 5px}
+.yuz{position:absolute;top:0;width:50%;height:100%;container-type:size;overflow:hidden;background:#7a4b9e;border:5px solid var(--m)}
+.yuz.sol{left:0;border-radius:9px 0 0 8px;border-right-width:2px}.yuz.sag{right:0;border-radius:0 9px 8px 0;border-left-width:2px}
+.yuz::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1d012047,transparent 9%)}
+.yuz.sol::after{background:linear-gradient(270deg,#1d012047,transparent 9%)}
+.yaprak{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transform:perspective(2100px) rotateY(0);transition:transform .8s cubic-bezier(.45,.05,.3,1) var(--g,0s),z-index 0s calc(var(--g,0s) + .34s)}
+.yaprak.cevrik{transform:perspective(2100px) rotateY(-180deg)}
+.yaprak .yuz{width:100%;left:0;right:0;backface-visibility:hidden}.yaprak .arkasi{transform:rotateY(180deg)}
+
+/* Akıcılık: çanta dururken düz, 3D yalnız sayfa çevrilirken (.donuyor) açık. Yalnız açık sayfa çizilir */
+.kitap:not(.donuyor) .yuz:not(.acik),.kitap:not(.donuyor) .yaprak:not(:has(.acik)){display:none}
+.kitap:not(.donuyor) .yaprak{transform:none;transform-style:flat;transition:none}
+.kitap:not(.donuyor) .yaprak.cevrik{left:0}
+.kitap:not(.donuyor) .yaprak .yuz{backface-visibility:visible;transform:none}
+.hazirlan .yaprak{transition:none!important}
+
+/* Cep ve disk */
+.cep{position:absolute;inset:3.5cqh 4cqw;border:3px dashed #d9c2f0;border-radius:12px;background:#5f3385}
+.cep::after{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;background:linear-gradient(112deg,transparent 12%,#fff3 12.3% 21%,transparent 21.3% 25%,#fff2 25.3% 28%,transparent 28.3%)}
+.disk{position:absolute;left:50%;top:50%;width:min(84cqw,84cqh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:5px solid var(--m);background:#fff2ff;box-shadow:7px 9px 0 #1d012066}
+.acik .disk{animation:tak 1.1s cubic-bezier(.15,.75,.25,1)}
+@keyframes tak{from{rotate:-420deg}}
+.sahne{position:absolute;inset:2.4%;border-radius:50%;border:3px solid var(--m);overflow:hidden;background:radial-gradient(circle,#bd9dff 0 2px,transparent 3px) 0 0/27% 23% #300432}
+.disk::before{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 7%,#fff5 9% 12%,transparent 15% 50%,#23edff44 55% 58%,#ff9fd644 61%,transparent 65%)}
+.disk::after{content:"";position:absolute;z-index:3;left:50%;top:50%;width:22%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:4px solid var(--m);background:radial-gradient(circle,#5f3385 0 34%,var(--m) 35% 45%,#fff2ff 46%)}
+.sahne img{display:block;width:100%;height:100%;object-fit:cover}
+/* Kapak önde bütün durur, disk arkasından çıkar */
+.kutu{position:absolute;left:50%;bottom:5cqh;width:min(70cqw,54cqh);aspect-ratio:1;translate:-50% 0;border:5px solid var(--m);border-radius:8px;overflow:hidden;box-shadow:7px 9px 0 #1d012066;background:#300432}
+.kutu img{display:block;width:100%;height:100%}
+.kutu::after{content:"";position:absolute;inset:0;border-left:9px solid #1d012059;background:linear-gradient(115deg,#fff5 0 9%,transparent 9.4% 13%,#fff3 13.4% 16%,transparent 16.4%)}
+.kutulu .disk{top:calc(95cqh - min(70cqw,54cqh) - 4cqh);width:min(66cqw,51cqh)}
+.acik .kutulu .disk{animation:cik 1.2s cubic-bezier(.15,.75,.25,1)}
+@keyframes cik{from{rotate:-420deg;translate:var(--cik,-50% 20%)}}
+
+/* Tanıtım */
+.tanitim{position:absolute;inset:6cqh 7.5cqw;padding:6cqh 6cqw 3cqh;background:#fff2ff;border:4px solid var(--m);border-radius:6px;display:flex;flex-direction:column;align-items:flex-start;color:#310633}
+.oy .tanitim h2{margin:0 0 4.5cqh -1.5cqw;padding:1.6cqh 4cqw .9cqh;font:min(10.4cqw,9.4cqh)/1 Marker,Kalam;color:var(--m);background:var(--r);border:5px solid var(--m);border-radius:9px 12px 8px 11px;rotate:-2.6deg;transform:none}
+.tanitim p{margin:0;font-size:clamp(15px,min(4.9cqw,4.3cqh),25px);line-height:1.33}
+.tanitim dl{margin:auto 0 0;width:100%;font-size:clamp(14px,min(4.2cqw,3.6cqh),21px);line-height:1.2}
+.tanitim dl div{display:flex;gap:4cqw;padding:1.5cqh 0 .8cqh;border-top:3px solid var(--m)}
+.tanitim dt{flex:none;width:21cqw;color:#7b4a8c}.tanitim dd{margin:0}
+
+/* Yeri hazır sayfalar */
+.bos .disk{background:none;border:5px dashed #bd9dff;box-shadow:none}.bos .disk::before,.bos .sahne{display:none}.bos .disk::after{background:none;border:4px dashed #bd9dff}
+.bos .disk b{position:absolute;left:0;right:0;top:9%;text-align:center;font:17cqmin/1 Marker;color:#bd9dff}
+.bos .tanitim{background:#efe0f5}
+.oy .bos .tanitim h2{background:none;border-style:dashed;border-color:#9a74b8;color:#7b4a8c}
+.bos .tanitim i{display:block;height:0;margin:2.6cqh 0;border-top:5px dashed #cdb4dd}
+
+/* Etiketler ve oklar */
+.etiketler{position:absolute;left:calc(4.5vw + 15px);top:calc(23dvh + var(--ky) + 12px);width:var(--kg);display:flex;gap:10px;padding:0 14px;z-index:0;pointer-events:none}
+.etiketler button{pointer-events:auto;cursor:pointer;font:clamp(15px,2.5dvh,21px)/1 Kalam;color:var(--m);background:var(--r);border:5px solid var(--m);border-radius:0 0 12px 10px;padding:16px 15px 6px;min-height:44px;translate:0 -9px;transition:translate .2s}
+.etiketler button:hover{translate:0 -3px}.etiketler button[aria-current]{translate:0 0;background:#f4ff36}
+.oklar{margin-left:auto;display:flex;gap:16px;pointer-events:auto}
+.oy .oklar button{background:none;border:0;padding:0;font:34px/1 Kalam;color:#f4ff36;min-width:44px;translate:0 4px}.oy .oklar button:disabled{opacity:.3;cursor:default}
+
+/* Telefon: tek sayfa, disk üstte, kitapçık altta, masa en altta */
+@media(max-aspect-ratio:1/1){
+body.oy{--kg:86vw;--ky:51dvh}
+.oy h1{font-size:10.3vw;top:11dvh}
+.kitap{left:7.5vw;top:20dvh}.etiketler{left:7.5vw;top:calc(20dvh + var(--ky) + 12px)}
+.kapak::after{left:0;width:14px;translate:0 0;border-left:0;border-radius:20px 0 0 20px}
+.yaprak{left:0;width:100%}.yuz.sag{width:100%;border-radius:4px 9px 8px 4px}
+.yuz>.ust,.yuz>.alt{position:absolute;left:0;right:0;container-type:size}.yuz>.ust{top:0;height:49%}.yuz>.alt{top:49%;height:51%}
+.cep{inset:3cqh 3cqw 0}.disk{width:88cqh}
+.kutulu{--cik:-95% -50%}.kutu{left:12cqw;bottom:auto;top:50%;width:80cqh;translate:0 -50%;border-width:4px}.kutulu .disk{top:50%;left:calc(12cqw + 88cqh);width:76cqh}
+.tanitim{inset:4cqh 3cqw 5cqh;padding:4.5cqh 4.5cqw 1cqh}.oy .tanitim h2{font-size:min(7.4cqw,14cqh);margin-bottom:3cqh;padding:6px 11px 3px;border-width:4px}
+.tanitim p{font-size:clamp(13px,min(4.5cqw,8.6cqh),19px);line-height:1.22}.tanitim dl{display:none}
+.bos .disk b{font-size:20cqh}
+.etiketler{gap:6px;padding:0 4px}.etiketler button{padding:14px 9px 5px;font-size:15px;border-width:4px}.oklar{gap:0}
+#pc{right:4vw;bottom:3.4dvh;width:min(46vw,18.4dvh)}.yer{height:7dvh}
+}
+@media(prefers-reduced-motion:reduce){.acik .disk,.acik .kutulu .disk{animation:none}.yaprak{transition:none}}

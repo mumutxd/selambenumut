@@ -1,0 +1,40 @@
+/* İletişim: dev kartpostal. Sağda posta kutusu, Umut ona yaslanır (adam.js çizer, yeri #kutu). */
+body.il{height:100dvh;background:#0566ff;--m:#1d0120}
+.il header{position:relative;z-index:6}
+#posta{transform:none;overflow:hidden;cursor:auto}
+.il :focus-visible{outline:4px dashed #0566ff;outline-offset:3px}
+.il h1{position:absolute;left:4.5vw;top:12dvh;margin:0;font:min(7.4dvh,8vw)/1 Marker,Kalam;color:#f4ff36;rotate:-3deg;pointer-events:none;text-shadow:3px 3px 0 var(--m)}
+.yer{position:absolute;left:0;right:0;bottom:0;height:10dvh;background:#300432;border-top:5px solid var(--m)}
+#kutu{position:absolute;right:5vw;bottom:5dvh;height:25dvh;width:auto;overflow:visible}
+.bayrak{transform-box:view-box;transform-origin:116px 74px;transform:rotate(90deg);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}.dolu .bayrak{transform:none}
+.kart{will-change:translate;position:absolute;left:4.5vw;top:23dvh;width:min(60vw,108dvh);height:63dvh;margin:0;rotate:-1deg;container-type:size;border:5px solid var(--m);border-radius:10px;box-shadow:9px 11px 0 #1d012066;color:#310633;
+ background:linear-gradient(#fff2ff,#fff2ff) center/calc(100% - 30px) calc(100% - 30px) no-repeat,repeating-linear-gradient(-45deg,#ff6a4d 0 18px,#fff2ff 18px 36px,#300432 36px 54px,#fff2ff 54px 72px)}
+.yazi,.adres{position:absolute;top:calc(15px + 5cqh);bottom:calc(15px + 4cqh);display:flex;flex-direction:column}
+.yazi{left:calc(15px + 3.5cqw);width:44cqw}.adres{right:calc(15px + 3cqw);width:41cqw}
+.adres::before{content:"";position:absolute;left:-3.4cqw;top:0;bottom:0;border-left:4px solid var(--m)}
+.yazi label{font:min(4.4cqw,7cqh)/1 Kalam;color:#7b4a8c;margin-bottom:1.5cqh}
+#mesaj{--s:min(11cqh,46px);flex:1;min-height:0;width:100%;padding:0 4px;border:0;border-radius:4px;resize:none;color:#310633;font:max(16px,min(2.7cqw,4.6cqh))/var(--s) Kalam;background:repeating-linear-gradient(transparent 0 calc(var(--s) - 3px),#cdb4dd calc(var(--s) - 3px) var(--s)) local;user-select:text;-webkit-user-select:text}
+#mesaj::placeholder{color:#7b4a8c;opacity:1}
+.pul{align-self:flex-end;width:min(13cqw,18cqh);aspect-ratio:.86;margin-bottom:1.5cqh;rotate:3deg;border:8px dotted #fff2ff;background:#f4ff36;display:grid;place-items:center;filter:drop-shadow(0 0 1px #1d0120) drop-shadow(0 0 1px #1d0120)}
+.pul img{width:88%}
+.il .kart .not{margin:0 0 1cqh;font-size:clamp(14px,min(2.2cqw,3.5cqh),22px);line-height:1.25}
+#hesaplar{list-style:none;margin:0 0 auto;padding:0;font-size:clamp(15px,min(2.7cqw,4.6cqh),25px);line-height:1.2}
+#hesaplar li{display:flex;gap:2cqw;align-items:baseline;padding:1.3cqh 0 .4cqh;border-bottom:3px solid var(--m)}
+#hesaplar span{flex:none;width:9.5cqw;color:#7b4a8c}#hesaplar a{color:#0566ff;text-underline-offset:4px}#hesaplar b{font-weight:400}#hesaplar a{font-size:.94em;white-space:nowrap}
+.kart button{cursor:pointer;margin:1.5cqh 0 1.4cqh;padding:12px 14px 7px;min-height:44px;font:clamp(17px,min(2.9cqw,5cqh),27px)/1 Kalam;color:var(--m);background:#f4ff36;border:5px solid var(--m);border-radius:12px 9px 13px 10px;transition:translate .15s}
+.kart button:hover{translate:0 -3px}.kart button:active{translate:0 2px}
+.kart #durum{position:static;margin:0;min-height:2.4em;font-size:clamp(13px,min(1.9cqw,3cqh),18px);line-height:1.2;color:#5b2c6b}
+.zarf{position:absolute;left:0;top:0;width:92px;height:60px;border:5px solid var(--m);border-radius:6px;background:linear-gradient(33deg,transparent 49%,var(--m) 49% 53%,transparent 53%) 0 0/50% 100% no-repeat,linear-gradient(-33deg,transparent 49%,var(--m) 49% 53%,transparent 53%) 100% 0/50% 100% no-repeat,#fff2ff;pointer-events:none}
+
+/* Telefon: adres üstte, mesaj altta */
+@media(max-aspect-ratio:1/1){
+.il h1{font-size:10.3vw;top:11dvh}
+.kart{left:4vw;top:19dvh;width:92vw;height:56dvh;rotate:0deg;display:flex;flex-direction:column;padding:26px 28px 20px}
+.yazi,.adres{position:static;width:auto}.adres{display:contents}.adres::before{display:none}
+.pul{position:absolute;right:22px;top:22px;width:62px;margin:0;border-width:6px}
+.il .kart .not{order:1;padding-right:72px;font-size:15px;line-height:1.22;margin-bottom:4px}#hesaplar{order:2;margin:0 0 8px;font-size:16px}#hesaplar li{padding:5px 0 0}#hesaplar span{width:66px}
+.yazi{order:3;flex:1;min-height:0}.yazi label{font-size:16px;margin-bottom:0}#mesaj{--s:28px}
+.kart button{order:4;margin:8px 0 6px;font-size:18px;border-width:4px}.kart #durum{order:5;font-size:13px}
+#kutu{height:12.8dvh;right:12vw;bottom:3dvh}.yer{height:7dvh}
+}
+@media(prefers-reduced-motion:reduce){.bayrak{transition:none}}
