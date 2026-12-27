@@ -1,0 +1,41 @@
+.raflar{overflow:hidden;height:100dvh;background:#4a0f56}
+.raflar h1,.raflar h2{font-family:Marker,Kalam}
+#tuval{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.raflar header{position:relative;z-index:3;pointer-events:none}
+.raflar header a{pointer-events:auto}
+#durum{position:fixed;inset:46% 0 auto;text-align:center;margin:0}
+#durum:empty{display:none}
+/* Klavye ve ekran okuyucu için kutuların görünmez karşılığı */
+#liste{position:fixed;left:50%;bottom:2dvh;margin:0;padding:0;list-style:none;z-index:3}
+#liste button{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#liste button:focus-visible{width:auto;height:auto;clip-path:none;translate:-50% -100%;background:#f4ff36;color:#300432;padding:10px 16px 7px;border-radius:10px}
+#kaydir{position:fixed;left:0;right:0;bottom:14px;z-index:2;gap:60px}
+#kaydir button:disabled{opacity:.25;cursor:default;scale:1}
+#bilgi{position:fixed;z-index:2;left:57vw;right:4.5vw;top:12dvh;bottom:0;overflow:auto;overscroll-behavior:contain;padding:3dvh 1vw 5dvh 0;scrollbar-color:#bd9dff transparent;scrollbar-width:thin}
+#bilgi>*{animation:enter .42s .22s both}
+#bilgi h1{font-size:clamp(36px,4.6vw,70px);line-height:1.05;rotate:-2deg;transform-origin:left;outline:0;overflow-wrap:break-word}
+#bilgi #kim{font-size:clamp(20px,1.9vw,28px);line-height:1.25;margin:.35em 0 0;color:#23edff}
+#bilgi h2{font:clamp(19px,1.55vw,23px)/1.2 Kalam;color:#f4ff36;margin:1.15em 0 .1em;transform:none}
+#bilgi p{font-size:clamp(18px,1.42vw,21px);line-height:1.42;margin:0;max-width:52ch}
+#palet{display:flex;gap:10px;list-style:none;margin:8px 0 0;padding:0}
+#palet li{width:52px;height:44px;border-radius:47% 53% 44% 56%/56% 46% 54% 44%;border:2px solid #fff2ff}
+#palet li:nth-child(even){border-radius:55% 45% 52% 48%/45% 55% 45% 55%;rotate:12deg}
+#bilgi #ornek{margin-top:1.6em;color:#d9b8e0;font-size:17px}
+#sahnealt{position:fixed;z-index:3;left:0;width:56vw;bottom:2.2dvh;display:grid;justify-items:center;gap:8px;animation:enter .42s .3s both}
+#sahnealt[hidden],#bilgi[hidden],#kaydir[hidden]{display:none}
+#gorunum{display:flex;gap:4px}
+#gorunum button{font:19px/1 Kalam;padding:12px 15px 9px;cursor:pointer;color:#fff2ff;border-radius:11px 9px 12px 8px}
+#gorunum button:hover{color:#23edff}
+#gorunum button[aria-pressed=true]{background:#fff2ff;color:#300432}
+.raflar .controls #kapat{width:auto;height:auto;font:20px/1 Kalam;color:#300432;background:#f4ff36;border-radius:10px 14px 9px 15px;padding:13px 20px 10px;rotate:-1.5deg}
+.raflar .controls #kapat:hover{background:#23edff;color:#300432;scale:1}
+@media(max-aspect-ratio:1/1){
+.raflar header>a{font-size:0}.raflar header>a img{width:46px}
+#bilgi{left:0;right:0;top:calc(12dvh + 44dvh);padding:2dvh 6vw 104px;background:#300432}
+#bilgi h1{font-size:clamp(32px,10vw,60px)}
+#sahnealt{width:100%;bottom:0;padding:8px 0 10px;background:#300432;grid-auto-flow:column;justify-content:space-between;align-items:center;padding-inline:3vw;gap:0}
+#sahnealt .controls{gap:0}#sahnealt .controls>button:not(#kapat){width:38px}
+#gorunum{gap:0}#gorunum button{font-size:17px;padding:11px 8px 8px}
+.raflar .controls #kapat{font-size:17px;padding:12px 11px 9px}
+}
+@media(max-height:530px) and (min-aspect-ratio:1/1){#sahnealt{grid-auto-flow:column;justify-content:center;align-items:center}#bilgi h1{font-size:34px}}
