@@ -1,0 +1,20 @@
+/* Fritz Hansen x Alice (alice.js, alice-kitap.js) */
+.sergi.alice{font-family:Georgia,"Times New Roman",serif;color:#2a1038}
+.kk .alice .kitap text,.kk .alice .mini text{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:0}
+.kk .alice .kitap text.duz,.kk .alice .mini text.duz{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:500}
+.alice .kitap{background:#2a1038e6}.alice .kitap.giden{background:transparent}
+.alice .yuz{box-shadow:0 3px 12px #16062099}.alice .kural em{display:none}
+.alice .boy{transform-box:view-box;transform-origin:300px 511px;transition:transform .6s cubic-bezier(.3,1.700,.5,1)}
+.kk .alice [data-is]:focus-visible rect{stroke:#ffd24a;stroke-width:9}.alice [data-is] rect{transition:fill .2s}.alice [data-is]:hover rect{fill:#ffe9a8}
+.alice .isil{animation:isil 5s infinite ease-in-out}@keyframes isil{50%{opacity:.6}}
+.kk .alice .kitap .alt button{background:#ffd24a;color:#2a1038;font-family:Georgia,"Times New Roman",serif;border-radius:26px}
+.kk .alice .kitap .alt .birak{background:#ff6fae}.kk .alice .kitap .alt button:disabled{visibility:hidden}
+.alice .incele{background-color:#ffd24a;color:#2a1038}.alice .incele.giden{background-color:transparent}
+.alice .dev{color:#ffc526;font-weight:700;letter-spacing:0}
+.alice .bilgi h3{color:#e8283c;font-weight:700;letter-spacing:0;font-size:min(5.200vw,46vw/var(--n))}
+.alice .bilgi small{color:#2a1038;font-family:"Helvetica Neue",Arial,sans-serif}
+.kk .alice .bilgi button{background:#fff4dc;border-radius:26px}.kk .alice .bilgi .birak{background:#ff6fae}
+@media(prefers-reduced-motion:reduce){.alice .isil{animation:none}.alice .boy{transition:none}}
+@media(max-aspect-ratio:1/1){
+.alice .bilgi h3{font-size:min(12vw,125vw/var(--n))}
+}

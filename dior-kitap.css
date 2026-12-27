@@ -1,0 +1,13 @@
+/* Dior x 40.000 kitapçığı (dior-kitap.js) */
+.kk .dior .kitap text,.kk .dior .mini text{font-family:Didot,"Bodoni 72","Playfair Display","Times New Roman",serif;font-weight:400;letter-spacing:0}
+.kk .dior .kitap text.duz,.kk .dior .mini text.duz{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:0}
+.dior .kitap{background:radial-gradient(circle at 50% 42%,#4a1118,#1c0709 58%,#0a0304)}
+.dior .kitap.giden{background:transparent}
+.dior .yuz{box-shadow:0 3px 12px #0a0203aa}.dior .kural em{display:none}
+.maske{opacity:0;transition:opacity .45s ease-in-out}.maskeli .maske{opacity:1}
+[data-is]{cursor:pointer}[data-is]:focus{outline:none}[data-is]:focus-visible{stroke:#c9a24d;stroke-width:4}
+.dior .kitap .fener{transform-box:fill-box;transform-origin:center;animation:fener 3.200s ease-in-out infinite}.dior .kitap .yarik{animation:yarik 5s ease-in-out infinite}
+@keyframes fener{50%{transform:scale(1.14);opacity:.65}}@keyframes yarik{50%{opacity:.72}}
+.kk .dior .kitap .alt button{background:#c9a24d;color:#17120f;font-family:Didot,"Bodoni 72","Playfair Display","Times New Roman",serif;font-size:20px}
+.kk .dior .kitap .alt .birak{background:#f1e7d6}.kk .dior .kitap .alt .geri,.kk .dior .kitap .alt .ileri{font-size:42px}.kk .dior .kitap .alt button:disabled{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.dior .kitap .fener,.dior .kitap .yarik{animation:none}.maske{transition:none}}

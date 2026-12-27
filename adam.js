@@ -31,11 +31,11 @@ const DURAK=[
   {r:-1.45, yer:()=>{ const H=dar()?A.G*.125:A.Y*.115; return {x:dar()?A.G*.3:Math.max(A.G*.125,H*1.75),y:A.Y-H*.52,H} },
     poz:t=>({b:1,kr:1.32+Math.sin(t*.8)*.03,kx:.24,k:[[-.12,-1.02],[.5,.62]],cep:[0,0],a:[[-.2,1.42],[-.12,.98+Math.sin(t*1.6)*.02]]})},
   // Kurumsal Kimlik: çatıda, eller cepte, arada gözlüğünü düzeltir
-  {r:0, yer:()=>{ const l=belge(B[2])?.querySelectorAll('.dukkan')[dar()?0:2]?.getBoundingClientRect(), H=dar()?A.G*.15:A.Y*.082; return l?{x:l.left+l.width*.5,y:l.top+l.height*.056-H*1.47,H}:{x:A.G*.7,y:A.Y*.25,H} },
+  {r:0, yer:()=>{ const l=belge(B[2])?.querySelectorAll('.ayak')[dar()?0:1]?.getBoundingClientRect(), H=dar()?A.G*.15:A.Y*.082; return l?{x:l.left,y:l.top-H*1.47,H}:{x:A.G*.7,y:A.Y*.25,H} },
     poz:t=>{ const g=arada(t,7,1.7); return {b:1,kr:Math.sin(t*.9)*.04-g*.08,k:[CEP[0],nokta(CEP[1],[.4,-.86],g)],cep:[1,g<.12?1:0],a:[[-.24,1.4],[.2,1.4]]} }},
   // Video: sadece kafa, video çalarken ritim tutuyor
   {r:.16, yer:()=>{ const l=sec(3,'.kapak'), H=dar()?A.G*.2:A.Y*.15; return {x:dar()?A.G*.13:A.G*.1,y:(l?l.top:A.Y*.79)-H*.45,H} },
-    poz:t=>({b:0,kr:belge(B[3])?.body.classList.contains('oynuyor')?Math.sin(t*6)*.13:Math.sin(t*.9)*.04,k:CEP,cep:[1,1],a:[[-.2,1.4],[.2,1.4]]})},
+    poz:t=>({b:0,kr:belge(B[3])?.body?.classList.contains('oynuyor')?Math.sin(t*6)*.13:Math.sin(t*.9)*.04,k:CEP,cep:[1,1],a:[[-.2,1.4],[.2,1.4]]})},
   // Oyunlar: bilgisayar başında oynuyor. Masa ve koltuk aynı ölçüyle çizilir (masaCiz)
   {r:.05, yer:()=>{ const l=sec(4,'#pc'); if(!l) return {x:A.G*.75,y:A.Y*.7,H:A.Y*.1}; const H=l.width/2.75; return {x:l.left+H*.6,y:l.top-H*1.08,H} },
     poz:t=>{ const o=arada(t,6,1.6); return {b:1,kr:.05+Math.sin(t*2.3)*.03+o*.08,kx:.06+o*.1,sal:o*.05,yan:1,k:[[.66+Math.sin(t*9)*.03,.03+Math.max(0,Math.sin(t*17))*-.04],[.96+Math.sin(t*3.1)*.06,.05]],cep:[0,0],a:[[.5,1.04],[.76,1.04+Math.max(0,Math.sin(t*7))*-.05]]} }},
@@ -149,7 +149,7 @@ function esyaCiz(ad,H,w){ // ayağının altındaki
 const CIZ=(dolu,g=.045)=>{ c.fillStyle=dolu; c.fill(); c.lineWidth=g; c.strokeStyle='#1d0120'; c.stroke() }
 const kutuCiz=(x,y,w,h,r,d,g)=>{ c.beginPath(); c.roundRect(x,y,w,h,r); CIZ(d,g) }
 function monitorCiz(kirik){ // sol üst köşesi 0,0; ekran .92 x .74
-  c.save(); c.transform(1,.13,0,1,0,0); kutuCiz(0,0,1,.84,.06,'#fff2ff'); c.beginPath(); c.rect(.07,.07,.86,.66); c.save(); c.clip(); c.fillStyle=kirik?'#1d0120':'#300432'; c.fillRect(0,0,1,1); const t=T(), ekran=belge(B[4])?.body.dataset.ekran
+  c.save(); c.transform(1,.13,0,1,0,0); kutuCiz(0,0,1,.84,.06,'#fff2ff'); c.beginPath(); c.rect(.07,.07,.86,.66); c.save(); c.clip(); c.fillStyle=kirik?'#1d0120':'#300432'; c.fillRect(0,0,1,1); const t=T(), ekran=belge(B[4])?.body?.dataset.ekran
   if(kirik){ c.strokeStyle='#23edff'; c.lineWidth=.022; c.beginPath(); for(const [x,y] of [[.1,.1],[.5,.02],[.95,.2],[.9,.75],[.4,.8],[.05,.55]]){ c.moveTo(.45,.36); c.lineTo((x+.45)/2+.06,(y+.36)/2-.03); c.lineTo(x,y) } c.stroke() }
   else if(ekran){ c.fillStyle='#f4ff36'; c.fillRect(.62,.13,.15,.15); const y=.4+Math.round(Math.sin(t*3)*2)*.012; c.fillStyle='#ff6a4d'; c.fillRect(.24,y-.2,.13,.15); c.fillRect(.41,y-.16,.1,.11); c.fillStyle='#fff2ff'; c.fillRect(.18,y,.4,.09); c.fillRect(.24,y+.09,.28,.05); const g=t*1.3%1; c.fillRect(.6+g*.34,y-.02-Math.sin(g*3.1)*.1,.045,.045)
     for(const [yy,r,h] of [[.52,'#23edff',.09],[.6,'#0566ff',-.13]]){ c.fillStyle=r; for(let i=-1;i<9;i++) c.fillRect(i*.13+(t*h%.26+.26)%.26-.13,yy+(i&1?.03:0),.135,.3) } }
