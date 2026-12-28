@@ -1,13 +1,13 @@
 // Bütün bölümler tek uzun sayfada alt alta. Her bölüm kendi dosyasında durur, burada sıralanır.
 const BOLUMLER=[ // ad, dosya
-  ['giris','giris.html?v=6'],
-  ['posterler','islerim.html?v=6'],
-  ['kimlik','kimlik.html?v=6'],
-  ['video','video.html?v=6'],
-  ['oyunlar','oyunlar.html?v=6'],
-  ['karakterler','karakterler.html?v=6'],
-  ['iletisim','iletisim.html?v=6'],
-  ['final','final.html?v=6'], // yüz geri gelir, tıklayınca son.js oynar
+  ['giris','giris.html?v=7'],
+  ['posterler','islerim.html?v=7'],
+  ['kimlik','kimlik.html?v=7'],
+  ['video','video.html?v=7'],
+  ['oyunlar','oyunlar.html?v=7'],
+  ['karakterler','karakterler.html?v=7'],
+  ['iletisim','iletisim.html?v=7'],
+  ['final','final.html?v=7'], // yüz geri gelir, tıklayınca son.js oynar
 ]
 const ara=(a,b,c)=>Math.min(c,Math.max(b,a)), kar=(a,b,p)=>a+(b-a)*p, yumusak=p=>p*p*(3-2*p)
 const sakin=matchMedia('(prefers-reduced-motion: reduce)')
@@ -21,7 +21,10 @@ const pencere=o=>{ try{ return o.f.contentWindow?.gomulu?o.f.contentWindow:null 
 const belge=o=>pencere(o)?.document
 const boy=()=>B[1].k.offsetTop||innerHeight
 // Kaydırma tamamen serbesttir, sayfa kendiliğinden hiçbir yere süzülmez. Yalnız menü ve klavye bölüme götürür, yeni bir hareket onu da keser.
-let yolda=null, tekerY=null, tekerH=0 // tekerY, tekerH: yumuşatılan tekerleğin şu anki yeri ve hedefi (hareket.js)
+let yolda=null, tekerY=null, tekerH=0 // tekerY, tekerH: yumuşatılan tekerleğin şu anki yeri ve hedefi
+const LERP=.08 // fare tekerleğinin ağırlığı, Lenis'teki lerp ile aynı ölçü: küçüldükçe daha ağır süzülür
+// Basamaklı fare tekerleği mi? Dokunmatik yüzey ve Magic Mouse zaten akıcıdır (wheelDelta = 3 x delta), tarayıcıya bırakılır.
+const tekerlekMi=e=>{ const w=Math.abs(e.wheelDeltaY||0), y=Math.abs(e.deltaY); return !sakin.matches&&(e.deltaMode===1||w>0&&w%120===0&&Math.abs(w-3*y)>.5) }
 const yavas=p=>p<.5?4*p*p*p:1-(2-2*p)**3/2
 function gitBolum(i,ani){ // menü ve klavye
   tekerY=null; i=ara(i,0,B.length-1); const hedef=i*boy(), fark=Math.abs(hedef-scrollY)/boy()
@@ -29,19 +32,19 @@ function gitBolum(i,ani){ // menü ve klavye
   yolda={i,bas:scrollY,t:0,sure:fark<.6?.45+fark*.5:Math.min(2.2,.95+fark*.2)}
 }
 function yolAdim(dt){
-  if(tekerY!==null){ tekerY+=(tekerH-tekerY)*(1-Math.exp(-dt*13)); if(Math.abs(tekerH-tekerY)<.5) tekerY=tekerH; scrollTo({top:tekerY,behavior:'instant'}); if(tekerY===tekerH) tekerY=null; return }
+  if(tekerY!==null){ tekerY+=(tekerH-tekerY)*(1-Math.exp(-dt*60*LERP)); if(Math.abs(tekerH-tekerY)<.5) tekerY=tekerH; scrollTo({top:tekerY,behavior:'instant'}); if(tekerY===tekerH) tekerY=null; return }
   if(!yolda) return
   const h=yolda.i*boy(); yolda.t+=dt/yolda.sure; const p=Math.min(1,yolda.t); scrollTo({top:kar(yolda.bas,h,yavas(p)),behavior:'instant'}); if(p===1) yolda=null
 }
 function teker(e){ // tekerlek ve dokunmatik yüzey; sayfaların içinden de gelir (bolum.js)
   if(akis.mesgul?.()){ e.preventDefault(); return } if(e.ctrlKey||A.engel||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY) return
-  yolda=null; if(!window.tekerYumusat) return
+  yolda=null; if(!window.tekerYumusat&&!tekerlekMi(e)){ tekerY=null; return }
   e.preventDefault(); if(tekerY===null) tekerH=tekerY=scrollY; tekerH=ara(tekerH+e.deltaY*[1,40,innerHeight][e.deltaMode],0,(B.length-1)*boy())
 }
 function tus(e){ if(e.defaultPrevented||A.engel||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,[contenteditable]')) return
   const y={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.target.closest?.('button,a,[role=button],video')?0:e.shiftKey?-1:1,Home:-99,End:99}[e.key]; if(!y) return; e.preventDefault(); if(!akis.mesgul?.()) gitBolum((yolda?yolda.i:Math.round(A.s))+y) }
 const parmak=v=>{ if(v) yolda=tekerY=null }
-window.akis={teker,tus,parmak,git:y=>gitBolum(Math.round(A.s)+y),fare(){},kayiyor:()=>!!yolda||tekerY!==null||Math.abs(A.hiz)>40}
+window.akis={teker,tus,parmak,git:y=>gitBolum(Math.round(A.s)+y),fare(){},kayiyor:()=>!!yolda||Math.abs(A.hiz)>40}
 
 // Bölümleri sırayla yükle, önce bakılan
 const ilk=Math.max(0,B.findIndex(o=>'#'+o.ad===location.hash)); history.scrollRestoration='manual'
