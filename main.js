@@ -11,7 +11,7 @@ let w,h,size,dpr,unit,tiles=[],gesture,open=false,progress=0,target=0,velocity=0
 let start=0,last=0,px=0,py=0,lookX=0,lookY=0,pulse=0,preview=0
 const stretch={x:0,y:0,vx:0,vy:0,ax:256,ay:256,tx:0,ty:0}
 function resize(){
-  w=innerWidth;h=innerHeight;dpr=Math.min(2,devicePixelRatio)
+  w=innerWidth;h=innerHeight;dpr=Math.max(1,Math.min(2,devicePixelRatio,Math.sqrt((window.gomulu&&parent.akis.nokta||3.4e6)/(w*h))))
   size=Math.min(h*.46,w*.61)
   for(const c of [ctx,dark]){
     c.canvas.width=Math.round(w*dpr);c.canvas.height=Math.round(h*dpr)
@@ -326,7 +326,7 @@ function animate(t){
   ctx.clearRect(0,0,w,h);layer(ctx,false,t);reveal(t,dt)
   requestAnimationFrame(animate)
 }
-addEventListener('resize',resize)
+addEventListener('resize',resize); window.kaliteDegisti=resize
 window.basla=()=>{start=0;pulse=preview=0;for(const tile of tiles)tile.life=tile.value=0} // açılış animasyonunu baştan oynat (son.js çağırır)
 resize()
 Promise.all([...images.map(img=>img.decode()),document.fonts.load('24px Marker'),document.fonts.load('24px Kalam')]).then(()=>{prepareFlame();requestAnimationFrame(animate)})

@@ -12,22 +12,22 @@ const VIDEOLAR=[
 const $=s=>document.querySelector(s), N=VIDEOLAR.length, bekle=ms=>new Promise(r=>setTimeout(r,ms))
 const sakin=matchMedia('(prefers-reduced-motion: reduce)'), govde=document.body
 const video=$('video'), ekran=$('#ekran'), ilerle=$('#ilerle'), karinca=$('#karinca'), kc=karinca.getContext('2d')
-let secili=0, istek=0
+let secili=0, istek=0, yaziHazir=false
 const damga=t=>[t/60,t%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':')
 // Basit yerel sunucu ileri sarmayı desteklemiyor, orada dosya önce belleğe alınır. Yayında video akarak gelir.
 const yerel=['127.0.0.1','localhost'].includes(location.hostname)
 const adres=async v=>!v.dosya?'':!yerel?v.dosya+'.mp4':v.url??=fetch(v.dosya+'.mp4').then(r=>r.ok?r.blob():Promise.reject(new Error(r.status))).then(b=>URL.createObjectURL(b)).catch(e=>{ v.url=null; throw e })
 // Örnek kasetin ön izlemesi: kadraj çizgileri ve oranıyla boş bir kare
 function onIzle(v,no){
-  if(v.dosya) return v.dosya+'.jpg'; if(v.kare) return v.kare
-  const G=v.yatay?1280:720, Y=v.yatay?720:1280, k=document.createElement('canvas'), c=k.getContext('2d'), m='#1d0120'; k.width=G; k.height=Y
+  if(v.dosya) return v.dosya+'.jpg'; if(v.kare||!yaziHazir) return v.kare||''
+  const G=v.yatay?1280:720, Y=v.yatay?720:1280, k=document.createElement('canvas'), c=k.getContext('2d'), m='#1d0120'; k.width=G*.6; k.height=Y*.6; c.scale(.6,.6)
   c.fillStyle=v.renk; c.fillRect(0,0,G,Y); c.save(); c.translate(G/2,Y*.62); c.fillStyle='#ffffff66'; for(let i=0;i<14;i++){ c.rotate(Math.PI/7); c.beginPath(); c.moveTo(0,0); c.lineTo(-150,-1300); c.lineTo(150,-1300); c.fill() } c.restore()
   c.lineWidth=12; c.strokeStyle=m; c.lineJoin=c.lineCap='round'
   c.fillStyle='#fff2ff'; c.beginPath(); c.arc(G*(.3+no%3*.2),Y*(v.yatay?.72:.6),v.yatay?112:150,0,7); c.fill(); c.stroke()
   for(const [r,h,a] of [['#4a0f56',.66,2],['#300432',.79,5]]){ c.fillStyle=r; c.beginPath(); c.moveTo(-20,Y+20); for(let x=-20;x<=G+20;x+=20) c.lineTo(x,Y*h+Math.sin(x*.006+a+no)*Y*.045); c.lineTo(G+20,Y+20); c.closePath(); c.fill(); c.stroke() }
   const p=56, u=90; c.lineWidth=14; for(const [x,y,a,b] of [[p,p,1,1],[G-p,p,-1,1],[p,Y-p,1,-1],[G-p,Y-p,-1,-1]]){ c.strokeStyle=y>Y/2?'#fff2ff':m; c.beginPath(); c.moveTo(x+a*u,y); c.lineTo(x,y); c.lineTo(x,y+b*u); c.stroke() }
   c.textAlign='center'; c.fillStyle=m; c.font='190px Marker'; c.save(); c.translate(G/2,Y*(v.yatay?.27:.3)); c.rotate(-.05); c.fillText(v.yatay?'16:9':'9:16',0,40); c.font='62px Kalam'; c.fillText(v.yatay?'Yatay video':'Dikey video',0,128); c.restore()
-  c.fillStyle='#fff2ff'; c.font='46px Kalam'; c.fillText('Ön izleme',G/2,Y*.93); return v.kare=k.toDataURL('image/webp',.9)
+  c.fillStyle='#fff2ff'; c.font='46px Kalam'; c.fillText('Ön izleme',G/2,Y*.93); return v.kare=k.toDataURL('image/jpeg',.88)
 }
 function hazirla(i){
   secili=i; const v=VIDEOLAR[i]; video.pause(); video.removeAttribute('src'); video.load(); video.poster=onIzle(v,i); govde.classList.toggle('ornek',!v.dosya)
@@ -119,4 +119,4 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&govde.classList.contains('acik')){ rafAc(false); $('#tumu').focus() } })
 hazirla(0)
-Promise.all(['190px Marker','62px Kalam'].map(f=>document.fonts.load(f))).then(()=>{ for(const v of VIDEOLAR) v.kare=null; video.poster=onIzle(VIDEOLAR[secili],secili); yedekle() }).catch(()=>{})
+Promise.allSettled(['190px Marker','62px Kalam'].map(f=>document.fonts.load(f))).then(()=>{ yaziHazir=true; video.poster=onIzle(VIDEOLAR[secili],secili); yedekle() })

@@ -58,11 +58,20 @@ const yukle=o=>o.soz??=new Promise(r=>{ o.f.onload=r; setTimeout(r,4000); o.f.sr
 addEventListener('wheel',teker,{passive:false}); addEventListener('keydown',tus); addEventListener('touchstart',()=>parmak(true),{passive:true}); for(const a of ['touchend','touchcancel']) addEventListener(a,()=>parmak(false),{passive:true})
 addEventListener('click',e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); gitBolum(B.findIndex(o=>'#'+o.ad===a.hash)) })
 addEventListener('hashchange',()=>{ const i=B.findIndex(o=>'#'+o.ad===location.hash); if(i>=0) gitBolum(i) })
-addEventListener('resize',()=>{ const i=A.s; A.G=innerWidth; A.Y=innerHeight; if(Math.abs(i-Math.round(i))<.02) gitBolum(Math.round(i),true) })
+let olcu=[innerWidth,boy()]
+addEventListener('resize',()=>{ const i=A.s; A.G=innerWidth; A.Y=innerHeight; const o=[innerWidth,boy()], ayni=o[0]===olcu[0]&&o[1]===olcu[1]; olcu=o; if(ayni) return // telefonda yalnız adres çubuğu kapandı: kaydırmaya karışma
+  if(Math.abs(i-Math.round(i))<.02) gitBolum(Math.round(i),true) })
 
 let sonY=scrollY, simdi=-1
 // Bölüm girip çıkarken içindekiler de kayar
 const KAYAN={posterler:['#track',p=>`${p*22}vw`],kimlik:['.yol',p=>`${p*45}vw`],oyunlar:['.kitap',p=>`${-p*14}vw`],karakterler:['#tuval',p=>`${Math.max(0,p)*14}vw`],iletisim:['.kart',p=>`${-p*14}vw`]}
+// Kalite: karakterin ve 3D rafın çizdiği nokta sayısının sınırı. Kareler yavaş gelirse düşer, işe yaramadıysa (ekran zaten 30 kareyse) geri döner.
+const DOKUNMA=matchMedia('(pointer:coarse)').matches, KALITE=DOKUNMA?[2.2e6,1.3e6]:[3.4e6,2e6,1.1e6]; let kat=0, ilkHiz=0, ornek=[], bosver=40; akis.nokta=KALITE[0]
+function kaliteSec(k){ kat=k; akis.nokta=KALITE[k]; ornek=[]; bosver=12; document.documentElement.classList.toggle('hafif',k>0); for(const o of B) pencere(o)?.kaliteDegisti?.() }
+function kaliteOlc(ara_){ if(document.hidden||ara_>900) return; if(bosver>0){ bosver--; return }
+  ornek.push(ara_); if(ornek.length<24) return; const m=ornek.sort((a,b)=>a-b)[12]; ornek=[]
+  if(kat&&ilkHiz&&m>ilkHiz*.88&&kat===KALITE.length-1){ kaliteSec(0); bosver=Infinity; return }
+  if(m>23&&kat<KALITE.length-1){ ilkHiz||=m; kaliteSec(kat+1) } }
 akis.mesgul=()=>typeof son!=='undefined'&&!!son
 function akisKare(ms,dt){
   yolAdim(dt)

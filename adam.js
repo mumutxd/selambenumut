@@ -211,10 +211,13 @@ function govde(ms,ox,oy,saydam){
   const [kx,ky]=don(u.kx*b,-.9*b,r), ez=ara(u.ez,-.45,.45), k=H*1.15/512; c.translate(kx*H,ky*H); c.scale(1-ez*.8,1+ez); c.rotate(r+u.kr); c.scale(k,k); yuzCiz(ms,saydam); c.restore(); return [kx,ky]
 }
 const izler=[]
+// Tuval telefonda adres çubuğu kapalıykenki boydadır (100lvh), çubuk oynadıkça yeniden kurulmaz. Yüz açılıştayken tuval hiç çizilmez.
+let tvY=tv.offsetHeight||innerHeight, bos=false; addEventListener('resize',()=>{ tvY=tv.offsetHeight||Math.max(tvY,innerHeight) })
 function ciz(ms){
-  const o=Math.min(A.net||2,devicePixelRatio), W=Math.round(A.G*o), Yy=Math.round(A.Y*o); if(tv.width!==W||tv.height!==Yy){ tv.width=W; tv.height=Yy }
-  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,W,Yy); const g=pencere(B[0]), bende=A.s>.004||u.mod!=='yol'; if(g) g.yuzYok=bende; if(son?.dondu&&g) g.yuzYok=false
-  dokun.style.touchAction=finalde()?'pan-y':''; dokun.classList.toggle('tikla',finalde()); dokun.style.display=A.engel||A.s<.3&&u.mod==='yol'?'none':'block'; if(A.engel) return
+  const g=pencere(B[0]), bende=A.s>.004||u.mod!=='yol', bosMu=!bende&&!son; if(bosMu!==bos){ bos=bosMu; tv.style.display=bos?'none':'' }
+  const o=Math.max(1,Math.min(2,devicePixelRatio,Math.sqrt((akis.nokta||3.4e6)/(A.G*tvY)))), W=Math.round(A.G*o), Yy=Math.round(tvY*o); if(!bos&&(tv.width!==W||tv.height!==Yy)){ tv.width=W; tv.height=Yy }
+  c.setTransform(1,0,0,1,0,0); if(!bos) c.clearRect(0,0,W,Yy); if(g) g.yuzYok=bende; if(son?.dondu&&g) g.yuzYok=false
+  dokun.style.touchAction=finalde()?'pan-y':''; dokun.classList.toggle('tikla',finalde()); dokun.style.display=A.engel||A.s<.3&&u.mod==='yol'?'none':'block'; if(A.engel||bos) return
   c.setTransform(o,0,0,o,0,0); c.globalAlpha=1; c.lineCap=c.lineJoin='round'; gecisCiz(c,ms); if(!bende&&!son||!YUZ['12']) return
   if(sonCiz(ms)) return
   const h=u.hedef, {H,b}=u, yol=u.mod==='yol'
@@ -244,7 +247,7 @@ dokun.onpointerup=dokun.onpointercancel=e=>{ if(!tut) return; tut=null; if(final
 
 let once=0
 function kare(ms){
-  requestAnimationFrame(kare); const dt=ara((ms-once)/1000,.001,.033); once=ms
+  requestAnimationFrame(kare); window.kaliteOlc?.(ms-once); const dt=ara((ms-once)/1000,.001,.033); once=ms
   akisKare(ms,dt); bakX+=(ara((fx-u.x)/(A.G*.4),-1,1)-bakX)*.13; bakY+=(ara((fy-u.y)/(A.Y*.4),-1,1)-bakY)*.13
   adim(dt); ciz(ms)
 }
