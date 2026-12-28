@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { RENK, modelYukle, metalCevre, nefes, figur, yay, clamp, sakin } from './ortak.js'
+import { RENK, modelYukle, akit, metalCevre, nefes, figur, yay, clamp, sakin } from './ortak.js'
 import { KARAKTERLER } from './karakterler.js'
 import { ESYALAR } from './esyalar.js'
 import { dioramaModel, dioramaFigur } from './diorama.js'
@@ -84,8 +84,8 @@ function kart(m){
 let cevre
 const yansit=f=>{ if(f.userData.m.yuzey) f.children[0].material.envMap=cevre??=metalCevre(cizer) }
 // Dev maketin vitrini: arkada boyalı gök, önde boydan cam
-function genisKur(m,g,y){
-  const {en,boy}=GENIS, kd=1.16, f=dioramaFigur(m), gok=f.userData.gok, kapak=new THREE.Group()
+async function genisKur(m,g,y){
+  const {en,boy}=GENIS, kd=1.16, f=await akit(dioramaFigur(m),sakinken), gok=f.userData.gok, kapak=new THREE.Group()
   kutu(en+.06,boy+.05,.03,mur,0,boy/2,-.6,g)
   const pano=new THREE.Mesh(new THREE.PlaneGeometry(en,boy),f.userData.pano); pano.position.set(0,boy/2,-.58); g.add(pano)
   const c=document.createElement('canvas'); c.width=640; c.height=300; const q=c.getContext('2d'); q.translate(30,180); q.rotate(-.05); q.font='150px Marker,Kalam'; q.fillStyle='#f4ff36'; q.fillText(m.ad,0,0)
@@ -141,9 +141,11 @@ const sakinken=async()=>{ do await new Promise(r=>setTimeout(r,16)); while(kayiy
 const durdu=(s,h=0)=>Math.abs(s.x-h)<.002&&Math.abs(s.v)<.01
 const yerlesti=()=>durdu(kay,hedefX)&&durdu(yakin,bak?1:0)&&durdu(ac,acik>=0?1:0)&&Math.abs(kilY-(gorunum==='kil'?2.4:-.2))<.01&&Math.abs(silY-(gorunum==='siluet'?1:0))<.01&&esyalar.every(o=>durdu(o.sal))&&
   urunler.every((u,i)=>{ const h=i===uzeri&&!tut; return durdu(u.cik,i===acik?1:0)&&durdu(u.egY,h?-.16:0)&&durdu(u.egX,h?.16:0)&&durdu(u.bur)&&Math.abs(u.hiz)<.01&&(i===acik||Math.abs(u.aci)<.002) })
+// Çizilen nokta sayısının sınırı. Bilgisayar zorlanırsa akış (akis.js) sınırı düşürür.
+const kalite=()=>{ try{ return window.gomulu&&parent.akis.nokta||3.4e6 }catch{ return 3.4e6 } }
 function boyutla(){
   const w=innerWidth,h=innerHeight,dar=w<h, tan=Math.tan(Math.PI*14/180)
-  cizer.setPixelRatio(Math.min(2,devicePixelRatio)); cizer.setSize(w,h,false)
+  cizer.setPixelRatio(Math.max(1,Math.min(2,devicePixelRatio,Math.sqrt(kalite()/(w*h))))); cizer.setSize(w,h,false)
   const ust=Math.max(58,h*.12)+(dar?8:2), toplam=RAF_ARA*rafSayisi-.42, dikey=RAF_BOY+.4
   const pay=.15, gorunen=w/h<.75?4.1:RAF_EN+pay*2
   const altBos=ek=>18+ek
@@ -188,7 +190,7 @@ function bilgiYaz(m){
   for(const k of ['ad','kim','hikaye','kisilik','fikir']){ const e=bul('#'+k); e.textContent=m[k]||''; if(e.previousElementSibling?.tagName==='H2') e.hidden=e.previousElementSibling.hidden=!m[k] }
   adYaz(m.ad)
   bul('#palet').replaceChildren(...(m.palet??=paletCikar(m)).map(r=>{ const li=document.createElement('li'); li.style.background=r; li.title=r; li.setAttribute('aria-label',r); return li }))
-  bul('#teknik').textContent=[m.geo.index.count/3,].map(n=>n.toLocaleString('tr-TR')+' üçgen')[0]+', '+m.doku.image.width+' piksel kaplama'+(m.araclar?'. '+m.araclar:'')+(m.yil?', '+m.yil:'')
+  bul('#teknik').textContent=[m.asil[0]].map(n=>n.toLocaleString('tr-TR')+' üçgen')[0]+', '+m.asil[1]+' piksel kaplama'+(m.araclar?'. '+m.araclar:'')+(m.yil?', '+m.yil:'')
   bul('#ornek').hidden=!m.ornek
 }
 function gorunumSec(g){ gorunum=g; for(const b of bul('#gorunum').children) b.setAttribute('aria-pressed',b.dataset.g===g); uyan() }
@@ -200,12 +202,27 @@ function yol(){
   document.title=(var_?KARAKTERLER[i].ad:'Karakterler')+' — Umut Seçkin'
   const p=bul('#bilgi'); p.hidden=true
   if(var_){
-    bilgiYaz(urunler[i].m); void p.offsetWidth; p.hidden=false; p.scrollTop=0; bul('#ad').focus({preventScroll:true})
+    tamGetir(i); bilgiYaz(urunler[i].m); void p.offsetWidth; p.hidden=false; p.scrollTop=0; bul('#ad').focus({preventScroll:true})
     urunler[i].hiz=sakin.matches||urunler[i].genis?0:Math.PI*3; urunler[i].aci=0; dokundu=false; uzeri=-1
     if(enCok>.01) rafaGit(raflar.userData.sol+yuva(i).x)
     if(eski<0){ gorunumSec('boya'); kilY=-.2; silY=0 }
   }else if(eski>=0) bul('#liste').children[eski]?.firstChild.focus({preventScroll:true})
   uyan()
+}
+// Kutusu açılan karakterin tam modeli iner, küçük kopyanın yerine geçer. En çok dört tam model tutulur, eskisi bırakılır.
+const TUT=4, tamlar=[]
+const giydir=(f,x)=>{ const [a,b]=f.children; a.geometry=x.geo; a.material.map=x.doku; if(x.yuzey) a.material.normalMap=x.yuzey; if(b) b.geometry=x.dis }
+const giyenler=m=>[...urunler.filter(u=>u.m===m).map(u=>u.f),...urunler.filter(u=>u.genis).flatMap(u=>u.f.userData.hedef.filter(f=>f.userData.m===m))]
+async function tamGetir(i){
+  const gerek=urunler[i].genis?urunler[i].m.parca.map(p=>p.m):[urunler[i].m]
+  for(const m of gerek.filter(m=>m.kucukMu)){
+    const v=tamlar.findIndex(t=>t.m===m); if(v>=0){ tamlar.push(...tamlar.splice(v,1)); continue }
+    const kayit={m}; tamlar.push(kayit)
+    try{ const x=await dene(()=>modelYukle(KARAKTERLER.find(k=>k.kimlik===m.kimlik))); cizer.initTexture(x.doku); await nefes(); if(x.yuzey) cizer.initTexture(x.yuzey); await nefes(); kayit.x=x; giyenler(m).forEach(f=>giydir(f,x)); uyan() }
+    catch(e){ console.warn(m.ad+' tam model inmedi, küçük kopya duruyor',e); tamlar.splice(tamlar.indexOf(kayit),1) }
+  }
+  const acikta=urunler[acik]?.genis?urunler[acik].m.parca.map(p=>p.m):[urunler[acik]?.m]
+  while(tamlar.length>TUT){ const j=tamlar.findIndex(t=>t.x&&!acikta.includes(t.m)); if(j<0) break; const [{m,x}]=tamlar.splice(j,1); giyenler(m).forEach(f=>giydir(f,m)); x.geo.dispose(); x.dis.dispose(); for(const d of [x.doku,x.yuzey]) if(d){ d.dispose(); d.image.close?.() } uyan() }
 }
 const git=i=>{ location.hash=i<0?'':KARAKTERLER[(i+adet)%adet].kimlik }
 
@@ -313,14 +330,14 @@ function cizim(ms,dt,sallan){
 // Kopan bağlantı rafı düşürmesin: her dosya üç kez denenir, yine gelmeyen karakter raftan çıkar, yazı tipi gelmezse yedeği kullanılır.
 const dene=async(is,kez=3)=>{ for(let i=1;;i++) try{ return await is() }catch(e){ if(i>=kez) throw e; await new Promise(r=>setTimeout(r,400*i)) } }
 const yazi=(ad,yol)=>document.fonts.load('100px '+ad).catch(()=>dene(()=>new FontFace(ad,`url(${new URL(yol,import.meta.url)})`).load(),2).then(y=>document.fonts.add(y))).catch(e=>console.warn(ad+' yüklenemedi',e))
-const model=k=>dene(()=>modelYukle(k)).catch(e=>{ console.error(k.ad+' yüklenemedi',e); return null })
+const model=k=>dene(()=>modelYukle(k,true)).catch(e=>{ console.error(k.ad+' yüklenemedi',e); return null })
 Promise.all([Promise.all(KARAKTERLER.map(k=>k.diorama?null:model(k))).then(g=>KARAKTERLER.map((k,i)=>{ if(!k.diorama) return g[i]; try{ return dioramaModel(k,g) }catch(e){ console.error(k.ad,e); return null } })),yazi('Marker','../assets/marker.woff'),yazi('Kalam','../assets/kalam.woff')]).then(async([gelen])=>{
   const m=gelen.filter(Boolean)
   if(!m.length) throw new Error('Hiçbir model yüklenemedi')
   KARAKTERLER.splice(0,adet,...KARAKTERLER.filter((k,i)=>gelen[i])); adet=m.length
   const doku=bosDoku()
   for(let r=0;r<rafSayisi;r++){ rafKur(r); await nefes(); esyaDiz(r); await nefes() }
-  const kurulan=[]; for(const [i,x] of m.entries()){ kurulan.push(urunKur(x,i)); await nefes() } urunler=kurulan
+  const kurulan=[]; for(const [i,x] of m.entries()){ await sakinken(); kurulan.push(await urunKur(x,i)) } urunler=kurulan
   for(const i of YERLER.filter(i=>i<rafSayisi*KAC).slice(sade(adet))){ const y=yer(i), b=new THREE.Mesh(new THREE.PlaneGeometry(EN*.92,BOY*.92),new THREE.MeshBasicMaterial({map:doku,transparent:true})); b.position.set(y.x,y.y+BOY*.5,-DERIN/2+.05); raflar.add(b) }
   bul('#liste').replaceChildren(...KARAKTERLER.map((k,i)=>{ const li=document.createElement('li'), b=document.createElement('button'); b.textContent=k.ad+' kutusunu aç'; b.onclick=()=>git(i); b.onfocus=()=>{ if(b.matches(':focus-visible')){ uzeri=i; if(enCok>.01) rafaGit(raflar.userData.sol+yuva(i).x); uyan() } }; b.onblur=()=>{ uzeri=-1; uyan() }; li.append(b); return li }))
   // Ekran kartına parça parça gönder: tek seferde gidince sayfa donuyordu
@@ -329,6 +346,6 @@ Promise.all([Promise.all(KARAKTERLER.map(k=>k.diorama?null:model(k))).then(g=>KA
   const agir=urunler.map(u=>u.f); for(const f of agir) f.visible=false
   for(const f of agir){ await sakinken(); f.visible=true; cizer.render(sahne,kamera) }
   bul('#durum').textContent=''
-  boyutla(); kay.x=hedefX; yol(); addEventListener('hashchange',yol); addEventListener('resize',boyutla); let bek; addEventListener('esya-hazir',()=>{ clearTimeout(bek); bek=setTimeout(()=>cizim(0,.01,false),250) }); cizim(0,.04,false); bosta=9; // ekrana gelmeden hazır olsun
+  boyutla(); kay.x=hedefX; yol(); addEventListener('hashchange',yol); addEventListener('resize',boyutla); window.kaliteDegisti=()=>{ boyutla(); cizim(0,.01,false) }; let bek; addEventListener('esya-hazir',()=>{ clearTimeout(bek); bek=setTimeout(()=>cizim(0,.01,false),250) }); cizim(0,.04,false); bosta=9; // ekrana gelmeden hazır olsun
   document.addEventListener('visibilitychange',uyan); requestAnimationFrame(kare)
 }).catch(e=>{ bul('#durum').textContent='Modeller açılamadı. Sayfayı yenile.'; console.error(e) })

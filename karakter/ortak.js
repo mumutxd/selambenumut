@@ -68,12 +68,15 @@ export function kontur(u,renk=RENK.murekkep,kalin=.018){
 }
 
 export const nefes=()=>new Promise(r=>setTimeout(r)) // uzun işlerin arasında ekrana sıra ver
-// Hafif kopya (araclar/model-hafiflet.py yapar): sıkıştırılmış noktalar ve kaplama tek dosyada
-async function hafifYukle(k){
-  const y=await fetch(new URL('model/'+k.dosya+'.hafif',import.meta.url)); if(!y.ok) return null
+// Uzun hesap küçük parçalarla ilerler (function*), aralarda ekrana ve kaydırmaya sıra verir
+export const akit=async(g,bekle=nefes)=>{ let r, t=performance.now(); while(!(r=g.next()).done) if(performance.now()-t>5){ await bekle(); t=performance.now() } return r.value }
+const resimGetir=async(b,kucult)=>createImageBitmap(b,{colorSpaceConversion:'none',...(kucult&&{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'})})
+// Hafif kopya: sıkıştırılmış noktalar ve kaplama tek dosyada. ek '.raf' rafta duran küçük hâli (araclar/model-raf.py), '.hafif' kutusu açılınca inen tam model (araclar/model-hafiflet.py)
+async function hafifYukle(k,ek){
+  const y=await fetch(new URL('model/'+k.dosya+ek,import.meta.url)); if(!y.ok) return null
   const b=await y.arrayBuffer(), n=new DataView(b).getUint32(0,true), d=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))), i0=4+n
   const [h,resim]=await Promise.all([new Response(new Blob([new Uint8Array(b,i0,d.gz)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(x=>new Uint8Array(x)),
-    createImageBitmap(new Blob([new Uint8Array(b,i0+d.gz)],{type:'image/webp'}),{colorSpaceConversion:'none',...(kucuk&&{resizeWidth:1024,resizeHeight:1024,resizeQuality:'high'})})])
+    resimGetir(new Blob([new Uint8Array(b,i0+d.gz)],{type:'image/webp'}),kucuk&&ek==='.hafif')])
   let o=0; const N=d.nokta
   const oku=(hedef,adet,ek,kac,nb,f)=>{ const m=(1<<8*nb)-1; let v=0; for(let i=0;i<adet;i++){ let z=0; for(let j=0;j<nb;j++) z|=h[o+j*adet+i]<<8*j; v=(v+(z&1?-(z+1>>1):z>>1))&m; hedef[i*kac+ek]=f?f(v):v } o+=adet*nb }
   const yer=new Float32Array(N*3), yon=new Float32Array(N*3), uv=new Float32Array(N*2), uc=new Uint32Array(d.ucgen*3), es=new Uint32Array(N)
@@ -85,8 +88,10 @@ async function hafifYukle(k){
   const doku=new THREE.Texture(resim); doku.colorSpace=THREE.SRGBColorSpace; doku.flipY=false; doku.wrapS=doku.wrapT=THREE.RepeatWrapping; doku.needsUpdate=true
   const birlestir=g=>{ const p=g.attributes.position, q=new Float32Array(d.dis*3), t=new Uint32Array(uc.length); for(let i=0;i<N;i++){ const j=es[i]*3; q[j]=p.getX(i); q[j+1]=p.getY(i); q[j+2]=p.getZ(i) } for(let i=0;i<t.length;i++) t[i]=es[uc[i]]
     const x=new THREE.BufferGeometry(); x.setAttribute('position',new THREE.BufferAttribute(q,3)); x.setIndex(new THREE.BufferAttribute(t,1)); return x }
-  return {geo,doku,birlestir}
+  return {geo,doku,birlestir,asil:d.asil}
 }
+async function yuzeyYukle(ad,raf){ const al=async a=>{ const y=await fetch(new URL('model/'+a,import.meta.url)); if(!y.ok) throw new Error(a+' '+y.status); return y.blob() }
+  const b=raf?await al(ad.replace('.webp','-raf.webp')).catch(()=>al(ad)):await al(ad), t=new THREE.Texture(await resimGetir(b,kucuk&&!raf)); t.flipY=false; t.needsUpdate=true; return t }
 let yukleyici
 async function asilYukle(k){
   yukleyici??=import('three/addons/loaders/GLTFLoader.js').then(m=>new m.GLTFLoader())
@@ -95,16 +100,15 @@ async function asilYukle(k){
   return {geo:ag.geometry.applyMatrix4(ag.matrixWorld),doku:ag.material.map,birlestir:geo=>{ const x=new THREE.BufferGeometry(); x.setAttribute('position',geo.attributes.position.clone()); x.setIndex(geo.index); return mergeVertices(x,1e-3) }}
 }
 // Her modeli aynı boya getirir: tabanı y=0, en büyük ölçüsü 2 birim.
-export async function modelYukle(k){
-  const [{geo,doku,birlestir},yuzey]=await Promise.all([hafifYukle(k).then(x=>x||asilYukle(k)),(k.metal||k.heykel)&&new THREE.TextureLoader().loadAsync(new URL('model/'+(k.metal||k.dosya+'-yuzey.webp'),import.meta.url).href)]); await nefes()
-  if(yuzey) yuzey.flipY=false
+export async function modelYukle(k,raf=false){
+  const [{geo,doku,birlestir,asil},yuzey]=await Promise.all([(raf?hafifYukle(k,'.raf'):Promise.resolve()).then(x=>x||hafifYukle(k,'.hafif')).then(x=>x||asilYukle(k)),(k.metal||k.heykel)&&yuzeyYukle(k.metal||k.dosya+'-yuzey.webp',raf)]); await nefes()
   geo.rotateY(k.don*Math.PI/180)
   geo.computeBoundingBox()
   const b=geo.boundingBox, o=b.getSize(new THREE.Vector3()), s=2/Math.max(o.x,o.y,o.z*.85)
   geo.translate(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2).scale(s,s,s)
   await nefes(); const dis=birlestir(geo); dis.computeVertexNormals(); await nefes()
   doku.anisotropy=8
-  return {...k,geo,dis,doku,yuzey,boy:o.y*s,en:o.x*s,derin:o.z*s}
+  return {...k,asil:asil||[geo.index.count/3,doku.image.width],kucukMu:!!asil,geo,dis,doku,yuzey,boy:o.y*s,en:o.x*s,derin:o.z*s}
 }
 export function figur(m,{noktali=false,konturRenk,kalin,u}={}){
   u??={burul:{value:0},kil:{value:-1},sil:{value:0}}

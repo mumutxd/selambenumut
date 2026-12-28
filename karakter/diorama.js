@@ -15,8 +15,8 @@ const kiyi=z=>.3+.2*Math.sin(z*3.1+.6)+.24*(gur(z*5+9,2)-.5)
 export function dioramaModel(k,modeller){
   const parca=k.diorama.map(p=>({...p,m:modeller.find(m=>m?.kimlik===p.kim)}))
   if(parca.some(p=>!p.m)) throw new Error('dioramanın figürü eksik')
-  const say=parca.reduce((t,p)=>t+p.m.geo.index.count,0)
-  return {...k,parca,boy:BOY,en:EN,derin:DERIN,geo:{index:{count:say}},doku:parca[0].m.doku}
+  const say=parca.reduce((t,p)=>t+p.m.asil[0],0)
+  return {...k,parca,boy:BOY,en:EN,derin:DERIN,asil:[say,parca[0].m.asil[1]]}
 }
 function yukseklik(x,z,parca){
   const d=x-kiyi(z), kara=yum(-.05,.45,d)
@@ -38,11 +38,11 @@ vec3 rk(float r,float g,float b){ return pow(vec3(r,g,b)/255.,vec3(2.2)); }
 const BITIR='\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n'
 
 // ---- Kaya ve deniz dibi
-function kaya(u,parca,g){
+function* kaya(u,parca,g){
   const NX=300, NZ=92, yer=[], renk=[], yan=[], uc=[], c=new THREE.Color(), k=new THREE.Color(), T=new Float32Array((NX+1)*(NZ+1))
-  for(let j=0;j<=NZ;j++) for(let i=0;i<=NX;i++) T[j*(NX+1)+i]=yukseklik((i/NX-.5)*EN,(j/NZ-.5)*DERIN,parca)
+  for(let j=0;j<=NZ;j++,yield) for(let i=0;i<=NX;i++) T[j*(NX+1)+i]=yukseklik((i/NX-.5)*EN,(j/NZ-.5)*DERIN,parca)
   const h=(i,j)=>T[clamp(j,0,NZ)*(NX+1)+clamp(i,0,NX)]
-  for(let j=0;j<=NZ;j++) for(let i=0;i<=NX;i++){
+  for(let j=0;j<=NZ;j++,yield) for(let i=0;i<=NX;i++){
     const x=(i/NX-.5)*EN, z=(j/NZ-.5)*DERIN, y=h(i,j), egim=Math.hypot((h(i+1,j)-h(i-1,j))*NX/EN/2,(h(i,j+1)-h(i,j-1))*NZ/DERIN/2), l=kat(x*6+3,z*6)
     c.set('#4d4650').lerp(k.set('#8f8078'),clamp(l*1.5-.3)) // çıplak kaya
     c.lerp(k.set('#59683a'),yum(.75,.25,egim)*yum(.05,.16,y-SU)*yum(.42,.58,kat(x*3+20,z*3))*.85) // düzlükte yosun
@@ -151,9 +151,9 @@ function cakma(k,geoler){
   dal(k.x,k.y,k.yon,k.boy,.013,k.s)
   return [yer,hale].map(l=>{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(l,3)); return g })
 }
-export function dioramaFigur(m){
+export function* dioramaFigur(m){
   const v=x=>({value:x}), u={burul:v(0),kil:v(-1),sil:v(0),zaman:v(3),tur:v(.62),sim:v(0),simX:v(.5),oran:v(1.4)}, grup=new THREE.Group(), hedef=[]
-  kaya(u,m.parca,grup); grup.add(deniz(u,m.parca))
+  yield* kaya(u,m.parca,grup); yield; grup.add(deniz(u,m.parca)); yield
   // Maket kaidesi: koyu cila, ince pirinç şerit
   const kaide=(w,h,d,y,renk,puruz,metal)=>{ const x=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:renk,roughness:puruz,metalness:metal})); x.position.y=y; grup.add(x) }
   kaide(EN+.14,.1,DERIN+.14,.05,'#1b0a20',.35,0); kaide(EN+.05,.03,DERIN+.05,.115,'#d9a441',.3,.25)
