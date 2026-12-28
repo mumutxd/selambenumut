@@ -1,13 +1,13 @@
 // Bütün bölümler tek uzun sayfada alt alta. Her bölüm kendi dosyasında durur, burada sıralanır.
 const BOLUMLER=[ // ad, dosya
-  ['giris','giris.html?v=4'],
-  ['posterler','islerim.html?v=4'],
-  ['kimlik','kimlik.html?v=4'],
-  ['video','video.html?v=4'],
-  ['oyunlar','oyunlar.html?v=4'],
-  ['karakterler','karakterler.html?v=4'],
-  ['iletisim','iletisim.html?v=4'],
-  ['final','final.html?v=4'], // yüz geri gelir, tıklayınca son.js oynar
+  ['giris','giris.html?v=5'],
+  ['posterler','islerim.html?v=5'],
+  ['kimlik','kimlik.html?v=5'],
+  ['video','video.html?v=5'],
+  ['oyunlar','oyunlar.html?v=5'],
+  ['karakterler','karakterler.html?v=5'],
+  ['iletisim','iletisim.html?v=5'],
+  ['final','final.html?v=5'], // yüz geri gelir, tıklayınca son.js oynar
 ]
 const ara=(a,b,c)=>Math.min(c,Math.max(b,a)), kar=(a,b,p)=>a+(b-a)*p, yumusak=p=>p*p*(3-2*p)
 const sakin=matchMedia('(prefers-reduced-motion: reduce)')
@@ -20,10 +20,8 @@ const B=BOLUMLER.map(([ad,dosya])=>{
 const pencere=o=>{ try{ return o.f.contentWindow?.gomulu?o.f.contentWindow:null }catch{ return null } }
 const belge=o=>pencere(o)?.document
 const boy=()=>B[1].k.offsetTop||innerHeight
-// Kaydırma serbesttir, hiçbir yerde kilitlenmez. El çekilip hareket sönünce sayfa en yakın bölüme yumuşakça süzülür;
-// yeni bir hareket gelirse yardım hemen bırakır.
-const SAKINLIK=200, YUMUSAKLIK=4.6 // ms ve yay hızı: küçük değer daha ağır süzülür
-let yolda=null, elAni=0, elde=false, yon=0
+// Kaydırma tamamen serbesttir, sayfa kendiliğinden hiçbir yere süzülmez. Yalnız menü ve klavye bölüme götürür, yeni bir hareket onu da keser.
+let yolda=null
 const yavas=p=>p<.5?4*p*p*p:1-(2-2*p)**3/2
 function gitBolum(i,ani){ // menü ve klavye
   i=ara(i,0,B.length-1); const hedef=i*boy(), fark=Math.abs(hedef-scrollY)/boy()
@@ -31,23 +29,17 @@ function gitBolum(i,ani){ // menü ve klavye
   yolda={i,bas:scrollY,t:0,sure:fark<.6?.45+fark*.5:Math.min(2.2,.95+fark*.2)}
 }
 function yolAdim(dt){
-  if(yolda){
-    const h=yolda.i*boy()
-    if(yolda.yay){ for(let n=0;n<4;n++){ const q=dt/4; yolda.v+=((h-yolda.x)*YUMUSAKLIK**2-yolda.v*2*YUMUSAKLIK)*q; yolda.x+=yolda.v*q } const bitti=Math.abs(h-yolda.x)<.4&&Math.abs(yolda.v)<6; scrollTo({top:bitti?h:yolda.x,behavior:'instant'}); if(bitti) yolda=null; return }
-    yolda.t+=dt/yolda.sure; const p=Math.min(1,yolda.t); scrollTo({top:kar(yolda.bas,h,yavas(p)),behavior:'instant'}); if(p===1) yolda=null; return
-  }
-  const n=performance.now(), s=scrollY/boy(), f=s-Math.floor(s); if(Math.abs(scrollY-sonY)>.6){ elAni=Math.max(elAni,n-60); yon=Math.sign(scrollY-sonY) }
-  if(elde||A.engel||akis.mesgul?.()||sakin.matches||n-elAni<SAKINLIK||f<.002||f>.998) return
-  yolda={yay:true,i:ara(Math.floor(s)+(f>(yon>0?.22:.78)?1:0),0,B.length-1),x:scrollY,v:ara(A.hiz,-900,900)} // gittiği yöne doğru yardım eder
+  if(!yolda) return
+  const h=yolda.i*boy(); yolda.t+=dt/yolda.sure; const p=Math.min(1,yolda.t); scrollTo({top:kar(yolda.bas,h,yavas(p)),behavior:'instant'}); if(p===1) yolda=null
 }
 function teker(e){ // tekerlek ve dokunmatik yüzey; sayfaların içinden de gelir (bolum.js)
   if(akis.mesgul?.()){ e.preventDefault(); return } if(e.ctrlKey||A.engel||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY) return
-  yolda=null; elAni=performance.now(); yon=Math.sign(e.deltaY)
+  yolda=null
 }
 function tus(e){ if(e.defaultPrevented||A.engel||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,[contenteditable]')) return
   const y={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.target.closest?.('button,a,[role=button],video')?0:e.shiftKey?-1:1,Home:-99,End:99}[e.key]; if(!y) return; e.preventDefault(); if(!akis.mesgul?.()) gitBolum((yolda?yolda.i:Math.round(A.s))+y) }
-const parmak=v=>{ elde=v; elAni=performance.now(); if(v) yolda=null }
-window.akis={teker,tus,parmak,git:y=>gitBolum(Math.round(A.s)+y),fare(){},kayiyor:()=>Math.abs(A.hiz)>40||Math.abs(A.s-Math.round(A.s))>.01}
+const parmak=v=>{ if(v) yolda=null }
+window.akis={teker,tus,parmak,git:y=>gitBolum(Math.round(A.s)+y),fare(){},kayiyor:()=>!!yolda||Math.abs(A.hiz)>40}
 
 // Bölümleri sırayla yükle, önce bakılan
 const ilk=Math.max(0,B.findIndex(o=>'#'+o.ad===location.hash)); history.scrollRestoration='manual'
