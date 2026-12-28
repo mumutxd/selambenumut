@@ -1,13 +1,13 @@
 // Her kayıt rafta bir kaset. yatay:true olanlar televizyonda, diğerleri telefonda açılır.
-// Şimdilik hepsi örnek: tıklayınca yalnız ön izleme görünür. Gerçek video için assets/video içine aynı adlı .mp4 ve .jpg koy,
+// dosya'sı olmayanlar örnek: tıklayınca yalnız ön izleme görünür. Gerçek video için assets/video içine aynı adlı .mp4 ve .jpg koy,
 // kayda dosya:'assets/video/adi' ekle; oynat düğmesi ve süre çubuğu o kasette kendiliğinden gelir.
 const VIDEOLAR=[
+  {ad:'Cannonfall',kurgu:'Reklam filmi',renk:'#ff6a4d',yatay:true,dosya:'assets/video/cannonfall-reklam'},
   {ad:'Dikey video',kurgu:'Örnek 1',renk:'#ff987e'},
   {ad:'Yatay video',kurgu:'Örnek 1',renk:'#83deff',yatay:true},
   {ad:'Dikey video',kurgu:'Örnek 2',renk:'#f4ff36'},
   {ad:'Yatay video',kurgu:'Örnek 2',renk:'#ff9fd6',yatay:true},
   {ad:'Dikey video',kurgu:'Örnek 3',renk:'#bd9dff'},
-  {ad:'Yatay video',kurgu:'Örnek 3',renk:'#ff987e',yatay:true},
 ]
 const $=s=>document.querySelector(s), N=VIDEOLAR.length, bekle=ms=>new Promise(r=>setTimeout(r,ms))
 const sakin=matchMedia('(prefers-reduced-motion: reduce)'), govde=document.body
@@ -47,7 +47,7 @@ function yenile(){
   const o=!video.paused, v=VIDEOLAR[secili]; govde.classList.toggle('oynuyor',o)
   $('#oynat').setAttribute('aria-label',o?'Duraklat':'Oynat'); ekran.setAttribute('aria-label',(!v.dosya?'Sıradaki kaset. Ekranda: ':o?'Duraklat: ':'Oynat: ')+v.ad+' '+v.kurgu)
 }
-function sure(){ const d=Number.isFinite(video.duration)?video.duration:0; ilerle.disabled=!d; ilerle.max=d||1; ilerle.value=video.currentTime; ilerle.style.setProperty('--p',(d?video.currentTime/d*100:0)+'%'); $('#sure').textContent=damga(video.currentTime)+(d?' / '+damga(d):'') }
+function sure(){ const d=Number.isFinite(video.duration)?video.duration:0; ilerle.disabled=!d; ilerle.max=d||1; ilerle.value=video.currentTime; ilerle.style.setProperty('--p',(d?video.currentTime/d*100:0)+'%'); $('#sure').textContent=damga(video.currentTime) }
 video.onplay=video.onpause=yenile; video.ontimeupdate=video.onloadedmetadata=sure
 ilerle.oninput=()=>{ video.currentTime=+ilerle.value; sure() }
 ekran.onclick=$('#oynat').onclick=degis

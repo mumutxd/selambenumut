@@ -107,7 +107,7 @@ body.yatay{--e:48vw}
 .maskot{width:9.5dvh;left:50%}
 #tumu{right:14px;font-size:17px}
 #kutular{--k:13dvh;grid-template:64px 1fr/1fr 1fr;gap:8px;padding:0 8px 8px}
-.oynatici{grid-column:1/3;grid-row:1;flex-direction:row;align-items:center!important;padding:0 10px!important;gap:10px}.agiz{flex:0 0 34%;height:34px}.tuslar{gap:0}#sure{font-size:14px}.ok,#oynat{width:40px}
+.oynatici{grid-column:1/3;grid-row:1;flex-direction:row;align-items:center!important;padding:0 10px!important;gap:10px}.agiz{display:none}.tuslar{gap:0}#sure{font-size:14px}.ok,#oynat{width:40px}
 .goz{padding:0 6px}.sus:nth-child(n+6){display:none}
 .acik{--raf:calc(100dvh - 240px)!important}.acik #tv{transform:scale(.26)}
 .acik #kutular{--k:min(25dvh,46vw);--sira:33dvh;gap:0 20px;background:repeating-linear-gradient(transparent 0 calc(var(--sira) - 5.2dvh),var(--m) 0 calc(var(--sira) - 4.8dvh),#f4ff36 0 calc(var(--sira) - 3dvh),var(--m) 0 calc(var(--sira) - 2.6dvh),transparent 0 var(--sira)) local,#3a0a45}
