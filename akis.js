@@ -1,13 +1,13 @@
 // Bütün bölümler tek uzun sayfada alt alta. Her bölüm kendi dosyasında durur, burada sıralanır.
 const BOLUMLER=[ // ad, dosya
-  ['giris','giris.html'],
-  ['posterler','islerim.html?v=2'],
-  ['kimlik','kimlik.html'],
-  ['video','video.html'],
-  ['oyunlar','oyunlar.html'],
-  ['karakterler','karakterler.html'],
-  ['iletisim','iletisim.html'],
-  ['final','final.html'], // yüz geri gelir, tıklayınca son.js oynar
+  ['giris','giris.html?v=4'],
+  ['posterler','islerim.html?v=4'],
+  ['kimlik','kimlik.html?v=4'],
+  ['video','video.html?v=4'],
+  ['oyunlar','oyunlar.html?v=4'],
+  ['karakterler','karakterler.html?v=4'],
+  ['iletisim','iletisim.html?v=4'],
+  ['final','final.html?v=4'], // yüz geri gelir, tıklayınca son.js oynar
 ]
 const ara=(a,b,c)=>Math.min(c,Math.max(b,a)), kar=(a,b,p)=>a+(b-a)*p, yumusak=p=>p*p*(3-2*p)
 const sakin=matchMedia('(prefers-reduced-motion: reduce)')
