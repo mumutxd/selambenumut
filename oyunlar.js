@@ -2,30 +2,36 @@
 //   {ad:'Oyun adı', not:'Tanıtım yazısı', bilgi:{Motor:'Unity'}, gorsel:'assets/oyunlar/oyun.webp', renk:'#ff6a4d'}
 // gorsel kare olsun: hem CD kapağına hem arkasından çıkan diske basılır.
 // indir:{appstore:'adres',play:'adres'} yazılırsa mağaza düğmeleri çıkar.
+// oyna:'adres' yazılırsa Oyna düğmesi çıkar, CD kabından fırlayıp oyunu açar (oyna.js). ekran: masadaki monitörde görünen.
 // Sona BOS kadar boş cep eklenir.
 const OYUNLAR=[
   {ad:'Cannonfall',gorsel:'assets/cannonfall-ikon.webp',alt:'Cannonfall uygulama ikonu: bandanalı kuru kafa ve çapraz toplar',renk:'#ff6a4d',
    not:'Unity ile geliştirdiğimiz mobil korsan oyununda kod ve oyun tasarımını yönetiyorum. Gemi kontrolleri, yetenekler ve deniz savaşları üzerine çalışıyorum.',
    indir:{appstore:'https://apps.apple.com/app/id6821364984',play:'https://play.google.com/store/apps/details?id=io.cannonfall.game'},
    bilgi:{Motor:'Unity',Platform:'Mobil',Rolüm:'Kod ve oyun tasarımı'}},
+  {ad:'Akış',gorsel:'assets/oyunlar/akis.webp',alt:'Akış oyununun kapağı: ters şapkalı Umut, havuzun üstünde kaykayıyla havada',renk:'#23edff',ekran:'akis',
+   not:'Kendi odamda minicik kaldığım bir kaykay oyunu. Havuzda kay, vantilatörle tavana uç, posterin içinden Yorgan Dağı’na geç. Müzikler benim listemden.',
+   oyna:'oyun/akis/index.html?v=8',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
 ]
-const BOS=2, M='#1d0120', $=s=>document.querySelector(s), masa=$('#masa'), kitap=$('.kitap'), etiket=$('.etiketler'), oklar=$('.oklar')
+const BOS=1, M='#1d0120', $=s=>document.querySelector(s), masa=$('#masa'), kitap=$('.kitap'), etiket=$('.etiketler'), oklar=$('.oklar')
 const SAYFA=[...OYUNLAR,...Array.from({length:BOS},(_,i)=>({ad:'Yeni oyun',bos:i+1,renk:['#bd9dff','#23edff'][i%2]}))], N=SAYFA.length
 const MAGAZA={
   appstore:['App Store','<rect x="2" y="2" width="44" height="44" rx="11" fill="#1a8cff" stroke="#1d0120" stroke-width="3"/><path d="M26.5 11 16.4 28.500M21.500 11l10.600 18.400M10.500 28.500h17M32.500 28.500h5M14.600 32.500l-1.800 3.200M33.600 32.500l1.800 3.200" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
   play:['Google Play','<path d="M9 5.500 28 24 9 42.500Z" fill="#23c8ff"/><path d="M9 5.500 33.500 18.700 28 24Z" fill="#2fdc7c"/><path d="M9 42.500 33.500 29.300 28 24Z" fill="#ff4f5e"/><path d="M33.500 18.700 43 24l-9.500 5.300L28 24Z" fill="#ffcf33"/><path d="M9 5.500 43 24 9 42.500Z" fill="none" stroke="#1d0120" stroke-width="3" stroke-linejoin="round"/>'],
 }
 const yeni=(sinif,ic='')=>{ const e=document.createElement('div'); e.className=sinif; e.innerHTML=ic; return e }
+const oynaBag=o=>{ const a=document.createElement('a'); a.href=o.oyna; a.draggable=false; a.onclick=e=>{ let u; try{ u=parent!==window&&parent.oyunAc }catch{} if(!u||e.metaKey||e.ctrlKey) return; e.preventDefault(); u(o.oyna,o.gorsel,kitap.querySelector('.yuz.acik .disk')) }; return a }
 function sahne(o){
   const cep=yeni('cep'), d=yeni('disk'); cep.append(d); if(o.bos){ d.innerHTML='<b aria-hidden="true">?</b>'; return cep }
   const g=()=>{ const r=new Image; r.src=o.gorsel; r.alt=''; r.draggable=false; return r }, e=yeni('sahne'), k=yeni('kutu'), kg=g(); kg.alt=o.alt||o.ad
-  e.append(g()); d.append(e); k.append(kg); cep.classList.add('kutulu'); cep.append(k); return cep
+  e.append(g()); d.append(e); k.append(kg); if(o.oyna){ const a=oynaBag(o); a.className='kapla'; a.tabIndex=-1; a.setAttribute('aria-hidden','true'); k.append(a) } cep.classList.add('kutulu'); cep.append(k); return cep
 }
 function tanitim(o){
   const e=yeni('tanitim','<h2></h2>'); e.style.setProperty('--r',o.renk); e.firstChild.textContent=o.ad
   if(o.bos){ e.style.alignItems='stretch'; e.firstChild.style.alignSelf='flex-start'; [100,92,97,60].forEach(w=>{ const i=document.createElement('i'); i.style.width=w+'%'; e.append(i) }); return e }
   const p=document.createElement('p'); p.textContent=o.not; e.append(p)
   if(o.indir){ const d=yeni('indir'); for(const [k,url] of Object.entries(o.indir)){ const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; a.draggable=false; a.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+MAGAZA[k][1]+'</svg>'+MAGAZA[k][0]; a.setAttribute('aria-label',o.ad+', '+MAGAZA[k][0]+' sayfası (yeni sekme)'); d.append(a) } e.append(d) }
+  if(o.oyna){ const a=oynaBag(o); a.className='oyna'; a.textContent='Oyna'; a.setAttribute('aria-label',o.ad+' oyununu aç'); e.append(a) }
   if(o.bilgi){ const d=document.createElement('dl'); for(const [a,b] of Object.entries(o.bilgi)){ const s=yeni(''), t=document.createElement('dt'), v=document.createElement('dd'); t.textContent=a; v.textContent=b; s.append(t,v); d.append(s) } e.append(d) }
   return e
 }
@@ -48,7 +54,7 @@ function git(i,hemen){
   yaprak.forEach((y,k)=>{ const s=k>=a&&k<b?(ileri?k-a:b-1-k)*.1:0; y.style.setProperty('--g',s+'s'); y.style.transition=hemen?'none':''; y.style.zIndex=k<i?k+1:N-k; y.classList.toggle('cevrik',k<i) })
   kitap.querySelectorAll('.yuz').forEach(e=>{ const v=e.sayfa===i; e.inert=!v; e.classList.toggle('acik',v) })
   etiket.querySelectorAll('.et').forEach((e,k)=>k===i?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'))
-  document.body.dataset.ekran=SAYFA[i].bos?'':'oyun' // masadaki monitör bunu gösterir
+  document.body.dataset.ekran=SAYFA[i].bos?'':SAYFA[i].ekran||'oyun' // masadaki monitör bunu gösterir
   $('#geri').disabled=!i; $('#ileri').disabled=i===N-1
 }
 SAYFA.forEach((o,i)=>{ const e=document.createElement('button'); e.className='et'; e.textContent=o.bos&&dar()?'?':o.ad; if(o.bos) e.setAttribute('aria-label','Yeni oyun '+o.bos); e.style.setProperty('--r',o.renk); e.onclick=()=>git(i); etiket.insertBefore(e,oklar) })

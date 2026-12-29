@@ -5,7 +5,7 @@ const resim=a=>{ const r=new Image; r.src='assets/'+a+'.webp'; return r }, norma
 normal.onload=()=>{ const a=document.createElement('canvas'), b=document.createElement('canvas'); a.width=a.height=b.width=b.height=560; const x=a.getContext('2d'), y=b.getContext('2d')
   x.drawImage(normal,24,24); x.globalCompositeOperation='source-in'; x.fillStyle=ACIK; x.fillRect(0,0,560,560); for(let i=0;i<32;i++) y.drawImage(a,Math.cos(i*Math.PI/16)*11,Math.sin(i*Math.PI/16)*11); cikartma=b }
 // Akıştaki yüzler: gözlüklü/gözlüksüz, yarım gülüşlü/şaşkın. Çizim aynı, üstü kapatılıp yeniden çizilir
-const TEN='#fcedf7', YUZ={}
+const TEN='#fcedf7', YUZ={}, POZR={dur:resim('poz/dur'),dusus:resim('poz/dusus')}
 const GOZLUK=[[183,287],[204,269],[240,249],[298,230],[312,228],[333,218],[352,203],[397,185],[409,210],[418,240],[402,255],[376,260],[350,253],[338,240],[322,242],[314,251],[309,276],[291,301],[262,313],[234,312],[214,299],[206,294],[188,303]]
 normal.addEventListener('load',()=>{ for(const g of [0,1]) for(const s of [0,1,2]){
   const k=document.createElement('canvas'); k.width=k.height=512; YUZ[g+''+s]=k; const x=k.getContext('2d'), dolu=n=>{ x.fillStyle=TEN; x.beginPath(); n.forEach(p=>x.lineTo(...p)); x.closePath(); x.fill() }
@@ -26,7 +26,8 @@ const arada=(t,her,sure)=>{ const q=t%her; return q<sure?Math.sin(Math.PI*q/sure
 const CEP=[[-.27,.26],[.27,.26]]
 // Her bölümde durduğu yer. yer(): bölümün içindeki konum; poz(t): o anki hali; cep: hangi el cepte
 const DURAK=[
-  {r:0, yer:()=>({x:A.G/2,y:A.Y/2,H:Math.min(A.Y*.46,A.G*.61)/1.15}), poz:()=>({b:0,kr:0,k:CEP,cep:[1,1],a:[[-.2,1.4],[.2,1.4]]})},
+  // Açılış: harflerin üstünde ayakta. Yeri ve boyu main.js'ten gelir, ilk düşüşte aynı çizim kullanılır (dususCiz)
+  {r:0, yer:()=>{ const q=pencere(B[0])?.adamYeri?.()||{x:A.G/2,y:A.Y*.8,boy:A.Y*.7}, H=q.boy/2.95; return {x:q.x,y:q.y+q.boy*.014-H*1.47,H} }, poz:()=>({b:1,kr:0,k:CEP,cep:[1,1],a:[[-.2,1.4],[.2,1.4]]})},
   // Posterler: dirseğine yaslanmış uzanıyor, bir dizi havada
   {r:-1.45, yer:()=>{ const H=dar()?A.G*.125:A.Y*.115; return {x:dar()?A.G*.3:Math.max(A.G*.125,H*1.75),y:A.Y-H*.52,H} },
     poz:t=>({b:1,kr:1.32+Math.sin(t*.8)*.03,kx:.24,k:[[-.12,-1.02],[.5,.62]],cep:[0,0],a:[[-.2,1.42],[-.12,.98+Math.sin(t*1.6)*.02]]})},
@@ -46,7 +47,7 @@ const DURAK=[
   {r:.07, yer:()=>{ const l=sec(6,'#kutu'); if(!l) return {x:A.G*.75,y:A.Y*.75,H:A.Y*.13}; const H=l.height/1.72; return {x:l.left-H*.5,y:l.bottom-H*1.46,H} },
     poz:t=>{ const g=arada(t,5,2); return {b:1,kr:-.06+Math.sin(t*1.1)*.03+g*.05,k:[nokta(CEP[0],[-.72+Math.sin(t*11)*.12*g,-.85],g),[.78,-.3]],cep:[g<.12?1:0,0],a:[[.2,1.43],[-.12,1.43]]} }},
   // Final: açılıştaki gibi yalnız yüz, ortada
-  {r:0, yer:()=>DURAK[0].yer(), poz:t=>({b:0,kr:Math.sin(t*2)*.03+Math.sin(t*22)*.05*arada(t,2.4,.55),k:CEP,cep:[1,1],a:[[-.2,1.4],[.2,1.4]]})},
+  {r:0, yer:()=>({x:A.G/2,y:A.Y/2,H:Math.min(A.Y*.46,A.G*.61)/1.15}), poz:t=>({b:0,kr:Math.sin(t*2)*.03+Math.sin(t*22)*.05*arada(t,2.4,.55),k:CEP,cep:[1,1],a:[[-.2,1.4],[.2,1.4]]})},
 ]
 // Geçişlerdeki hali, her biri ayrı: i. bölümden sonrakine
 const YOL=[
@@ -70,7 +71,8 @@ function hedefBul(){
   if(i===3) Yy=kar(Yy,Math.max(Yy,H*1.65),w) // kafası ekrandan çıkmasın
   if(i===4) Yy=kar(Yy,A.Y*.33,w)
   if(i===5) Yy=kar(Yy,A.Y*.42+Math.sin(t*2)*9,w)
-  return {i,e,yan:kar(pp.yan||0,qp.yan||0,e)*(1-w)+(y.yan||0)*w,x:kar(P.x,Q.x,e)+Math.sin(e*Math.PI)*A.G*[.08,0,.05,-.06,.03,-.16,-.04][i],y:Yy,H,r:kar(kar(p.r,q.r,e)+kar(pp.sal||0,qp.sal||0,e),y.r??kar(p.r,q.r,e),w),b:ara(kar(pp.b,qp.b,e)+w*.8,0,1),kr:kar(pp.kr,qp.kr,e),kx:kar(pp.kx||0,qp.kx||0,e),
+  const takla=i||sakin.matches?0:-Math.PI*2*yumusak(ara((e-.24)/.5,0,1)) // açılıştan düşerken bir tur döner
+  return {i,e,yan:kar(pp.yan||0,qp.yan||0,e)*(1-w)+(y.yan||0)*w,x:kar(P.x,Q.x,e)+Math.sin(e*Math.PI)*A.G*[.08,0,.05,-.06,.03,-.16,-.04][i],y:Yy,H,r:kar(kar(p.r,q.r,e)+kar(pp.sal||0,qp.sal||0,e),y.r??kar(p.r,q.r,e),w)+takla,b:ara(kar(pp.b,qp.b,e)+w*.8,0,1),kr:kar(pp.kr,qp.kr,e),kx:kar(pp.kx||0,qp.kx||0,e),
     k:z.k.map((h,j)=>nokta(h,y.k[j],w)),a:z.a.map((h,j)=>nokta(h,y.a[j],w)),cep:w>.5?y.cep:z.cep,halat:z.halat?1-w:0,esya:y.esya,iz:y.iz?w:0,w}
 }
 const carp=v=>{ u.vez=-Math.min(9,v*.006); u.gul=performance.now()+260 }
@@ -126,7 +128,7 @@ function adim(dt){
 function uzuv(ax,ay,o,L,yon){ const dx=o.x-ax, dy=o.y-ay, d=Math.hypot(dx,dy)||1, k=Math.sqrt(Math.max(0,L*L-d*d))*.5*yon; return [ax,ay,(ax+o.x)/2-dy/d*k,(ay+o.y)/2+dx/d*k,o.x,o.y] } // ortadaki nokta dirsek ya da diz
 function yuzCiz(ms,sd=1){
   c.save(); c.translate(-256,-256)
-  const pay=ara(Math.min(A.s,B.length-1-A.s)*12,0,1), s=u.sas===1?pay:0, kizgin=u.sas===2&&pay>.5; const cer=ara(A.s*12,0,1); if(cikartma&&cer>0){ c.globalAlpha=sd*cer; c.drawImage(cikartma,-24,-24); c.globalAlpha=sd } if(pay<1) c.drawImage(normal,0,0); c.globalAlpha=sd*pay; c.drawImage(YUZ[(u.gozluk?1:0)+''+u.sas],0,0); c.globalAlpha=sd
+  const pay=ara(Math.min(A.s,B.length-1-A.s)*12,0,1), s=u.sas===1?pay:0, kizgin=u.sas===2&&pay>.5; if(cikartma) c.drawImage(cikartma,-24,-24); if(pay<1) c.drawImage(normal,0,0); c.globalAlpha=sd*pay; c.drawImage(YUZ[(u.gozluk?1:0)+''+u.sas],0,0); c.globalAlpha=sd
   const kapali=!s&&!kizgin&&(ms<u.gul||ms%4100<115), [lx,ly]=oturuyor()&&!kizgin?[1,.45]:don(bakX,bakY,-u.r-u.kr)
   for(const [x,y] of [[255,219],[347,184]]){ c.save(); c.translate(x,y); if(s) c.scale(1.18,1.18); c.rotate(-.42); c.fillStyle='#faebf6'; c.beginPath(); c.ellipse(0,0,21,24,0,0,7); c.fill()
     if(kapali){ c.strokeStyle=KOYU; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(-15,4); c.quadraticCurveTo(0,-12,15,4); c.stroke() }
@@ -135,6 +137,12 @@ function yuzCiz(ms,sd=1){
     if(kizgin){ const m=x<300; c.strokeStyle=KOYU; c.lineWidth=15; c.lineCap='round'; c.beginPath(); c.moveTo(x-27,m?y-37:y-9); c.lineTo(x+(m?27:22),m?y-23:y-48); c.stroke() }
     if(s){ c.strokeStyle=KOYU; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x-24,y-37); c.quadraticCurveTo(x-6,y-54,x+18,y-46); c.stroke() } }
   c.restore()
+}
+// Açılıştan düşerken, ilk yarım turda açılıştaki çizimin kendisi; tam hızla dönerken iskelete geçer
+function dususCiz(){
+  const h=u.hedef; if(h.i||h.e>=.49||u.mod!=='yol') return false
+  const ad=h.e>.012?'dusus':'dur', p=window.POZ[ad], k=u.H*2.95/window.POZ.dur.boy, ez=ara(u.ez,-.45,.45); if(ad!==u.dusAd){ if(u.dusAd) u.vez=-5; u.dusAd=ad }
+  c.save(); c.translate(u.x,u.y); c.rotate(u.r); c.scale(k*(1-ez*.6),k*(1+ez*.8)); c.drawImage(POZR[ad],-p.x,-(p.y-1.47*window.POZ.dur.boy/2.95)); c.restore(); return true
 }
 const eklem=z=>{ const o=.62, a=[kar(z[0],z[2],o),kar(z[1],z[3],o)], b=[kar(z[4],z[2],o),kar(z[5],z[3],o)]; c.beginPath(); c.moveTo(z[0],z[1]); c.lineTo(...a); c.quadraticCurveTo(z[2],z[3],...b); c.lineTo(z[4],z[5]) }
 function esyaCiz(ad,H,w){ // ayağının altındaki
@@ -151,6 +159,9 @@ const kutuCiz=(x,y,w,h,r,d,g)=>{ c.beginPath(); c.roundRect(x,y,w,h,r); CIZ(d,g)
 function monitorCiz(kirik){ // sol üst köşesi 0,0; ekran .92 x .74
   c.save(); c.transform(1,.13,0,1,0,0); kutuCiz(0,0,1,.84,.06,'#fff2ff'); c.beginPath(); c.rect(.07,.07,.86,.66); c.save(); c.clip(); c.fillStyle=kirik?'#1d0120':'#300432'; c.fillRect(0,0,1,1); const t=T(), ekran=belge(B[4])?.body?.dataset.ekran
   if(kirik){ c.strokeStyle='#23edff'; c.lineWidth=.022; c.beginPath(); for(const [x,y] of [[.1,.1],[.5,.02],[.95,.2],[.9,.75],[.4,.8],[.05,.55]]){ c.moveTo(.45,.36); c.lineTo((x+.45)/2+.06,(y+.36)/2-.03); c.lineTo(x,y) } c.stroke() }
+  else if(ekran==='akis'){ // rampada gidip gelen küçük kaykaycı
+    const a=Math.sin(t*2.1), x=.5+a*.27, y=.3+(1-a*a)*.24; c.fillStyle='#23edff'; c.beginPath(); c.moveTo(.07,.24); for(let i=0;i<=16;i++){ const q=-1+i/8; c.lineTo(.5+q*.33,.36+(1-q*q)*.25) } c.lineTo(.93,.24); c.lineTo(.93,.8); c.lineTo(.07,.8); c.fill()
+    c.save(); c.translate(x,y+.02); c.rotate(-a*.75); c.fillStyle='#f4ff36'; c.fillRect(-.08,0,.16,.03); c.fillStyle='#fff2ff'; c.fillRect(-.035,-.13,.07,.13); c.fillStyle='#bd9dff'; c.fillRect(-.04,-.17,.08,.05); c.restore() }
   else if(ekran){ c.fillStyle='#f4ff36'; c.fillRect(.62,.13,.15,.15); const y=.4+Math.round(Math.sin(t*3)*2)*.012; c.fillStyle='#ff6a4d'; c.fillRect(.24,y-.2,.13,.15); c.fillRect(.41,y-.16,.1,.11); c.fillStyle='#fff2ff'; c.fillRect(.18,y,.4,.09); c.fillRect(.24,y+.09,.28,.05); const g=t*1.3%1; c.fillRect(.6+g*.34,y-.02-Math.sin(g*3.1)*.1,.045,.045)
     for(const [yy,r,h] of [[.52,'#23edff',.09],[.6,'#0566ff',-.13]]){ c.fillStyle=r; for(let i=-1;i<9;i++) c.fillRect(i*.13+(t*h%.26+.26)%.26-.13,yy+(i&1?.03:0),.135,.3) } }
   else{ c.fillStyle='#bd9dff'; c.font='.5px Kalam'; c.textAlign='center'; c.textBaseline='middle'; if(t%1.2<.8) c.fillText('?',.5,.42) }
@@ -218,7 +229,7 @@ function ciz(ms){
   const o=Math.max(1,Math.min(2,devicePixelRatio,Math.sqrt((akis.nokta||3.4e6)/(A.G*tvY)))), W=Math.round(A.G*o), Yy=Math.round(tvY*o); if(!bos&&(tv.width!==W||tv.height!==Yy)){ tv.width=W; tv.height=Yy }
   c.setTransform(1,0,0,1,0,0); if(!bos) c.clearRect(0,0,W,Yy); if(g) g.yuzYok=bende; if(son?.dondu&&g) g.yuzYok=false
   dokun.style.touchAction=finalde()?'pan-y':''; dokun.classList.toggle('tikla',finalde()); dokun.style.display=A.engel||A.s<.3&&u.mod==='yol'?'none':'block'; if(A.engel||bos) return
-  c.setTransform(o,0,0,o,0,0); c.globalAlpha=1; c.lineCap=c.lineJoin='round'; gecisCiz(c,ms); if(!bende&&!son||!YUZ['12']) return
+  c.setTransform(o,0,0,o,0,0); c.globalAlpha=1; c.lineCap=c.lineJoin='round'; gecisCiz(c,ms); if(!bende&&!son||!YUZ['12']||!POZR.dusus.complete) return
   if(sonCiz(ms)) return
   const h=u.hedef, {H,b}=u, yol=u.mod==='yol'
   masaCiz(); const davet=ara((A.s-(B.length-1.4))/.36,0,1); if(davet) davetArka(ms,davet,u.x,u.y,H)
@@ -227,7 +238,7 @@ function ciz(ms){
   izler.unshift([u.x,u.y+A.s*A.Y]); izler.length=Math.min(izler.length,22)
   if(yol&&h.iz>.1) for(const n of [18,12,6]) if(izler[n]){ const x=izler[n][0]-u.x+n*H*.045, y=izler[n][1]-A.s*A.Y-u.y-n*H*.05; govde(ms,x,y,h.iz*(.42-n*.017)) }
   const bas=davet>.9&&elKacti<.3?basim(ms):0; c.save(); if(bas){ c.translate(u.x,u.y); c.rotate(-bas*.05); c.scale(1+bas*.06,1-bas*.1); c.translate(-u.x,-u.y) }
-  const [kx,ky]=govde(ms,0,0,1); c.restore()
+  const [kx,ky]=dususCiz()?[0,-.9]:govde(ms,0,0,1); c.restore()
   if(davet){ davetOn(ms,davet,u.x+kx*H,u.y+ky*H,H); elCiz(ms,davet,u.x+kx*H,u.y+ky*H,H) }
   if(u.tepki?.ad==='kiz') kizgilCiz(kx,ky)
   if(u.gz&&!u.gozluk){ c.save(); c.translate(u.gz.x,u.gz.y); c.rotate(u.gz.r); c.scale(H*1.15/512,H*1.15/512); gozlukCiz(); c.restore() }
@@ -247,7 +258,7 @@ dokun.onpointerup=dokun.onpointercancel=e=>{ if(!tut) return; tut=null; if(final
 
 let once=0
 function kare(ms){
-  requestAnimationFrame(kare); window.kaliteOlc?.(ms-once); const dt=ara((ms-once)/1000,.001,.033); once=ms
+  requestAnimationFrame(kare); if(window.oyunda){ once=ms; return } window.kaliteOlc?.(ms-once); const dt=ara((ms-once)/1000,.001,.033); once=ms
   akisKare(ms,dt); bakX+=(ara((fx-u.x)/(A.G*.4),-1,1)-bakX)*.13; bakY+=(ara((fy-u.y)/(A.Y*.4),-1,1)-bakY)*.13
   adim(dt); ciz(ms)
 }

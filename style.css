@@ -1,10 +1,11 @@
 @font-face{font-family:Kalam;src:url(assets/kalam.woff)}
+@font-face{font-family:Anton;src:url(assets/anton.ttf)}
 @font-face{font-family:Marker;src:url(assets/marker.woff)}
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;color:#310633;background:#f4ff36;font:20px/1.22 Kalam,sans-serif;--size:min(46dvh,61vw);--reveal:0px;--grip:min(25dvh,16vw);--panel:78vw}
 main,canvas,#grain{position:fixed;inset:0;width:100%;height:100%}
 main,button{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-main{cursor:crosshair;transform:translateX(calc(var(--reveal) * -.575))}
+main{transform:translateX(calc(var(--reveal) * -.575))}
 #grain{background:url(assets/gren.png) 0 0/256px;pointer-events:none}
 button,a{color:inherit;font:inherit}
 button{cursor:grab;background:none;border:0;padding:0}
@@ -20,7 +21,7 @@ img{pointer-events:none;user-select:none;display:block;width:100%}
 .guide img{height:calc(.21 * var(--size));object-fit:contain;margin-bottom:.25em}
 #drawer{position:fixed;left:100%;top:2dvh;height:96dvh;width:var(--panel);transform:translateX(calc(-1 * var(--reveal)))}
 #pull{position:absolute;right:calc(100% - var(--grip)*.17);top:50%;translate:0 -50%;width:var(--grip);animation:reach .7s 1.15s backwards}
-#pull span{position:absolute;right:110%;top:36%;font-size:clamp(18px,3.2dvh,38px);transform:rotate(-9deg);white-space:nowrap;opacity:.75}
+#pull span{position:absolute;right:110%;-webkit-text-stroke:5px #fff2ff;paint-order:stroke fill;top:36%;font-size:clamp(18px,3.2dvh,38px);transform:rotate(-9deg);white-space:nowrap;opacity:.75}
 #pull b{display:inline-block;transform:rotate(45deg)}
 #pull img{animation:beckon 2.6s infinite;transform-origin:right center}
 #pull img+img,.open #pull img:first-of-type,.open #pull span{display:none}

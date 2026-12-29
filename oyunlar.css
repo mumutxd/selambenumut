@@ -58,6 +58,11 @@ body.oy{height:100dvh;background:#300432;--m:#1d0120;--kg:min(59vw,106dvh);--ky:
 .indir svg{width:clamp(22px,6.6cqw,32px);aspect-ratio:1;flex:none;margin-top:-2px}
 .oy .indir a:hover{background:#f4ff36;translate:0 -2px}.oy .indir a:active{translate:2px 3px;box-shadow:none}
 
+/* Oyna düğmesi */
+.oy a.oyna{display:block;margin:3cqh 0;padding:1.6cqh 9cqw .7cqh;min-height:44px;font:min(8.6cqw,7.6cqh)/1.1 Marker,Kalam;color:var(--m);text-decoration:none;background:#f4ff36;border:5px solid var(--m);border-radius:14px 11px 15px 10px;box-shadow:5px 6px 0 #1d012066;cursor:pointer;transition:translate .15s,background .15s}
+.oy a.oyna:hover{background:#23edff;translate:0 -3px}.oy a.oyna:active{translate:4px 5px;box-shadow:none}
+.kapla{position:absolute;inset:0;z-index:1}.kutu:has(.kapla){transition:translate .2s}.kutu:has(.kapla:hover){translate:-50% -6px}
+
 /* Yeri hazır sayfalar */
 .bos .disk{background:none;border:5px dashed #bd9dff;box-shadow:none}.bos .disk::before,.bos .sahne{display:none}.bos .disk::after{background:none;border:4px dashed #bd9dff}
 .bos .disk b{position:absolute;left:0;right:0;top:9%;text-align:center;font:17cqmin/1 Marker;color:#bd9dff}
@@ -86,6 +91,7 @@ body.oy{--kg:86vw;--ky:51dvh}
 .tanitim p{font-size:clamp(13px,min(4.5cqw,8.6cqh),19px);line-height:1.22}.tanitim dl{display:none}
 /* Telefonda yalnız ikonlar, başlığın yanında */
 .indir{position:absolute;right:3.5cqw;top:2.5cqh;width:auto;display:flex;gap:8px;margin:0}.oy .indir a{font-size:0;gap:0;width:44px;height:44px;padding:0;border-width:3px}.indir svg{width:29px;margin:0}
+.oy a.oyna{position:absolute;right:3.5cqw;top:2.5cqh;margin:0;padding:8px 18px 2px;font-size:22px;border-width:4px;box-shadow:3px 4px 0 #1d012066}.kutu:has(.kapla:hover){translate:0 -50%}
 .bos .disk b{font-size:20cqh}
 .etiketler{gap:6px;padding:0 4px}.etiketler button{padding:14px 9px 5px;font-size:15px;border-width:4px}.oklar{gap:0}
 #pc{right:4vw;bottom:3.4dvh;width:min(46vw,18.4dvh)}.yer{height:7dvh}

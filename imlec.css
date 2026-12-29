@@ -1,0 +1,8 @@
+/* Tombul ok: tıklanacak yerde büyür, basınca küçülür. Dokunmatikte hiç yüklenmez. */
+@media (hover:hover) and (pointer:fine){
+:root{--el:image-set(url(assets/imlec/el-1.png) 1x,url(assets/imlec/el-2.png) 2x,url(assets/imlec/el-3.png) 3x) 3 3,auto;--tik:image-set(url(assets/imlec/tik-1.png) 1x,url(assets/imlec/tik-2.png) 2x,url(assets/imlec/tik-3.png) 3x) 3 3,pointer;--yum:image-set(url(assets/imlec/yum-1.png) 1x,url(assets/imlec/yum-2.png) 2x,url(assets/imlec/yum-3.png) 3x) 3 3,grabbing}
+*{cursor:var(--el)!important}
+:is(a,button,select,label,summary,[data-is],[role=button],#ekran,.buyuk,.cilt,.sahnecik,.bak,.slot,.tikla,input[type=range]):not(:disabled,#face),:is(a,button,[data-is],.buyuk,.sahnecik,.bak,.slot):not(:disabled) *{cursor:var(--tik)!important}
+:is(input:not([type=range]),textarea){cursor:text!important}
+:is(main,.zone,#pull,#dokun:not(.tikla),#track,#sokak,#tuval,#masa,canvas):active,#track:active *,#pull:active *{cursor:var(--yum)!important}
+}

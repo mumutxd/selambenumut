@@ -4,18 +4,18 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Umut Seçkin — Görsel iletişim tasarımcısı</title>
 <link rel="icon" href="assets/normal.webp">
-<link rel="stylesheet" href="style.css?v=7">
-<script src="hareket.js?v=7"></script>
-<script src="bolum.js?v=7"></script>
+<link rel="preload" as="font" type="font/ttf" href="assets/anton.ttf" crossorigin>
+<link rel="preload" as="image" href="assets/poz/dusus.webp">
+<link rel="preload" as="image" href="assets/poz/dur.webp">
+<link rel="stylesheet" href="style.css?v=8">
+<script src="hareket.js?v=8"></script>
+<script src="bolum.js?v=8"></script>
+<link rel="stylesheet" href="imlec.css?v=8">
 </head>
 <body>
-<main aria-label="Merhaba, ben Umut. Görsel iletişim tasarımcısı.">
+<main aria-label="Merhaba, ismim Umut. Görsel iletişim tasarımcısı.">
 <canvas id="scene" aria-hidden="true"></canvas>
-<button class="zone" id="face" aria-label="İşlerimi görmek için yüzümü sürükleyip bırak"></button>
-<div class="guide">
-<button id="paint"><img src="assets/drag.png?v=2" alt="">Sürükle</button>
-<button id="stretch"><img src="assets/grab.png?v=2" alt="">İşlerim</button>
-</div>
+<button class="zone" id="face" aria-label="İşlerimi görmek için beni sürükleyip bırak"></button>
 </main>
 <aside id="drawer">
 <button id="pull" aria-expanded="false" aria-controls="portfolio" aria-label="Hakkımda bölümünü aç">
@@ -37,7 +37,9 @@
 </section>
 </aside>
 <div id="grain" aria-hidden="true"></div>
-<script src="main.js?v=7"></script>
-<script src="meter.js?v=7"></script>
+<script src="poz.js?v=8"></script>
+<script src="zemin.js?v=8"></script>
+<script src="main.js?v=8"></script>
+<script src="meter.js?v=8"></script>
 </body>
 </html>

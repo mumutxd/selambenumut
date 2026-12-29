@@ -12,6 +12,7 @@ const GECIS={
   posterler(c,y,k,p,t,G,Y){
     const adim=Math.max(9,G/80), kenar=(d,s)=>{ c.beginPath(); c.moveTo(-10,y-6); for(let i=0;i*adim<=G+adim;i++) c.lineTo(i*adim,y+Y*k*(.06+.022*Math.sin(i*.45+1)+.016*Math.sin(i*1.7))+k*(zar(i+s)*26+d)); c.lineTo(G+10,y-6); c.closePath() }
     kenar(20,90); c.fillStyle=MUR; c.globalAlpha=.35; c.fill(); c.globalAlpha=1; kenar(10,40); c.fillStyle='#fff2ff'; c.fill(); kenar(-6,3); c.fillStyle='#f4ff36'; c.fill(); c.fillRect(-10,y-120,G+20,124) // hızlı kaydırmada araya çizgi girmesin
+    const g=belge(B[0])?.querySelector('#scene'); if(g?.width){ const o=g.height/Y; c.drawImage(g,0,g.height-120*o,g.width,120*o,0,y-120,G,120) } // harflerin altı şeridin üstünde de görünsün
     const R=['#ff987e','#c3b0ff','#ffcb70','#f4ff36','#83deff']
     for(let i=0;i<9;i++){ const b=Math.min(G,Y)*(.09+zar(i)*.07), x=G*(.04+zar(i+20)*.92)+Math.sin(t*1.1+i)*30, yy=y+Y*((zar(i+40)-.15)*.9)*k, d=Math.cos(t*(1+zar(i))+i*2)
       c.save(); c.globalAlpha=Math.min(1,k*1.6); c.translate(x,yy); c.rotate(Math.sin(t*.8+i)*.5+zar(i+9)-.5); c.scale(Math.abs(d)*.85+.15,1); c.fillStyle=d>0?R[i%5]:'#fff2ff'; KALEM(c,4); c.beginPath(); c.rect(-b/2,-b*.8,b,b*1.6); c.fill(); c.stroke()

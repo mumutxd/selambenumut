@@ -103,7 +103,7 @@ function patlamaCiz(t,x,y,H){ // t: patladıktan sonra geçen süre
 function sonBitir(){ for(const o of B){ o.k.style.transform=o.k.style.visibility='' } belge(B.at(-1))?.body.classList.remove('akti'); document.documentElement.classList.remove('final') }
 function sonCiz(ms){ // adam.js her karede çağırır; false dönerse normal çizim sürer
   if(!son) return false
-  const t=(performance.now()-son.b)/1000, P=DURAK[0].yer(), [ax,ay]=agizYeri(P.x,P.y,P.H)
+  const t=(performance.now()-son.b)/1000, P=DURAK.at(-1).yer(), [ax,ay]=agizYeri(P.x,P.y,P.H)
   if(t<SISME){ bolumleriEm(t,ax,ay); emisCiz(t,ax,ay); finalYuz(ms,t,P.x,P.y,P.H); return true }
   const s=t-SISME
   if(!son.dondu&&s>=ORTU){ son.dondu=true; sonBitir(); gitBolum(0,true); A.s=0; Object.assign(u,{mod:'yol',tepki:null,gozluk:1,gz:null}); ilkKare=true; const w=pencere(B[0]); if(w){ w.yuzYok=false; w.akisGorunur?.(true); w.basla?.() } }

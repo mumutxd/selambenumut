@@ -1,13 +1,13 @@
 // Bütün bölümler tek uzun sayfada alt alta. Her bölüm kendi dosyasında durur, burada sıralanır.
 const BOLUMLER=[ // ad, dosya
-  ['giris','giris.html?v=7'],
-  ['posterler','islerim.html?v=7'],
-  ['kimlik','kimlik.html?v=7'],
-  ['video','video.html?v=7'],
-  ['oyunlar','oyunlar.html?v=7'],
-  ['karakterler','karakterler.html?v=7'],
-  ['iletisim','iletisim.html?v=7'],
-  ['final','final.html?v=7'], // yüz geri gelir, tıklayınca son.js oynar
+  ['giris','giris.html?v=8'],
+  ['posterler','islerim.html?v=8'],
+  ['kimlik','kimlik.html?v=8'],
+  ['video','video.html?v=8'],
+  ['oyunlar','oyunlar.html?v=8'],
+  ['karakterler','karakterler.html?v=8'],
+  ['iletisim','iletisim.html?v=8'],
+  ['final','final.html?v=8'], // yüz geri gelir, tıklayınca son.js oynar
 ]
 const ara=(a,b,c)=>Math.min(c,Math.max(b,a)), kar=(a,b,p)=>a+(b-a)*p, yumusak=p=>p*p*(3-2*p)
 const sakin=matchMedia('(prefers-reduced-motion: reduce)')
@@ -25,6 +25,13 @@ let yolda=null, tekerY=null, tekerH=0 // tekerY, tekerH: yumuşatılan tekerleğ
 const LERP=.08 // fare tekerleğinin ağırlığı, Lenis'teki lerp ile aynı ölçü: küçüldükçe daha ağır süzülür
 // Basamaklı fare tekerleği mi? Dokunmatik yüzey ve Magic Mouse zaten akıcıdır (wheelDelta = 3 x delta), tarayıcıya bırakılır.
 const tekerlekMi=e=>{ const w=Math.abs(e.wheelDeltaY||0), y=Math.abs(e.deltaY); return !sakin.matches&&(e.deltaMode===1||w>0&&w%120===0&&Math.abs(w-3*y)>.5) }
+// Safari, tekerlekli farenin kaydırmasını bölüm çerçevelerinin içinde yutabiliyor (dokunmatik yüzeyde sorun yok). Olaylar gelip sayfa yerinden oynamıyorsa kaydırmayı biz yaparız.
+let bekci=null, ustlen=false, kareNo=0
+function tikandiMi(e){ if(ustlen) return true; const n=performance.now(), yon=Math.sign(e.deltaY)
+  if(yon<0?scrollY<=1:scrollY>=(B.length-1)*boy()-1){ bekci=null; return false } // zaten uçta
+  if(!bekci||bekci.y!==scrollY||bekci.yon!==yon||n-bekci.son>1500){ bekci={y:scrollY,yon,t:n,son:n,kare:kareNo,say:1,yol:e.deltaY}; return false }
+  bekci.say++; bekci.son=n; bekci.yol+=e.deltaY
+  return ustlen=bekci.say>2&&n-bekci.t>90&&kareNo-bekci.kare>3 }
 const yavas=p=>p<.5?4*p*p*p:1-(2-2*p)**3/2
 function gitBolum(i,ani){ // menü ve klavye
   tekerY=null; i=ara(i,0,B.length-1); const hedef=i*boy(), fark=Math.abs(hedef-scrollY)/boy()
@@ -38,8 +45,9 @@ function yolAdim(dt){
 }
 function teker(e){ // tekerlek ve dokunmatik yüzey; sayfaların içinden de gelir (bolum.js)
   if(akis.mesgul?.()){ e.preventDefault(); return } if(e.ctrlKey||A.engel||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY) return
-  yolda=null; if(!window.tekerYumusat&&!tekerlekMi(e)){ tekerY=null; return }
-  e.preventDefault(); if(tekerY===null) tekerH=tekerY=scrollY; tekerH=ara(tekerH+e.deltaY*[1,40,innerHeight][e.deltaMode],0,(B.length-1)*boy())
+  yolda=null; const once=ustlen; if(!window.tekerYumusat&&!tekerlekMi(e)&&!tikandiMi(e)){ tekerY=null; return }
+  e.preventDefault(); if(tekerY===null) tekerH=tekerY=scrollY; const yol=ustlen&&!once?bekci.yol:e.deltaY*[1,40,innerHeight][e.deltaMode] // devralırken yutulanı da ekle
+  tekerH=ara(tekerH+yol,0,(B.length-1)*boy())
 }
 function tus(e){ if(e.defaultPrevented||A.engel||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,textarea,select,[contenteditable]')) return
   const y={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.target.closest?.('button,a,[role=button],video')?0:e.shiftKey?-1:1,Home:-99,End:99}[e.key]; if(!y) return; e.preventDefault(); if(!akis.mesgul?.()) gitBolum((yolda?yolda.i:Math.round(A.s))+y) }
@@ -59,7 +67,7 @@ let olcu=[innerWidth,boy()]
 addEventListener('resize',()=>{ const i=A.s; A.G=innerWidth; A.Y=innerHeight; const o=[innerWidth,boy()], ayni=o[0]===olcu[0]&&o[1]===olcu[1]; olcu=o; if(ayni) return // telefonda yalnız adres çubuğu kapandı: kaydırmaya karışma
   if(Math.abs(i-Math.round(i))<.02) gitBolum(Math.round(i),true) })
 
-let sonY=scrollY, simdi=-1
+let sonY=scrollY, simdi=-1, sonMs=0
 // Bölüm girip çıkarken içindekiler de kayar
 const KAYAN={posterler:['#track',p=>`${p*22}vw`],kimlik:['.yol',p=>`${p*45}vw`],oyunlar:['.kitap',p=>`${-p*14}vw`],karakterler:['#tuval',p=>`${Math.max(0,p)*14}vw`],iletisim:['.kart',p=>`${-p*14}vw`]}
 // Kalite: karakterin ve 3D rafın çizdiği nokta sayısının sınırı. Kareler yavaş gelirse düşer, işe yaramadıysa (ekran zaten 30 kareyse) geri döner.
@@ -69,9 +77,9 @@ function kaliteOlc(ara_){ if(document.hidden||ara_>900) return; if(bosver>0){ bo
   ornek.push(ara_); if(ornek.length<24) return; const m=ornek.sort((a,b)=>a-b)[12]; ornek=[]
   if(kat&&ilkHiz&&m>ilkHiz*.88&&kat===KALITE.length-1){ kaliteSec(0); bosver=Infinity; return }
   if(m>23&&kat<KALITE.length-1){ ilkHiz||=m; kaliteSec(kat+1) } }
-akis.mesgul=()=>typeof son!=='undefined'&&!!son
+akis.mesgul=()=>typeof son!=='undefined'&&!!son||typeof oyunK!=='undefined'&&!!oyunK
 function akisKare(ms,dt){
-  yolAdim(dt)
+  kareNo++; yolAdim(ara((ms-sonMs)/1000,.001,.12)); sonMs=ms // gerçek süre: yavaş bilgisayarda kaydırma ağırlaşmasın
   const y=scrollY; A.s=y/boy(); A.hiz=kar(A.hiz,(y-sonY)/dt,.35); sonY=y
   const i=ara(Math.round(A.s),0,B.length-1); let acik=''
   B.forEach((o,j)=>{
