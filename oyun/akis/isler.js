@@ -1,0 +1,28 @@
+// Umut'un işleri: dağda sarı kutularda bekler; bulunan iş odadaki rafa gelir
+import * as T from 'three'
+import {W,H,GZ,orta} from './arazi.js'
+import {R,mesh,P,kutu,tuval,odaG} from './oda.js'
+import {dagG} from './dag.js'
+const {PI,sin,max,min}=Math, KOK='../../assets/kimlik/', L=[
+ // [görsel, ad, marka, iniş mesafesi, yana, yerden yükseklik]
+ ['dior/urun/migfer','THE WIDOW','Dior x 40.000',92,0,0],['alice/urun/mantar','ONE SIDE','Fritz Hansen x Alice',178,0,11],['nike/urun/ayakkabi','WAFFLE RUNNER','Nike Waffle',262,14,0],['off-white/urun/hoodie','HOODIE','Off-White',395,-15,0],
+ ['alice/urun/taht','OFF WITH IT','Fritz Hansen x Alice',460,9,12],['dior/urun/canta','LADY ARMOUR','Dior x 40.000',560,17,0],['nike/urun/bardak','SECOND WIND','Nike Waffle',632,0,14],['off-white/urun/canta','TOTE','Off-White',740,14,0],
+ ['dior/urun/testere','PEARL REQUIEM','Dior x 40.000',868,-14,0],['alice/urun/lamba','THE GRIN','Fritz Hansen x Alice',1020,12,0],['nike/urun/surup','JUST DIP IT','Nike Waffle',1094,0,14],['off-white/urun/sapka','CAP','Off-White',1290,8,0]]
+const isikT=tuval(256,256,(c,w)=>{ c.translate(w/2,w/2); for(let i=0;i<14;i++){ c.beginPath(); c.moveTo(0,0); c.arc(0,0,w/2-3,i/14*PI*2,(i+.5)/14*PI*2); c.closePath(); c.fillStyle='#f4ff36'; c.fill() } c.beginPath(); c.arc(0,0,w*.3,0,7); c.fillStyle='#fff2ff'; c.fill() })
+const doku={}, kucult=(u,m,kur)=>{ const i=new Image; i.onload=()=>{ const k=min(1,640/max(i.width,i.height)), t=tuval(Math.round(i.width*k),Math.round(i.height*k),(c,w,h)=>c.drawImage(i,0,0,w,h)); m.map=t; m.needsUpdate=true; kur(i.width/i.height) }; i.src=u }
+W.ad='dag'; export const isler=L.map(([u,ad,marka,s,yan,yk])=>{ const x=orta(s)+yan, z=-s, y=H(x,z)+yk, g=new T.Group(), govde=mesh([P(kutu(3,2.3,3),R.sari,0,1.15,0),P(kutu(3.04,2.34,.6),R.mor,0,1.15,0)],{canli:true}), kapak=mesh([P(kutu(3.3,.55,3.3),R.sari),P(kutu(3.34,.59,.6),R.mor),P(kutu(.5,.5,.5),R.mercan,0,.45,0,.6,.7)],{canli:true})
+  const is=new T.Group(), im=new T.MeshBasicMaterial({transparent:true,alphaTest:.12,side:T.DoubleSide}), urun=new T.Mesh(new T.PlaneGeometry(1,1),im), isik=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:isikT,transparent:true,alphaTest:.3})); isik.position.z=-.3; is.add(isik,urun); is.visible=false; kucult(KOK+u+'.webp',im,o=>{ const b=5.6; o>1?urun.scale.set(b,b/o,1):urun.scale.set(b*o,b,1); const r=isler.find(q=>q.ad===ad)?.raf; if(r) r.ur.scale.copy(urun.scale).multiplyScalar(1.5) })
+  g.position.set(x,y,z); g.rotation.y=(x*7+z)%3; govde.castShadow=kapak.castShadow=false; g.add(govde,kapak); is.position.set(x,y+5.6,z); dagG.add(g,is); const o={ad,marka,resim:KOK+u+'.webp',is:1,ms:[],t:[x,z,yk?5:3,y-6,y+9],deger:0,boya:0,r:0,x,y:y+2,z,hiz:0,at:-1,g,govde,kapak,urunG:is,isik}; return o }); W.ad='oda'
+const sira=[], boslar=[], YERX=i=>(i%2?1:-1)*(6+(i>>1)*12)
+// Odadaki raf: pencerenin altında on iki yer; bulunana kadar soru işareti
+const soru=tuval(256,256,c=>{ c.strokeStyle='#caabf2'; c.lineWidth=12; c.setLineDash([26,18]); c.beginPath(); c.arc(128,128,112,0,7); c.stroke(); c.fillStyle='#caabf2'; c.font='150px Anton'; c.textAlign='center'; c.fillText('?',128,184) })
+{ const y=10.4, p=[P(kutu(146,1.1,6),R.sari,0,y,-GZ+3)]; for(const x of [-60,-20,20,60]) p.push(P(kutu(1.6,3,4),R.mor,x,y-1.6,-GZ+2.4)); odaG.add(mesh(p,{canli:true})); for(let i=0;i<12;i++){ const b=new T.Mesh(new T.PlaneGeometry(6,6),new T.MeshBasicMaterial({map:soru,transparent:true,alphaTest:.3})); b.position.set(YERX(i),y+4.9,-GZ+3.4); odaG.add(b); boslar.push(b) }
+  for(const o of isler){ const g=new T.Group(), isik=new T.Mesh(new T.PlaneGeometry(12.5,12.5),new T.MeshBasicMaterial({map:isikT,transparent:true,alphaTest:.3})), ur=new T.Mesh(o.urunG.children[1].geometry,o.urunG.children[1].material); isik.position.z=-.5; g.position.set(0,y+4.9,-GZ+3.4); g.add(isik,ur); odaG.add(g); o.raf={g,isik,ur,x:0} } }
+// Raf bulunma sırasıyla, ortadan yanlara dolar
+export function rafKur(gizli=[]){ boslar.forEach(b=>b.visible=true); for(const o of isler) o.raf.g.visible=false; sira.forEach((o,i)=>{ o.raf.x=o.raf.g.position.x=YERX(i); if(gizli.includes(o)) return; o.raf.g.visible=true; boslar[i].visible=false }) }
+let kayit=[]; try{ kayit=JSON.parse(localStorage.getItem('tasma-isler'))||[] }catch{}
+for(const ad of kayit){ const o=isler.find(q=>q.ad===ad); if(o&&!o.boya){ o.boya=1; o.at=9; sira.push(o) } } export const kaydet=o=>{ sira.push(o); try{ localStorage.setItem('tasma-isler',JSON.stringify(sira.map(o=>o.ad))) }catch{} }; rafKur()
+export function kutuAdim(t,dt,kam,D){ if(W.ad==='oda'){ for(const o of isler) if(o.boya) o.raf.isik.rotation.z=t*.3; return } for(const o of isler){ if(!o.boya){ const u=Math.hypot(o.x-D.x,o.z-D.z)<16, s=u?max(0,sin(t*7))*sin(t*31)*.05:0; o.govde.scale.set(1,1,1); o.kapak.position.set(0,2.5+(u?max(0,sin(t*7))*.22:0),0); o.kapak.rotation.set(0,0,s); o.kapak.scale.setScalar(1); continue }
+    if(o.at<0) o.at=0; o.at+=dt; const a=o.at, q=min(1,a/.9); o.kapak.visible=q<1; o.kapak.position.set(q*4,2.5+13*q-15*q*q,q*2); o.kapak.rotation.set(q*7,0,q*9); o.kapak.scale.setScalar(1-q*q*q); const e=min(1,a/.25); o.govde.scale.set(1+.12*e,1-.86*e,1+.12*e)
+    const g=o.urunG, w=a<.08?0:1-Math.exp(-(a-.08)*7)*Math.cos((a-.08)*13); g.visible=true; { const u=g.position.distanceTo(kam.position), y=max(0,min(1,(u-5)/5)); g.scale.setScalar(max(.001,w*y*y*(3-2*y))) } // kameranın içinden geçmesin
+    g.position.y=o.y-2+1.5+4.1*min(1,max(0,w))+sin(t*1.8+o.x)*.22; g.rotation.set(0,Math.atan2(kam.position.x-o.x,kam.position.z-o.z)+sin(t*.9+o.z)*.16,0); o.isik.scale.setScalar(7.6); o.isik.rotation.z=t*.35 } }
