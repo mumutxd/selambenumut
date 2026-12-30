@@ -10,8 +10,8 @@ const OYUNLAR=[
    indir:{appstore:'https://apps.apple.com/app/id6821364984',play:'https://play.google.com/store/apps/details?id=io.cannonfall.game'},
    bilgi:{Motor:'Unity',Platform:'Mobil',Rolüm:'Kod ve oyun tasarımı'}},
   {ad:'Akış',gorsel:'assets/oyunlar/akis.webp',alt:'Akış oyununun kapağı: ters şapkalı Umut, havuzun üstünde kaykayıyla havada',renk:'#23edff',ekran:'akis',
-   not:'Kendi odamda minicik kaldığım bir kaykay oyunu. Havuzda kay, vantilatörle tavana uç, posterin içinden Yorgan Dağı’na geç. Müzikler benim listemden.',
-   oyna:'oyun/akis/index.html?v=10',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
+   not:'Kocaman bir evde minicik kaldığın bir kaykay oyunu. Dört odanın dördü de ayrı bir park; sonuncusunda tulumunu açıp halkaların içinden uçarsın. Karakterini ve kaykayını kendin yaparsın.',
+   oyna:'oyun/akis/index.html?v=11',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
 ]
 const BOS=1, M='#1d0120', $=s=>document.querySelector(s), masa=$('#masa'), kitap=$('.kitap'), etiket=$('.etiketler'), oklar=$('.oklar')
 const SAYFA=[...OYUNLAR,...Array.from({length:BOS},(_,i)=>({ad:'Yeni oyun',bos:i+1,renk:['#bd9dff','#23edff'][i%2]}))], N=SAYFA.length
