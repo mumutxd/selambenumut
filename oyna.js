@@ -42,7 +42,7 @@ function oyunKapat(gecmis=true){
   const o=oyunK; if(!o||o.durum==='kapaniyor'||o.durum==='daliyor') return; const acikti=o.durum==='acik'; o.durum='kapaniyor'; if(gecmis&&history.state?.oyun){ o.geri=true; history.back() }
   o.hal.forEach(h=>h.style.visibility=''); o.c.style.display=''; const sure=sakin.matches?1:620
   const don=()=>{ o.f.remove(); o.c.style.display='none'; o.cd.style.visibility=''; o.kat.querySelector('p').remove(); o.kat.querySelector('.don').remove(); o.kat.classList.remove('bekler'); document.documentElement.classList.remove('oyunda'); window.oyunda=false
-    o.don?.cancel(); halkalar(o,1,0,sure); o.cd.animate([{transform:`rotate(${o.aci||0}rad)`},{transform:yer(o)+' rotate(-360deg)'}],{duration:sure,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{ if(o.disk) o.disk.style.visibility=''; o.kat.remove(); oyunK=null; pencere(B[4])?.focus() } }
+    o.don?.cancel(); halkalar(o,1,0,sure); o.cd.animate([{transform:`rotate(${o.aci||0}rad)`},{transform:yer(o)+' rotate(-360deg)'}],{duration:sure,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{ if(o.disk) o.disk.style.visibility=''; o.kat.remove(); oyunK=null; pencere(o.disk?B[4]:B.at(-1))?.focus() } }
   acikti?oynat(o,1,0,sakin.matches?1:850,don):don()
 }
 // Odak dışarıda kalsa da tuşlar oyuna gitsin

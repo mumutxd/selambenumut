@@ -11,7 +11,7 @@ const OYUNLAR=[
    bilgi:{Motor:'Unity',Platform:'Mobil',Rolüm:'Kod ve oyun tasarımı'}},
   {ad:'Akış',gorsel:'assets/oyunlar/akis.webp',alt:'Akış oyununun kapağı: ters şapkalı Umut, havuzun üstünde kaykayıyla havada',renk:'#23edff',ekran:'akis',
    not:'Kocaman bir evde minicik kaldığın bir kaykay oyunu. Dört odanın dördü de ayrı bir park; sonuncusunda tulumunu açıp halkaların içinden uçarsın. Karakterini ve kaykayını kendin yaparsın.',
-   oyna:'oyun/akis/index.html?v=11',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
+   oyna:'oyun/akis/index.html?v=12',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
 ]
 const BOS=1, M='#1d0120', $=s=>document.querySelector(s), masa=$('#masa'), kitap=$('.kitap'), etiket=$('.etiketler'), oklar=$('.oklar')
 const SAYFA=[...OYUNLAR,...Array.from({length:BOS},(_,i)=>({ad:'Yeni oyun',bos:i+1,renk:['#bd9dff','#23edff'][i%2]}))], N=SAYFA.length

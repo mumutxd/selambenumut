@@ -1,11 +1,11 @@
-// Final: yüze tıklayınca bütün bölümler ağzına akar, yüz şişer, boya gibi patlar, sayfa açılışa döner.
+// Final: yüze tıklayınca bütün bölümler ağzına akar, yüz şişer, boya gibi patlar, içinden Akış'ın CD'si çıkar ve oyun açılır.
 // Süreler saniye. Bölümler gerçek sayfalardır, resim değil: içerik değişince final de değişir.
-const YUTMA=3.5, SISME=4.3, ORTU=1.25, BITIS=2.3, RENKLER=['#23edff','#0566ff','#ff6a4d','#bd9dff','#fff2ff','#ff9fd6','#300432','#f4ff36']
+const YUTMA=2.6, SISME=3.3, ORTU=1.0, BITIS=2.3, OYUN_ADRES='oyun/akis/index.html?v=12', OYUN_CD='assets/oyunlar/akis.webp', RENKLER=['#23edff','#0566ff','#ff6a4d','#bd9dff','#fff2ff','#ff9fd6','#300432','#f4ff36']
 let son=null
 const agizYeri=(x,y,H)=>{ const k=H*1.15/512; return [x+77*k,y+108*k] }
 akis.patla=()=>{
   if(son||A.engel) return
-  if(sakin.matches){ gitBolum(0,true); pencere(B[0])?.basla?.(); return }
+  if(sakin.matches){ oyunAc(OYUN_ADRES,OYUN_CD); return }
   gitBolum(B.length-1,true)
   son={b:performance.now(),yut:0,patladi:false,dondu:false,damla:Array.from({length:120},(_,i)=>({a:zar(i)*Math.PI*2,h:.5+zar(i+80)*1.25,r:.012+zar(i+160)**2*.045,renk:RENKLER[i%RENKLER.length],d:zar(i+240)*7,tur:i%13}))}
   document.documentElement.classList.add('final'); belge(B.at(-1))?.body.classList.add('akti'); dokun.style.display='none'
@@ -13,7 +13,7 @@ akis.patla=()=>{
 function bolumleriEm(t,ax,ay){ // her bölüm sarmal çizip ağza girer
   const n=B.length-1
   for(let j=0;j<n;j++){
-    const s=B[j].k.style, q=ara((t-.35-j*.26)/1.3,0,1)
+    const s=B[j].k.style, q=ara((t-.25-j*.18)/1.15,0,1)
     if(q>=1){ if(s.visibility!=='hidden'){ s.visibility='hidden'; son.yut=t; u.vez=4 } continue }
     if(q<=0){ s.visibility='hidden'; continue }
     const e=q*q*(1.6-.6*q), a=j*2.4+.6+e*4.6, R=Math.hypot(A.G,A.Y)*.74*(1-e), x=ax+Math.cos(a)*R, y=ay+Math.sin(a)*R, b=.42*(1-e**3)+.004, uz=1+e*e*1.1, yon=Math.atan2(ay-y,ax-x)
@@ -106,6 +106,6 @@ function sonCiz(ms){ // adam.js her karede çağırır; false dönerse normal ç
   const t=(performance.now()-son.b)/1000, P=DURAK.at(-1).yer(), [ax,ay]=agizYeri(P.x,P.y,P.H)
   if(t<SISME){ bolumleriEm(t,ax,ay); emisCiz(t,ax,ay); finalYuz(ms,t,P.x,P.y,P.H); return true }
   const s=t-SISME
-  if(!son.dondu&&s>=ORTU){ son.dondu=true; sonBitir(); gitBolum(0,true); A.s=0; Object.assign(u,{mod:'yol',tepki:null,gozluk:1,gz:null}); ilkKare=true; const w=pencere(B[0]); if(w){ w.yuzYok=false; w.akisGorunur?.(true); w.basla?.() } }
+  if(!son.dondu&&s>=ORTU){ son.dondu=true; sonBitir(); Object.assign(u,{mod:'yol',tepki:null,gozluk:1,gz:null}); ilkKare=true; oyunAc(OYUN_ADRES,OYUN_CD) } // oyundan dönünce yüz yine burada bekler
   patlamaCiz(s,P.x,P.y,P.H); if(s>=BITIS){ son=null } return true
 }
