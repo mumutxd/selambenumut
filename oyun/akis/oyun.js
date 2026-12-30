@@ -44,15 +44,17 @@ const zem=(x,z,y)=>{ if(dag()) return H(x,z); const r=yolBul(x,z,y); return max(
 const egimi=yaw=>{ yuz(D.x,D.z,D.y+.3); return S.gx*sin(yaw)+S.gz*cos(yaw) }
 const CN=[0,0]
 // Katı kuralı: görünen her şeyin gövdesi vardır. 2 birimden alçağa kendiliğinden çıkılır; yüksek olan durdurmaz, boyunca kaydırır.
-const CP=.55, CK=2
+const CP=.9, CK=2
+// Alçak eşyaya yaklaşırken gövde kenara gelmeden yükselir: karakter eşyanın içinden değil üstünden geçer. Yalnız görüntüyü kaydırır, sürüşe karışmaz.
+function kaldir(dt){ let hd=0; if(D.yer&&!D.dus&&!D.ray){ const v=hypot(D.vx,D.vz); if(v>.5){ const a=altK, ux=D.vx/v, uz=D.vz/v, yol=1.5+v*.075, eg=S.gx*ux+S.gz*uz; for(let i=1;i<=6;i++){ const s=yol*i/6, h=yuk(D.x+ux*s,D.z+uz*s,D.y+.6+max(0,eg)*s), h2=yuk(D.x+ux*s,D.z+uz*s,D.y+CK), q=altK===YR?h:h2, e=q-D.y-eg*s; if(altK&&e>.2&&e<=CK+.05) hd=max(hd,e*min(1,1.25*(1-(s-yol/6)/yol))) } altK=a } } D.bas=kar(D.bas||0,hd,1-Math.exp(-(hd>D.bas?34:16)*dt)) }
 function it(d,nx,nz,p,c){ d.x+=nx*p; d.z+=nz*p; const v=d.vx*nx+d.vz*nz; if(v>=0) return c; if(-v>=c){ CN[0]=nx; CN[1]=nz } d.vx-=nx*v*1.05; d.vz-=nz*v*1.05; return max(c,-v) }
 function carp(d){ let c=0; CN[0]=CN[1]=0; for(const k of kati){ if(abs(d.x-k.x)>k.hx+k.hz+1||abs(d.z-k.z)>k.hx+k.hz+1) continue; const o=ustu(k,d.x,d.z,CP); if(!o||o.h<=d.y+.6||k.ince&&d.y+2.4<o.h-k.ince) continue
     if(d.yer&&!d.dus&&!d.uc&&!k.rd&&!k.ince&&o.h<=d.y+CK){ if(ustu(k,d.x,d.z)){ d.bas=(d.bas||0)-(o.h-d.y); d.y=o.h } continue }
     let nx,nz,p; if(k.r){ const l=hypot(o.u,o.v)||1e-3, a=o.u/l, b=o.v/l; nx=k.c*a+k.s*b; nz=-k.s*a+k.c*b; p=k.r+CP-l } else { const du=k.hx+CP-abs(o.u), dv=k.hz+CP-abs(o.v); if(du<dv){ const s=Math.sign(o.u)||1; nx=k.c*s; nz=-k.s*s; p=du }else{ const s=Math.sign(o.v)||1; nx=k.s*s; nz=k.c*s; p=dv } }
     const c0=c; c=it(d,nx,nz,p,c); if(c>c0) window.CARPS?.(k,c) }
   // yüksek hattın altı ve yanı da katı: yandan gelince kenara, alçalan altına girince geri iter
-  if(!dag()&&!d.ray){ const r=yolBul(d.x,d.z,d.y+3.3); if(r&&r.h>d.y+1.45){ const acik=d.y+2.4-(r.h-.9); if(acik>0){ if(!d.yer&&d.vy>0) d.vy=-1; const p=r.w+.3-abs(r.u), s=Math.sign(r.u)||1; if(p<1.3||abs(r.m)<.03) c=it(d,r.tz*s,-r.tx*s,min(p,1.3),c); else { const g=Math.sign(r.m); c=it(d,r.tx*g,r.tz*g,min(1.3,acik/abs(r.m)),c) } } } }
-  { const q=kenar(d.x,d.z)+(d.yer?0:.25); if(q>0){ const e=.05, nx=(kenar(d.x+e,d.z)-kenar(d.x-e,d.z))/(2*e), nz=(kenar(d.x,d.z+e)-kenar(d.x,d.z-e))/(2*e); d.x-=nx*q; d.z-=nz*q; const v=d.vx*nx+d.vz*nz; if(v>0){ d.vx-=nx*v; d.vz-=nz*v } } } return c }
+  if(!dag()&&!d.ray){ let r=yolBul(d.x,d.z,d.y+3.3), on=.9; if(!r){ const v=hypot(d.vx,d.vz); if(v>.5){ r=yolBul(d.x+d.vx/v*.9,d.z+d.vz/v*.9,d.y+3.3); on=.05 } } if(r&&r.h>d.y+1.45){ const acik=d.y+2.4-(r.h-.9); if(acik>0){ if(!d.yer&&d.vy>0) d.vy=-1; const p=r.w+on-abs(r.u), s=Math.sign(r.u)||1; if(p<1.3||abs(r.m)<.03) c=it(d,r.tz*s,-r.tx*s,min(p,1.3),c); else { const g=Math.sign(r.m); c=it(d,r.tx*g,r.tz*g,min(1.3,acik/abs(r.m)),c) } } } }
+  { const q=kenar(d.x,d.z)+(dag()?d.yer?0:.25:d.yer?.35:.35+min(.65,(d.hav||0)*4)); if(q>0){ const e=.05, nx=(kenar(d.x+e,d.z)-kenar(d.x-e,d.z))/(2*e), nz=(kenar(d.x,d.z+e)-kenar(d.x,d.z-e))/(2*e); d.x-=nx*q; d.z-=nz*q; const v=d.vx*nx+d.vz*nz; if(v>0){ d.vx-=nx*v; d.vz-=nz*v } } } return c }
 // ---- Ses
 let ses, sessiz=false; const pent=[0,2,4,7,9]
 function cal(f,s=.18,tip='triangle',g=.12,k=1){ if(!ses||sessiz) return; const o=ses.createOscillator(),a=ses.createGain(),t=ses.currentTime; o.type=tip; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*k,t+s); a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(.001,t+s); o.connect(a).connect(ses.destination); o.start(); o.stop(t+s) }
@@ -168,7 +170,7 @@ function yolSay(){ const r=D.yer&&altK===YR?YR:null; if(!r) return; const a=r.ad
   if(D.yolB?.ad===a&&!D.yolB.bit){ const b=D.yolB; b.az=min(b.az,r.s); b.en=max(b.en,r.s); if(b.en-b.az>a.L*.35){ b.bit=1; ekle(a.ad,300); noktaVer(a.ad) } } }
 // Oda sırası ve tam tur: oda, salon, mutfak, yine oda
 function odaSay(dt){ D.turT+=dt; const o=odaBul(D.x,D.z); if(o===D.odaN) return; D.odaN=o; ufak(ODALAR[o].ad); if(o===(D.turOda+1)%3){ D.turOda=o; if(!o){ D.turN++; const t=D.turT; D.turT=0; D.puan+=1000; let e=0; try{ e=+localStorage.getItem('akis-ev-tur')||0; if(!e||t<e) localStorage.setItem('akis-ev-tur',t.toFixed(1)) }catch{} pop('Tur '+t.toFixed(1)+' sn'); setTimeout(()=>ufak(!e?'İlk turun tamam':t<e?'Yeni rekor':'Rekorun '+e.toFixed(1)+' sn'),900) } } else if(o!==D.turOda){ D.turOda=o; D.turT=0 } }
-function adim(dt){ if(!dag()) odaSay(dt); D.px=D.x; D.py=D.y; D.pz=D.z; D.pyw=D.yaw+D.don+D.donP; W.y=D.y; odaGir(); if(suda&&!D.dus&&!D.ray) suAdim(dt); const yerde=D.yer&&!dag()&&!D.ray&&!D.dus&&!suda
+function adim(dt){ if(!dag()){ odaSay(dt); kaldir(dt) } D.px=D.x; D.py=D.y; D.pz=D.z; D.pyw=D.yaw+D.don+D.donP; W.y=D.y; odaGir(); if(suda&&!D.dus&&!D.ray) suAdim(dt); const yerde=D.yer&&!dag()&&!D.ray&&!D.dus&&!suda
   // Tahta yön değiştirirken gövde arkadan yetişir. Ters komutta bekleme.
   const tepki=yerde?(D.sx*IN.x<0?16:IN.x?10:13):(abs(IN.x)>abs(D.sx)?5.5:7.5)
   D.sx+=(IN.x-D.sx)*(1-Math.exp(-dt*tepki)); D.buf=max(0,D.buf-dt)
@@ -229,7 +231,7 @@ function adim(dt){ if(!dag()) odaSay(dt); D.px=D.x; D.py=D.y; D.pz=D.z; D.pyw=D.
     }
     if(D.ozel){ D.ozT+=dt; D.tut=null }
     else if((IN.c||otoT)&&!D.isl){ if(!D.tut){ const ad=!IN.c?D.otoG:IN.x<-.4?'Melon tutuş':IN.x>.4?'Indy tutuş':IN.g<-.4?'Tail tutuş':IN.g>.4?sec(SOVG):ELG[(D.gn=(D.gn||0)+1)%ELG.length]; D.tut={ad,t:0}; ekle(ad,SOVG.includes(ad)?160:IN.c?80:50,2) } D.tut.t+=dt; D.kp+=dt*320 } else D.tut=null }
-  const v0c=hypot(D.vx,D.vz), ox=D.x, oz=D.z, oy=D.y, cs=D.yer?1/hypot(1,D.egG):1; D.x+=D.vx*cs*dt; D.z+=D.vz*cs*dt; const vy0=D.yer?hypot(D.vx,D.vz)*cs*D.egG*(D.vx*f[0]+D.vz*f[1]<0?-1:1):0, dudak=D.yer&&D.egG>.9&&kenar(D.x,D.z)>-.06&&D.vx*S.gx+D.vz*S.gz>0; const c=dudak?0:carp(D); if(c&&D.yer){ const n=f[0]*CN[0]+f[1]*CN[1]; if(n<-.05){ let tx=CN[1],tz=-CN[0]; const q=f[0]*tx+f[1]*tz; if(abs(q)<.25?(IN.x?(tx*-cos(D.yaw)+tz*sin(D.yaw))*IN.x<0:q<0):q<0){ tx=-tx; tz=-tz } let fr=Math.atan2(tx,tz)-D.yaw; fr=Math.atan2(sin(fr),cos(fr)); const d=fr*(1-Math.exp(-20*dt)); D.yaw+=d; D.donP-=d; const h=max(v0c*(abs(n)<.55?.99:.94),hypot(D.vx,D.vz),min(v0c,4)); D.vx=sin(D.yaw)*h; D.vz=cos(D.yaw)*h } } // duvara girince boyunca kayar
+  const v0c=hypot(D.vx,D.vz), ox=D.x, oz=D.z, oy=D.y, cs=D.yer?1/hypot(1,D.egG):1; D.x+=D.vx*cs*dt; D.z+=D.vz*cs*dt; const vy0=D.yer?hypot(D.vx,D.vz)*cs*D.egG*(D.vx*f[0]+D.vz*f[1]<0?-1:1):0, dudak=D.yer&&D.egG>.9&&kenar(D.x,D.z)>(dag()?-.06:-.41)&&D.vx*S.gx+D.vz*S.gz>0; const c=dudak?0:carp(D); if(c&&D.yer){ const n=f[0]*CN[0]+f[1]*CN[1]; if(n<-.05){ let tx=CN[1],tz=-CN[0]; const q=f[0]*tx+f[1]*tz; if(abs(q)<.25?(IN.x?(tx*-cos(D.yaw)+tz*sin(D.yaw))*IN.x<0:q<0):q<0){ tx=-tx; tz=-tz } let fr=Math.atan2(tx,tz)-D.yaw; fr=Math.atan2(sin(fr),cos(fr)); const d=fr*(1-Math.exp(-20*dt)); D.yaw+=d; D.donP-=d; const h=max(v0c*(abs(n)<.55?.99:.94),hypot(D.vx,D.vz),min(v0c,4)); D.vx=sin(D.yaw)*h; D.vz=cos(D.yaw)*h } } // duvara girince boyunca kayar
   if(D.yer&&IN.g>0&&hypot(D.x-ox,D.z-oz)<1.2*dt){ D.tak=(D.tak||0)+dt; if(D.tak>.35){ const y=dag()?Math.atan2(orta(-D.z+14)-D.x,-14):D.gz?(([x,z])=>Math.atan2(x-D.x,z-D.z))(D.gz.dun(0,4+D.gz.dep/2)):Math.atan2(-D.x,-D.z); let fr=y-D.yaw; fr=Math.atan2(sin(fr),cos(fr)); if(abs(fr)<.5) fr+=PI*.6; D.yaw+=fr; D.donP-=fr; D.vx=sin(D.yaw)*6; D.vz=cos(D.yaw)*6; D.tak=0 } } else D.tak=0 // köşede kalırsa döner
   if(c>13&&dag()&&!D.dus) return dustu(); if(c>4&&D.yer&&!dag()) D.denge=kis(c/18,0,1)*(CN[0]*cos(D.yaw)-CN[1]*sin(D.yaw)||.5)
   if(c>8&&D.yer){ D.vez=-3; D.sars=.095; cal(90,.2,'square',.08,.6) }
@@ -335,7 +337,7 @@ function adamPoz(t,dt){ if(!D.yer||D.dus||D.ray) D.kos=0; const g=D.mod==='giris
   kanat(Z,D.ucS||0,t); A.yuzS(D.yzN=D.dus?2:hav&&!D.uc&&D.y-D.yh>4.5?1:0) }
 const ag=agKur({A,Z,D,dag,KAR,sahne,yer:(x,z,y)=>{ const a=altK, h=yuk(x,z,y); altK=a; return h }}) // sitede aynı anda oynayanlar
 function goster(t,dt,al=1){
-  const G=[D.x,D.y,D.z]; let dy=D.yaw+D.don+D.donP; if(D.mod==='oyun'){ if(hypot(D.x-D.px,D.z-D.pz)<1){ D.x=kar(D.px,D.x,al); D.y=kar(D.py,D.y,al); D.z=kar(D.pz,D.z,al) } if(abs(dy-D.pyw)<1) dy=kar(D.pyw,dy,al) } D.bas*=Math.exp(-16*dt); D.hs=kar(D.hs,hypot(D.vx,D.vz),1-Math.exp(-4*dt)); D.egS=kar(D.egS||0,D.yer?D.egG:D.egim*.8,1-Math.exp(-18*dt))
+  const G=[D.x,D.y,D.z]; let dy=D.yaw+D.don+D.donP; if(D.mod==='oyun'){ if(hypot(D.x-D.px,D.z-D.pz)<1){ D.x=kar(D.px,D.x,al); D.y=kar(D.py,D.y,al); D.z=kar(D.pz,D.z,al) } if(abs(dy-D.pyw)<1) dy=kar(D.pyw,dy,al) } if(dag()) D.bas*=Math.exp(-16*dt); D.hs=kar(D.hs,hypot(D.vx,D.vz),1-Math.exp(-4*dt)); D.egS=kar(D.egS||0,D.yer?D.egG:D.egim*.8,1-Math.exp(-18*dt))
   D.vez+=(-D.ez*120-D.vez*12)*dt; D.ez+=D.vez*dt; const g=D.mod==='giris', hiz=hypot(D.vx,D.vz), dq=D.dus?1-D.dus/1.15:0; yuz(D.x,D.z,D.y+.3); D.yh=S.h; D.platform=!!altK; D.roS=kar(D.roS,D.yer?Math.atan(-D.gR):0,1-Math.exp(-(D.yer?16:4)*dt)); GO.p0.value.set(D.x,D.yh,D.z); GO.n0.value.set(-S.gx,1,-S.gz).normalize(); golgeTasi()
   A.kok.position.set(D.x,D.y+D.bas+(D.dus?sin(min(1,dq*1.6)*PI)*.5:0),D.z); A.kok.rotation.set(-Math.atan(D.egS),dy+(D.ray?.yan?PI/2:0)-(D.kayma||0)*D.sx*.52,D.yat+D.roS); A.ic.rotation.set(D.dus?min(1,dq*1.5)*PI*2:0,0,0); A.ic.position.y=D.dus?-.1:0
   if(dag()){ const e=-D.roll, h=1.15, Y=A.kok.rotation.y; A.kok.position.y+=h*(1-cos(e))-.24; A.kok.position.x-=h*sin(e)*sin(Y); A.kok.position.z-=h*sin(e)*cos(Y); A.kok.rotation.x+=e; A.kok.rotation.y+=D.shv }
