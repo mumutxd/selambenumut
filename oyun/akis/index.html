@@ -26,15 +26,69 @@ button,a.d{pointer-events:auto;font:clamp(20px,2vw,26px) Kalam;color:#310633;bac
 #muzik>div:first-child{display:flex;gap:6px;white-space:nowrap;justify-content:flex-end}
 @media(max-width:700px){#muzik{right:10px;top:66px;padding:6px;border-width:3px}#muzik{width:min(340px,calc(100vw - 20px))}#kutu{height:80px}.sureli #ust{right:14px}html:not(.oyun) #mac,html:not(.oyun) #mdurum{display:none}html:not(.oyun) #kutu{height:0;margin-top:-8px;opacity:0;pointer-events:none}html:not(.oyun) #muzik{top:10px;width:auto}#muzik button{padding:6px 11px 2px;font-size:16px}#giris{justify-content:flex-start;padding-top:9vh}#son{flex-direction:column;gap:14px}#son div{text-align:center}#ust{gap:12px;left:14px;right:14px}#bitir{font-size:16px;padding:6px 10px 2px}#oda{width:26vw}#puan{font-size:40px}}
 #kisi{position:fixed;left:24px;top:112px;z-index:2;font:17px Kalam,sans-serif;color:#fff2ff;background:#310633;border:3px solid #1d0120;border-radius:12px;padding:3px 12px 1px;display:none}.oyun #kisi.var{display:block}@media(max-width:700px){#kisi{left:14px;top:68px;font-size:15px}}
+[hidden]{display:none!important}
+#modlar,#secim,#islem{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#modlar button{font-size:clamp(16px,1.8vw,24px);padding:7px 15px 4px}
+#ikili{background:#23edff}
+#secim{margin-top:10px}
+#secim button,#islem button,#cikis{font:17px Kalam;padding:5px 12px 2px;border-radius:12px}
+#hedef,#durum,#an{background:#310633;color:#fff2ff;border-radius:9px;padding:3px 10px;font-size:16px}
+#islem{display:none;position:fixed;bottom:18px;right:18px;justify-content:flex-end;z-index:3}
+.oyun #islem{display:flex}
+#durum:empty{display:none}
+#ses,#bitir{background:#fff2ff}
+#damga{opacity:0;pointer-events:none;position:fixed;right:7%;top:32%;font:clamp(26px,4vw,60px) Anton;color:#f4ff36;-webkit-text-stroke:.14em #310633;paint-order:stroke fill;text-shadow:4px 6px #ff3691}
+#sinema{display:none}
+.tekrarda body>:not(canvas):not(#sinema){visibility:hidden!important;pointer-events:none!important}
+.tekrarda #sinema{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;flex-wrap:wrap;align-content:flex-end;gap:12px;padding:0 20px 6vh;box-shadow:inset 0 5vh #20001e,inset 0 -5vh #20001e;pointer-events:auto;background:transparent}
+#son>div{max-width:min(680px,92vw)}
+#giris{padding:4vw;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
+#giris h1{font-size:clamp(64px,min(14vw,18vh),160px)}
+#giris p{margin:1em 0;font-size:clamp(17px,2vw,24px)}
+#giris table{font-size:16px;max-width:540px;line-height:1.2;margin-top:14px}
+#kar button{padding:4px 10px 1px}
+@media(max-height:680px),(max-width:800px){#giris{justify-content:flex-start;padding-top:68px}#giris table{font-size:14px}#giris h1{font-size:70px}#giris p{margin:10px 0}#modlar button{font-size:16px;padding:6px 10px 3px}#hedef{font-size:14px}#kar{gap:4px}#kar button{font-size:15px;padding:5px 8px 2px}}
+@media(max-width:940px){.sureli #ust{right:12px}.sureli #muzik{top:84px}#islem{right:8px;bottom:8px}#islem button{font-size:14px;padding:4px 8px}}
+.dokun #islem{top:145px;bottom:auto;right:8px;max-width:185px}
+.dokun #muzik:not(.kapali)~#islem{display:none}
+@media(max-height:500px){.dokun #islem{top:10px;right:12px}.dokun #islem #ses{display:none}#giris{padding-top:12px}}
+#giris>*{flex-shrink:0}
+#son{overflow-y:auto;touch-action:pan-y}
+#son button{font-size:clamp(16px,2vw,22px);padding-inline:15px}
+@media(max-width:700px){#giris{padding-top:55px}#giris table{width:95%}#giris td:first-child{white-space:nowrap}#giris td{padding-right:8px}.sureli #muzik{top:65px}#modlar button{padding-inline:8px}#ust #puan{font-size:34px}#ust #sure{font-size:32px}}
+@media(max-width:440px){#giris h1{font-size:60px}#giris p{font-size:16px}#secim{gap:4px}#kar button{font-size:14px;padding-inline:6px}#hedef{font-size:13px}#modlar button{font-size:15px}}
+#kilavuz{margin-top:12px;width:fit-content;max-width:100%;background:#310633eb;border-radius:14px;padding:7px 14px;color:#fff2ff;pointer-events:auto}
+#kilavuz summary{color:#23edff;cursor:pointer;font-size:17px}
+#kilavuz[open]{max-height:32dvh;overflow:auto;touch-action:pan-y}
+#giris #kilavuz table{margin:6px 0;max-width:100%}
+#giris #kilavuz td{padding-bottom:5px}
+#kilavuz small{max-width:32ch}
+#giris{justify-content:flex-start;padding-top:max(68px,calc(48dvh - 230px))}
+@media (max-width:480px){#giris{padding-top:60px}#kar button{font-size:14px}#kilavuz{margin-top:6px}#kilavuz summary{font-size:15px}#secim{margin-top:7px}}
+@media (max-height:500px){#giris{padding-top:12px}}
+@media(max-width:700px){html:not(.oyun) #muzik{width:fit-content}html:not(.oyun) #kutu{display:none}#giris{padding-top:82px}}
+#stil{display:none;position:fixed;left:24px;top:24px;bottom:24px;width:min(560px,46vw);flex-direction:column;background:#fff2ff;border:4px solid #310633;border-radius:22px;box-shadow:0 7px 0 #310633;overflow:hidden;z-index:4;touch-action:pan-y}
+.stil #stil{display:flex}.stil #giris,.stil #muzik{display:none!important}.stil canvas#s{cursor:grab;touch-action:none}
+#stil button{font:18px/1.15 Kalam;padding:9px 14px 6px;border-radius:12px;border-width:3px;background:#fff;min-height:44px}#stil button:hover{background:#d8fbff}
+#stil .sekme{display:flex;background:#310633;padding:8px 8px 0;gap:4px}#stil .sekme button{flex:1;background:#5a2a6b;color:#fff2ff;border:0;border-radius:12px 12px 0 0;padding:10px 4px 7px}#stil .sekme button[aria-selected=true]{background:#fff2ff;color:#310633}
+#stil .alan{flex:1;overflow-y:auto;padding:14px 18px 18px;overscroll-behavior:contain}#stil .grup{margin-bottom:16px}#stil .ad{font:400 20px/1.2 Anton;margin-bottom:7px}
+#stil .secler,#stil .renkler{display:flex;flex-wrap:wrap;gap:8px}#stil .secler button[aria-pressed=true]{background:#f4ff36}
+#stil .renkler button{width:44px;height:44px;padding:0;border-radius:50%}#stil .renkler button[aria-pressed=true],#stil .resimler button[aria-pressed=true]{outline:4px solid #0566ff;outline-offset:2px}#stil .bos{background:linear-gradient(135deg,#fff 46%,#ff6a4d 46% 54%,#fff 54%)!important}
+#stil .resimler{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 10px}#stil .resimler button{height:150px;padding:0;border-radius:36px;background-size:100% 100%;position:relative;margin-bottom:22px}#stil .resimler span{position:absolute;left:-8px;right:-8px;top:100%;margin-top:7px;font-size:16px;line-height:1}
+#stil .alt{display:flex;gap:8px;padding:12px 16px;border-top:4px solid #310633;background:#caabf2}#stil .ana{background:#f4ff36;flex:1}
+@media(max-aspect-ratio:1/1){#stil{left:0;right:0;bottom:0;top:auto;width:auto;height:54dvh;border-radius:22px 22px 0 0;border-width:4px 0 0;box-shadow:none}#stil .sekme button{font-size:16px;padding-inline:2px}#stil .resimler button{height:118px;border-radius:28px}#stil .alt{padding-bottom:max(12px,env(safe-area-inset-bottom))}#stil .resimler span{font-size:14px}}
+@media(max-height:500px) and (min-aspect-ratio:1/1){#stil{top:6px;bottom:6px;left:6px}#stil .alt{padding:6px 10px}}
 </style>
 <script>addEventListener('error',e=>{ if(!window.OYUN&&(e.target===window||e.target.type==='module')) window.oyunHata=true },true)</script>
-<script type="importmap">{"imports":{"three":"../../karakter/three/three.module.min.js","three/addons/":"../../karakter/three/addons/","./adam3d.js":"./adam3d.js?v=10","./ag.js":"./ag.js?v=10","./ag-ayar.js":"./ag-ayar.js?v=10","./dev.js":"./dev.js?v=10","./gizli.js":"./gizli.js?v=10","./arazi.js":"./arazi.js?v=10","./dag.js":"./dag.js?v=10","./duvar.js":"./duvar.js?v=10","./efekt.js":"./efekt.js?v=10","./isler.js":"./isler.js?v=10","./kat.js":"./kat.js?v=10","./muzik.js":"./muzik.js?v=10","./oda.js":"./oda.js?v=10","./portal.js":"./portal.js?v=10","./ucus.js":"./ucus.js?v=10"}}</script><link rel="stylesheet" href="../../imlec.css"></head><body>
+<script type="importmap">{"imports":{"three":"../../karakter/three/three.module.min.js","three/addons/":"../../karakter/three/addons/","./adam3d.js":"./adam3d.js?v=11","./ag.js":"./ag.js?v=11","./ag-ayar.js":"./ag-ayar.js?v=11","./arazi.js":"./arazi.js?v=11","./efekt.js":"./efekt.js?v=11","./eski.js":"./eski.js?v=11","./ev.js":"./ev.js?v=11","./kanat.js":"./kanat.js?v=11","./kapali.js":"./kapali.js?v=11","./kat.js":"./kat.js?v=11","./muzik.js":"./muzik.js?v=11","./oda.js":"./oda.js?v=11","./park.js":"./park.js?v=11","./pencere.js":"./pencere.js?v=11","./stil.js":"./stil.js?v=11","./stil-ekran.js":"./stil-ekran.js?v=11","./ucus.js":"./ucus.js?v=11","./yollar.js":"./yollar.js?v=11"}}</script><link rel="stylesheet" href="../../imlec.css"></head><body>
 <canvas id="s" aria-label="AKIŞ oyunu"></canvas>
-<div id="ust"><span id="puan" class="yazi">0</span><div id="oda"><span id="yuzde">İşler 0/12</span><div id="cubuk"><i></i></div></div><span id="sure" class="yazi">1:30</span></div>
+<div id="ust"><span id="puan" class="yazi">0</span><div id="oda"><span id="yuzde">Noktalar 0/16</span><div id="cubuk"><i></i></div></div><span id="sure" class="yazi">1:30</span></div>
 <div id="kombo"><span id="kad"></span><b id="kpu" class="yazi"></b></div><div id="pop" class="yazi"></div><div id="ufak"></div><div id="is"></div>
-<div id="gecis"><i></i><i></i><i></i></div><div id="giris"><h1 class="yazi">AKIŞ</h1><p>Havuzda kay, duvarlardaki deliklerden gizli odalara gir, vantilatörle yukarı kata uç, demirlerden aşağı in.</p><div><button id="basla">Serbest kay</button> <button id="yaris" class="iki">90 saniye</button></div><div id="kar"><button data-k="umut">Umut</button><button data-k="kadin">Kadın</button><button data-k="sapka">Şapka</button><button data-k="canta">Çanta</button><button data-k="gozluk">Gözlük</button></div>
-<table class="klavye"><tr><td>Ok tuşları</td><td>sür, havada dön</td></tr><tr><td>Shift</td><td>basılı tut, hızlan</td></tr><tr><td>Boşluk</td><td>dokun zıpla, havada bir daha bas çift zıpla, basılı tut büyük numara, uçarken tulumu kapat</td></tr><tr><td>Z</td><td>tahtayı çevir, dağda takla</td></tr><tr><td>X</td><td>tahtayı döndür, dağda burgu</td></tr><tr><td>C</td><td>havada tut, yerde arka teker, uçarken kanat rengi</td></tr><tr><td>K</td><td>müziği durdur, sürdür</td></tr></table>
-<small class="parmak">Sol parmak sürer, Hız'a basılı tutunca hızlanırsın. Zıpla'ya dokun ya da basılı tut, numara büyüsün. Havadayken Çevir, Döndür ya da Tut.</small></div>
+<div id="gecis"><i></i><i></i><i></i></div><div id="giris"><h1 class="yazi">AKIŞ</h1><p>Dört oda, dört park. Yıldızlı yerlerde bir hareket yap, on altısını da topla.</p><div id="modlar"><button id="basla">Serbest kay</button> <button id="yaris" class="iki">90 saniye</button><button id="ikili">Düello · 2 × 45 sn</button></div><div id="kar"><button id="stilAc">Karakterini yap</button><button id="tahtaAc">Kaykayını seç</button></div><details id="kilavuz"><summary>Nasıl oynanır?</summary><table class="klavye"><tr><td>Ok tuşları</td><td>sür, sert dönüşte frenle kay</td></tr><tr><td>Shift</td><td>basılı tut, hızlan</td></tr><tr><td>Boşluk</td><td>dokun zıpla, havada bir daha bas çift zıpla, basılı tut büyük numara, uçarken tulumu kapat</td></tr><tr><td>Z</td><td>tahtayı çevir</td></tr><tr><td>X</td><td>tahtayı döndür</td></tr><tr><td>C</td><td>havada tut, yerde arka teker, uçarken kanat rengi</td></tr><tr><td>K</td><td>müzik · M efektler · V en iyi an</td></tr></table>
+<small class="parmak">Sol parmak sürer, Hız'a basılı tutunca hızlanırsın. Zıpla'ya dokun ya da basılı tut, numara büyüsün. Havadayken Çevir, Döndür ya da Tut.</small></details></div>
+<div id="stil" aria-label="Karakter ve kaykay"></div>
 <div id="kol"><i></i></div><div id="tuslar"><div id="dz">Çevir</div><div id="dx">Döndür</div><div id="dc">Tut</div><div id="dh">Hız</div><div id="zip">Zıpla</div></div>
-<div id="kisi" role="status"></div><div id="muzik" class="kapali"><div><button id="mdurum">Çal</button> <button id="mac" aria-controls="kutu">Listeyi göster</button> <button class="don">Siteye dön</button></div><div id="kutu"><div id="spotify"></div></div></div><div id="son"><div><h2 class="yazi" id="sonuc"></h2><span id="detay"></span><br><button id="tekrar">Tekrar oyna</button><button class="don">Siteye dön</button></div></div>
-<script type="module" src="oyun.js?v=10"></script></body></html>
+<div id="kisi" role="status"></div><div id="muzik" class="kapali"><div><button id="mdurum">Çal</button> <button id="mac" aria-controls="kutu">Listeyi göster</button> <button class="don">Siteye dön</button></div><div id="kutu"><div id="spotify"></div></div></div><div id="son"><div><h2 class="yazi" id="sonuc"></h2><span id="detay"></span><br><button id="tekrar">Tekrar oyna</button><button id="sonIzle" hidden>En iyi an</button><button id="menu">Menü</button><button class="don">Siteye dön</button></div></div>
+<div id="islem"><span id="durum"></span><button id="izle" hidden>En iyi an</button><button id="ses">Efektler açık</button><button id="bitir">Turu bitir</button></div>
+<div id="damga"></div><div id="sinema"><span id="an"></span><button id="cikis">0,5× · Kapat</button></div>
+<script type="module" src="oyun.js?v=11"></script></body></html>
