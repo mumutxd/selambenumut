@@ -1,0 +1,20 @@
+// Piyano ve gitar: üstüne basılan tuş iner ve çalar, telin üstünden geçen kaykay telleri tıngırdatır. Ses dosyası yok, hepsi hesaplanır.
+const {min,max,abs,floor,round,PI,sin,exp}=Math, LA=[0,2,3,5,7,8,10]
+export function calgiKur({ses,sessiz}){
+  const P=window.PIYANO, TEL=new Map(), S={say:0,son:null}; let cikis=null, w=-1, b=-1, fr=-99, govde=false, akor=0
+  // ortak çıkış: hafif oda yankısı ve sıkıştırma
+  const cik=c=>{ if(cikis) return cikis; const g=c.createGain(), k=c.createDynamicsCompressor(), y=c.createConvolver(), yg=c.createGain(), n=c.sampleRate*1.1|0, B=c.createBuffer(2,n,c.sampleRate); for(let q=0;q<2;q++){ const d=B.getChannelData(q); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n)**3.2 } y.buffer=B; g.gain.value=.9; yg.gain.value=.16; g.connect(k); g.connect(y).connect(yg).connect(k); k.connect(c.destination); return cikis=g }
+  // piyano: çekiç sesi ve üst sesleri farklı hızda sönen telli ton
+  function piyano(f,g=.2,gec=0){ const c=ses(); if(!c||sessiz()) return; const t=c.currentTime+gec, o=cik(c), sur=max(.7,2.6-f/700); [[1,1],[2.001,.52],[3.004,.26],[4.01,.15],[5.02,.08],[6.04,.045]].forEach(([k,a],i)=>{ if(f*k>9000) return; const s=c.createOscillator(), v=c.createGain(), T=sur/(1+i*.45); s.frequency.value=f*k; v.gain.setValueAtTime(.0001,t); v.gain.exponentialRampToValueAtTime(g*a,t+.005); v.gain.exponentialRampToValueAtTime(g*a*.32,t+T*.22); v.gain.exponentialRampToValueAtTime(.0001,t+T); s.connect(v).connect(o); s.start(t); s.stop(t+T+.02) })
+    const s=c.createOscillator(), v=c.createGain(); s.type='triangle'; s.frequency.setValueAtTime(190,t); s.frequency.exponentialRampToValueAtTime(70,t+.05); v.gain.setValueAtTime(g*.35,t); v.gain.exponentialRampToValueAtTime(.0001,t+.06); s.connect(v).connect(o); s.start(t); s.stop(t+.07); S.say++; S.son=f }
+  // gitar: gürültüyle doldurulmuş gecikme hattı (Karplus-Strong)
+  function tel(f,g=.5,gec=0){ const c=ses(); if(!c||sessiz()) return; let B=TEL.get(f); if(!B){ const R=c.sampleRate, n=R*2|0, L=round(R/f); B=c.createBuffer(1,n,R); const d=B.getChannelData(0); let p=0; for(let i=0;i<L;i++){ p=p*.45+(Math.random()*2-1)*.55; d[i]=p } for(let i=L;i<n;i++) d[i]=(d[i-L]*.5+(d[i-L-1]||0)*.5)*.9965; for(let i=n-2000;i<n;i++) d[i]*=(n-i)/2000; TEL.set(f,B) } const s=c.createBufferSource(), v=c.createGain(); s.buffer=B; v.gain.value=g; s.connect(v).connect(cik(c)); s.start(c.currentTime+gec); S.say++; S.son=f }
+  const tus=j=>110*2**((floor(j/7)*12+LA[(j%7+7)%7])/12), AK=[[82.4,123.5,164.8,196,246.9,329.6],[110,164.8,220,261.6,329.6],[98,123.5,146.8,196,246.9,392],[146.8,220,293.7,370]]
+  const mi=[0,3,5,7,10], per=k=>164.8*2**((floor(k/5)*12+mi[(k%5+5)%5])/12)
+  S.adim=(dt,D)=>{ let bw=-1,bb=-1; const vur=min(.34,.13+abs(D.inisG||0)*.012+Math.hypot(D.vx,D.vz)*.004)
+    if(P&&D.mod==='oyun'&&!D.ray){ const u=D.x-P.x, q=D.z-P.z, y=D.y; if(u>23.8&&u<37&&abs(q)<33.2&&y<18.6&&y>15.2&&(D.yer||D.vy<=0&&y<17.6)){ if(u<30.8){ const i=round((q+29.95)/2.5); if(P.s[i]&&abs(q+29.95-i*2.5)<1.1) bb=i } if(bb<0) bw=max(0,min(25,round((q+31.2)/2.5))) } }
+    if(bw!==w&&bw>=0){ const a=w<0||abs(bw-w)>5?bw:w+Math.sign(bw-w), s=Math.sign(bw-a)||1; let n=0; for(let i=a;;i+=s){ piyano(tus(25-i),vur,n++*.035); if(P.b[i]) P.b[i].userData.bas=.16; if(i===bw) break } } if(bb!==b&&bb>=0) piyano(tus(24-bb)*2**(1/12),vur); w=bw; b=bb
+    if(P) for(const [L,k] of [[P.b,w],[P.s,b]]) for(let i=0;i<L.length;i++){ const o=L[i]; if(!o) continue; const z=o.userData; z.y0??=o.position.y; z.bas=max(0,(z.bas||0)-dt); const h=i===k||z.bas>0?-.42:0; if(abs((z.d||0)-h)>.002){ z.d=(z.d||0)+(h-(z.d||0))*(1-exp(-(h?38:13)*dt)); o.position.y=z.y0+z.d; o.updateMatrix(); o.updateMatrixWorld() } }
+    const G=window.GITAR; let gv=false, f=-99; if(G&&D.mod==='oyun'){ const u=(D.x-G.x)/G.s, q=(D.z-G.z)/G.s, h=(D.x-G.x)*G.k; if(u>0&&u<57&&abs(q)<(u<29?11:3.6)&&D.y>h-.4&&D.y<h+3.4&&(D.yer||D.ray)){ if(u<29) gv=true; else f=floor((57-u)/1.75) } }
+    if(gv&&!govde){ const A=AK[akor++%AK.length]; A.forEach((x,i)=>tel(x,.3,i*.022)) } if(f!==fr&&f>-99) tel(per(f),.42); govde=gv; fr=f }
+  S.piyano=piyano; S.tel=tel; return S }
