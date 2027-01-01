@@ -1,6 +1,6 @@
 // Final: yüze tıklayınca bütün bölümler ağzına akar, yüz şişer, boya gibi patlar, içinden Akış'ın CD'si çıkar ve oyun açılır.
 // Süreler saniye. Bölümler gerçek sayfalardır, resim değil: içerik değişince final de değişir.
-const YUTMA=2.6, SISME=3.3, ORTU=1.0, BITIS=2.3, OYUN_ADRES='oyun/akis/index.html?v=16', OYUN_CD='assets/oyunlar/akis.webp', RENKLER=['#23edff','#0566ff','#ff6a4d','#bd9dff','#fff2ff','#ff9fd6','#300432','#f4ff36']
+const YUTMA=2.6, SISME=3.3, ORTU=1.0, BITIS=2.3, OYUN_ADRES='oyun/akis/index.html?v=17', OYUN_CD='assets/oyunlar/akis.webp', RENKLER=['#23edff','#0566ff','#ff6a4d','#bd9dff','#fff2ff','#ff9fd6','#300432','#f4ff36']
 let son=null
 const agizYeri=(x,y,H)=>{ const k=H*1.15/512; return [x+77*k,y+108*k] }
 akis.patla=()=>{
