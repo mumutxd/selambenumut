@@ -41,7 +41,7 @@ export function agKur({A,Z,D,dag,KAR,sahne,yer}){
     m.poz(z); k.kanat(z,V[3],t); m.yuzS(V[2]); m.cep(!!(V[1]&16)); m.tahta.position.set(V[36],V[37],V[38]); m.tahta.quaternion.set(V[39],V[40],V[41],V[42]).normalize(); m.kay.rotation.set(V[43],0,V[44]); m.kay.position.y=V[45]
     const h=yer(V[4],V[6],V[5]+.6), s=Math.max(.35,1-(V[5]-h)*.07); m.golge.position.set(V[4],h+.04,V[6]); m.golge.scale.setScalar(s); m.golge.visible=V[5]-h<14 }
   let sonSay=-1
-  const adim=t=>{ const now=performance.now(), oyun=D.mod==='oyun'&&!document.hidden; if(oyun){ baglan(); yaz(now) } else cik()
+  const adim=t=>{ const now=performance.now(), oyun=D.mod==='oyun'&&!D.demo&&!document.hidden; if(oyun){ baglan(); yaz(now) } else cik()
     const sn=ofs!=null?Date.now()+ofs:enT, w=DUNYA, gor=[]; for(const o of oteki.values()){ const yas=sn-o.t; if(yas>45000&&!o.sil){ o.sil=1; sil(o.id) } const v=o.l[o.l.length-1].v; if(!oyun||yas>6000||v[0]!==w){ birak(o); continue } o.u=(v[4]-D.x)**2+(v[6]-D.z)**2; gor.push(o) }
     gor.sort((a,b)=>a.u-b.u); for(const o of gor.slice(EN)) birak(o)
     for(const o of gor.slice(0,EN)){ if(!o.k){ let k=kukla.find(k=>!k.o); if(!k){ if(now-kur<400) continue; kur=now; kukla.push(k=kuklaYap()) } k.o=o; o.k=k; k.a.kok.visible=true } oynat(o.k,o,now,t) }
