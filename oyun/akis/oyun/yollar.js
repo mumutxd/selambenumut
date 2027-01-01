@@ -1,5 +1,5 @@
 // Karton yollar ve kayma demirleri: haritadaki rotalardan (evler.js) çıkar, görüntüyü maket.js çizer
-import * as T from 'three'; import {HARITA,DEMIR} from '../harita.js'; import {yol} from '../hesap.js'
+import * as T from 'three'; import {HARITA,DEMIR} from '../harita.js'; import {yol} from '../hesap.js'; import {KAT,T1} from '../kat.js'
 const {hypot,min,max,abs,floor}=Math, kis=(x,a,b)=>max(a,min(b,x)), kar=(a,b,t)=>a+(b-a)*t
 const HUC=8, izgara=new Map(), an=(i,j)=>i*4096+j
 // demir: noktaların içinden geçen eğri, küçük düz parçalara bölünüp uç uca bağlanır
@@ -19,4 +19,4 @@ function olc(y,i,x,z,o){ const a=y.v[i-1],b=y.v[i],ux=b.x-a.x,uz=b.z-a.z,l2=ux*u
 export function yolBul(x,z,y,haric){ const l=izgara.get(an(floor(x/HUC),floor(z/HUC))); if(!l) return null; let son=null,id=-1,d2=0,h=-1e9; for(const [q,i] of l){ if(q===haric||!olc(q,i,x,z,O)||O.h>y) continue; if(q.id===id&&abs(O.h-h)<4?O.d2<d2:O.h>h){ h=O.h; id=q.id; d2=O.d2; son=EN; Object.assign(EN,O) } } return son }
 // Başlangıç yerleri: her rotanın başı
 export const YERLER=ROTA.map(({R,Y})=>({ad:R.ad,x:Y[0].x,y:Y[0].y,z:Y[0].z,yaw:Math.atan2(Y[4].x-Y[0].x,Y[4].z-Y[0].z)}))
-export const BAS=YERLER[0]
+export const BAS=KAT?{ad:'Birinci teras',x:-112,y:T1,z:-236,yaw:0}:YERLER[0] // yüksek ve ferah başlangıç

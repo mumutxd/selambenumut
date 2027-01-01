@@ -2,6 +2,7 @@
 // bu yüzden oyun, çok oyunculu kuklalar ve tekrar filmi aynı 48 sayıyla çalışır. Modeli kuran betik: calisma/akis-oyunu/model/c1/kur.py
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {dokuKucult} from '../kalite.js'
 import {clone} from 'three/addons/utils/SkeletonUtils.js'
 import {TAKIM} from './stil.js'
 import {kaykayYap} from './adam3d.js'
@@ -17,9 +18,9 @@ function olc(glb){ glb.scene.updateMatrixWorld(true); const D0={}; glb.scene.tra
   for(const [t,s] of [['L',1],['R',-1]]){ const u=yon('el'+t,'parmak'+t), n=V(-s*.825,-.423,-.376); n.addScaledVector(u,-n.dot(u)).normalize(); AV[t]=Q().setFromRotationMatrix(new T.Matrix4().makeBasis(u,n,V().crossVectors(u,n))).invert(); KIV[t]=V().crossVectors(u,n) }
   const e=boy('elL','parmakL')*OL; return {glb,D0,L1,L2:boy('baldirL','ayakL')*OL,K1:boy('kolL','onkolL')*OL,K2:boy('onkolL','elL')*OL,BILEK:V(0,(D0.ayakL.p.y-TABAN)*OL,-.10*OL),UZUV,AV,KIV,EB:e,UCU:e*1.15,HR:L1/.665*1.1} }
 // Karakterler: 0 oyunla iner, ötekiler ilk seçildiğinde. Kuran betikler: model/c1/kur.py, model/kr3/kur3.py
-const DOSYA=['./canavar.glb.gz?v=2','./canavar3.glb.gz?v=1','./canavar5.glb.gz?v=2','./canavar6.glb.gz?v=1'], KISI=[olc(await indir(DOSYA[0]))], INEN=[], BEKLE=new Set(), GEN=[0,0,.055,.05], GOVDE=[[.243,.205,.25,.215,.145,0],[.21,.205,.25,.215,.19,.04],[.3,.215,.325,.2,.235,.06],[.235,.235,.3,.24,.2,.05]] /* gövde ölçüleri (göğüs en/derinlik, kalça en/derinlik, uyluk, etek): her modelin kendisinden ölçüldü */ // GEN: geniş giysili karakterde kol gövdeden biraz daha açık durur
+const DOSYA=['./canavar.glb.gz?v=2','./canavar3.glb.gz?v=1','./canavar5.glb.gz?v=2','./canavar6.glb.gz?v=1'], KISI=[olc(await indir(DOSYA[0]).then(g=>{ dokuKucult(g.scene); return g }))], INEN=[], BEKLE=new Set(), GEN=[0,0,.055,.05], GOVDE=[[.243,.205,.25,.215,.145,0],[.21,.205,.25,.215,.19,.04],[.3,.215,.325,.2,.235,.06],[.235,.235,.3,.24,.2,.05]] /* gövde ölçüleri (göğüs en/derinlik, kalça en/derinlik, uyluk, etek): her modelin kendisinden ölçüldü */ // GEN: geniş giysili karakterde kol gövdeden biraz daha açık durur
 export const kisiBek=f=>BEKLE.add(f)
-const kisiAl=n=>INEN[n]??=indir(DOSYA[n]).then(g=>{ KISI[n]=olc(g); for(const f of BEKLE) f(n) }).catch(()=>{ INEN[n]=null })
+const kisiAl=n=>INEN[n]??=indir(DOSYA[n]).then(g=>{ dokuKucult(g.scene); KISI[n]=olc(g); for(const f of BEKLE) f(n) }).catch(()=>{ INEN[n]=null })
 // Tişört eteği ve paça gövdeden bir an geç gelir (yay); tişört uyluğun içine girmez
 const SAL={ust:`{ float w=smoothstep(.12,-.2,position.y)*(1.-smoothstep(.2,.27,abs(position.x))); transformed+=uS*w; }`,alt:`{ float w=smoothstep(-.55,-.88,position.y); transformed+=uP*w*vec3(.8,.2,.8); }`,zincir:`transformed+=uS*.35*smoothstep(.40,.31,position.y);`,
  k1:`{ float ax=abs(position.x); transformed+=uS*1.9*smoothstep(.19,.47,ax)*smoothstep(.24,.30,position.y); transformed+=uP*.7*smoothstep(-.5,-.68,position.y)*smoothstep(-.80,-.72,position.y); }`,
