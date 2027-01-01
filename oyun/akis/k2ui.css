@@ -1,0 +1,68 @@
+/* K2 arayüzü: krem keçe etiket, kalın dikiş, tombul duvar yazısı. Yalnız .paket (K2) altında çalışır. */
+@font-face{font-family:Modak;src:url(yazi/modak.woff);font-display:swap}
+@font-face{font-family:Baloo;src:url(yazi/baloo2.woff);font-weight:400 800;font-display:swap}
+.paket{--krem:#fff1dc;--koyu:#431233;--golge:#6d2140;--dikis:#c98d86;--kirmizi:#d9485f;--sari:#ffd873}
+.paket body{font-family:Baloo,sans-serif;font-weight:600;color:var(--koyu);background:none}
+html.paket{background:#e0a884}
+.paket .yazi{font-family:Baloo,sans-serif;font-weight:800;color:#ffe0a0;-webkit-text-stroke:.13em var(--golge)}
+.paket button{font:700 18px/1.15 Baloo,sans-serif;color:var(--koyu);background:#fff8ec;border:0;border-radius:18px;padding:12px 16px 11px;box-shadow:0 4px 0 #e2b79c;transition:transform .09s,box-shadow .09s,background .15s}
+.paket button:hover{background:var(--sari)}.paket button:active{transform:translateY(3px);box-shadow:0 1px 0 #e2b79c}
+.paket :focus-visible{outline:3px solid var(--kirmizi);outline-offset:3px}
+.paket #muzik,.paket #islem{display:none!important}
+.paket #giris h1{font-family:Modak,Baloo;font-weight:400;font-size:clamp(58px,10vh,104px);line-height:1}
+.paket #giris #yukle{font:700 24px Baloo;color:var(--krem);-webkit-text-stroke:5px var(--golge)}
+.paket #giris #pkSoz{font:700 18px/1.25 Baloo;padding:10px 22px 9px}
+#donUst,#mola{display:none}
+.paket:not(.oyun):not(.bitti):not(.dokun) #donUst{display:block;position:fixed;right:20px;top:20px;z-index:3;background:var(--krem);box-shadow:0 4px 0 var(--golge)}
+/* sürüş */
+.paket.oyun #puan{font-size:clamp(38px,5vw,62px)}.paket.oyun #sure{font-size:clamp(32px,4.4vw,52px)}
+.paket.oyun #oda{font:700 16px Baloo;color:var(--krem);-webkit-text-stroke:4px var(--golge)}.paket.oyun #cubuk{display:none}
+.paket.oyun #oyunMenu{font:700 17px/1 Baloo;padding:13px 19px 12px;background:var(--krem);box-shadow:0 4px 0 var(--golge)}
+.paket #gorev strong{font:800 22px/1.1 Baloo}.paket #gorev small{font:600 17px/1.22 Baloo}
+.paket #kombo{background:var(--krem);color:var(--koyu);box-shadow:0 4px 0 var(--golge);padding:9px 20px 8px;align-items:center}
+.paket #kad{font:700 17px/1.1 Baloo;color:var(--koyu)}.paket #kpu{font:800 27px/1 Baloo;color:var(--kirmizi)!important}.paket #kca{font:800 21px/1 Baloo;color:#2f8f88!important}
+.paket #ufak{font:700 19px/1.25 Baloo;color:var(--krem);-webkit-text-stroke:5px var(--golge);paint-order:stroke fill}
+.paket #kisi{font:700 15px/1.2 Baloo;color:var(--koyu);background:var(--krem);border:0;border-radius:14px;padding:7px 14px 6px;box-shadow:0 3px 0 var(--golge)}
+/* menü: ortada tek kart */
+.paket.oyunmenu #mola{display:flex;position:fixed;inset:0;z-index:6;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));background:#43123366}
+.paket.oyunmenu #oyunMenu,.paket.oyunmenu #gorev,.paket.oyunmenu #kombo{visibility:hidden}
+#molaK,.paket #son>div{position:relative;width:min(430px,100%);max-height:100%;overflow-y:auto;touch-action:pan-y;padding:24px 26px 22px;border-radius:34px 30px 36px 28px;background:var(--krem);color:var(--koyu);box-shadow:0 7px 0 var(--golge),0 20px 40px #31063355;text-align:center;display:flex;flex-direction:column;gap:11px;scrollbar-width:none}
+#molaK::before,.paket #son>div::before{content:"";position:absolute;inset:8px;border:2px dashed var(--dikis);border-radius:27px 23px 29px 21px;pointer-events:none}
+#molaK>*{position:relative;flex:none}
+.paket #mola h2,.paket #son h2{margin:0 0 2px;font:400 clamp(44px,12vw,58px)/1 Modak;color:var(--kirmizi);-webkit-text-stroke:0;transform:rotate(-2deg)}
+.paket #son h2{font:800 clamp(34px,8.5vw,48px)/1 Baloo}
+.paket #mola #ses,.paket #mola #yaris,.paket #mola #ikili{display:block;background:#fff8ec}.paket #mola #ses:hover,.paket #mola #yaris:hover,.paket #mola #ikili:hover{background:var(--sari)}
+.paket .ana,.paket #tekrar{background:var(--kirmizi);color:#fff8ec;font-size:21px;padding:14px 18px 13px;box-shadow:0 5px 0 #96273f}.paket .ana:hover,.paket #tekrar:hover{background:#e65a70}
+#mola .cift{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.paket #mola .ince{background:none;box-shadow:none;padding:6px;font-size:16px;color:#8a4258;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#mola p{margin:2px 0 0;font:600 15px/1.35 Baloo;color:#7a3d55}#mola p b{font-weight:800;color:var(--koyu)}
+.paket #mola [aria-pressed]::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:#2f8f88}.paket #mola [aria-pressed=false]{color:#a0707f}.paket #mola [aria-pressed=false]::before{background:none;box-shadow:inset 0 0 0 3px #c9a097}
+.paket #durum{background:var(--sari);color:var(--koyu);font:700 16px Baloo;border-radius:14px;padding:6px 12px}
+.paket #son{background:#43123366;font-family:Baloo}.paket #son>div{font:600 18px/1.3 Baloo;color:var(--koyu)}.paket #son button{margin:0}.paket #son br{display:none}
+/* dokunmatik: solda parmağın bastığı yerde çıkan kol, sağda tek tuş */
+#kol,#tuslar{position:fixed;bottom:0;display:none;touch-action:none;-webkit-touch-callout:none}
+#kol{left:0;width:48%;height:58%}#tuslar{right:0;width:52%;height:52%}
+.dokun.oyun #kol,.dokun.oyun #tuslar{display:block}.oyunmenu #kol,.oyunmenu #tuslar{display:none!important}
+#kolT{position:absolute;left:max(26px,env(safe-area-inset-left));bottom:max(13dvh,58px);width:126px;height:126px;border-radius:50%;background:#fff1dc88;box-shadow:inset 0 0 0 4px #fff1dcd9,inset 0 0 0 6px #6d214055;transition:opacity .2s;opacity:.8}#kol.tut #kolT{opacity:1}
+#kolU{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff1dc;box-shadow:0 4px 0 #6d2140,inset 0 0 0 5px #fff1dc,inset 0 0 0 7px #c98d86}
+#zip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(13dvh,58px);width:124px;height:124px;border-radius:50%;display:grid;place-items:center;background:#d9485f;color:#fff8ec;font:800 24px/1 Baloo,sans-serif;box-shadow:0 7px 0 #96273f,inset 0 0 0 7px #d9485f,inset 0 0 0 9px #ffb3a8;transition:transform .08s,box-shadow .08s,background .12s}
+#tuslar.tut #zip{transform:translateY(5px);box-shadow:0 2px 0 #96273f,inset 0 0 0 7px #d9485f,inset 0 0 0 9px #ffb3a8}.havada #zip{background:#2f8f88;box-shadow:0 7px 0 #1c5f5d,inset 0 0 0 7px #2f8f88,inset 0 0 0 9px #a6e0d2}
+#dz,#dx{position:absolute;padding:8px 13px 7px;border-radius:15px;background:#fff1dc;color:#431233;font:800 16px/1 Baloo,sans-serif;box-shadow:0 3px 0 #6d2140;opacity:0;transform:scale(.7);transition:opacity .12s,transform .16s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.havada #dz,.havada #dx,#tuslar.tut #dz,#tuslar.tut #dx{opacity:1;transform:none}
+#dz{right:max(158px,calc(env(safe-area-inset-right) + 158px));bottom:calc(max(13dvh,58px) + 45px)}#dx{right:max(36px,calc(env(safe-area-inset-right) + 36px));bottom:calc(max(13dvh,58px) + 138px)}
+.paket.dokun #kombo{bottom:auto;top:max(194px,calc(env(safe-area-inset-top) + 186px))}.paket.dokun #ufak{top:max(250px,calc(env(safe-area-inset-top) + 242px))}.paket.dokun.oyun #kisi{top:auto;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));font-size:13px;padding:5px 12px 4px;white-space:nowrap}
+@media(max-width:700px){.paket #gorev strong{font-size:18px}.paket #gorev small{font-size:15px}.paket .oyun #ust #puan{font-size:38px}#molaK{padding:22px 22px 18px;gap:9px}}
+@media(max-height:500px){#kolT,#zip{bottom:max(34px,env(safe-area-inset-bottom))}#zip{width:112px;height:112px}#dz{bottom:74px}#dx{bottom:154px}.paket.dokun #kombo{top:auto;bottom:22px}#molaK{width:min(620px,100%);padding:16px 24px;gap:7px}.paket #mola h2{font-size:34px}.paket button{padding:8px 14px 7px}#mola p{font-size:14px}.paket #giris h1{font-size:50px}}
+@media(prefers-reduced-motion:reduce){#dz,#dx,#zip,.paket button{transition:none}}
+/* klip ekranı */
+#molaMuzik{display:none}.klipli #molaMuzik{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#klip{position:fixed;z-index:3;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:356px;height:200px;border-radius:18px;overflow:hidden;background:#1d0a18;box-shadow:0 0 0 6px #fff1dc,0 5px 0 6px #6d2140;transform-origin:100% 100%}#klip iframe{display:block;width:100%;height:100%;border:0}
+html:not(.klipli) #klip,html:not(.oyun) #klip{visibility:hidden}.oyunmenu #klip{z-index:7}
+.klipTv #klip{left:0;top:0;right:auto;bottom:auto;width:854px;height:480px;transform-origin:0 0;z-index:-1;border-radius:0;box-shadow:none}
+.dokun:not(.klipTv) #klip{bottom:auto;top:max(196px,calc(env(safe-area-inset-top) + 188px));right:max(16px,env(safe-area-inset-right));transform:scale(.48);transform-origin:100% 0}.dokun.klipli:not(.klipTv) #kombo{top:max(312px,calc(env(safe-area-inset-top) + 304px))}
+.dokun.oyunmenu:not(.klipTv) #klip{top:max(18px,env(safe-area-inset-top));right:calc(50% - 86px)}
+@media(max-height:500px){.dokun:not(.klipTv) #klip{top:max(72px,calc(env(safe-area-inset-top) + 66px))}}
+/* hoparlör */
+#sesTus{display:none}.paket #sesTus{display:grid;place-items:center;position:fixed;z-index:5;width:46px;height:45px;padding:0;border-radius:16px;background:var(--krem);box-shadow:0 4px 0 var(--golge);top:20px;right:158px}
+.paket.dokun:not(.oyun) #sesTus{right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}.paket.oyun #sesTus{top:max(12px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 92px)}.paket.oyunmenu #sesTus,.paket.bitti #sesTus{display:none}
+#sesTus .kapali,#sesTus[aria-pressed=false] .acik{display:none}#sesTus[aria-pressed=false] .kapali{display:inline}#sesTus[aria-pressed=false]{color:#a0707f}
