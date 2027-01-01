@@ -11,9 +11,10 @@ float cz(float v,float w){ float a=fwidth(v)+1e-4; return 1.-smoothstep(w-a,w+a,
 export const OYU={value:new T.Vector3(0,-99,0)}
 // desen: 'alb' rengini değiştiren GLSL; vP dünya konumu, vU doku konumu
 export function cel({renk='#fff',map=null,desen='',ek='',ozn='',cift=0,ad='',saydam=0,golge=1,kendi=0,parlak=0,koseRenk=false,egil=0,dok=null}={}){
- desen=desen.replace(/vec3\((\.?\d*\.?\d*),(\.?\d*\.?\d*),(\.?\d*\.?\d*)\)/g,(_,a,b,c)=>'vec3('+[a,b,c].map(v=>Math.pow(+v,2.2).toFixed(4)).join()+')') // desende yazan renkler ekran rengidir
+ const sab=[]; // renkler (ekran rengi) ve @sayı@ ile işaretli ölçüler gölgelendiriciye ayrı gönderilir: aynı desenin her rengi için yeni program derlenmez
+ desen=desen.replace(/vec3\((\.?\d*\.?\d*),(\.?\d*\.?\d*),(\.?\d*\.?\d*)\)|@(-?[\d.]+)@/g,(_,a,b,c,n)=>{ sab.push(n!==undefined?new T.Vector3(+n,0,0):new T.Vector3(...[a,b,c].map(v=>Math.pow(+v,2.2)))); return `uSab[${sab.length-1}]${n!==undefined?'.x':''}` })
  const m=new T.MeshLambertMaterial({color:renk,map,side:cift?T.DoubleSide:T.FrontSide,vertexColors:koseRenk,name:ad}); if(saydam){ m.transparent=true; m.opacity=saydam; m.depthWrite=false }
- m.onBeforeCompile=s=>{ if(K2){ s.uniforms.uIH=IH; s.uniforms.uIT=IT } if(dok) Object.assign(s.uniforms,dok)
+ m.onBeforeCompile=s=>{ if(K2){ s.uniforms.uIH=IH; s.uniforms.uIT=IT } if(dok) Object.assign(s.uniforms,dok); if(sab.length) s.uniforms.uSab={value:sab}
   if(egil){ s.uniforms.uOyu=OYU; s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform vec3 uOyu;').replace('#include <begin_vertex>',`#include <begin_vertex>
    { mat4 MM=modelMatrix;
    #ifdef USE_INSTANCING
@@ -26,7 +27,7 @@ export function cel({renk='#fff',map=null,desen='',ek='',ozn='',cift=0,ad='',say
    dp=instanceMatrix*dp;
    #endif
    vP=(modelMatrix*dp).xyz; ${ozn?ozn[1]:''} ${desen.includes('vU')?'vU=uv;':'vU=vec2(0.);'}`)
-  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vP; varying vec2 vU; ${K2?'uniform sampler2D uIH,uIT;':''} ${ozn?ozn[2]:''}\n${LAV}\n${ek}`).replace('#include <map_fragment>',`${egil?'{ float kd=length(vViewPosition); if(kd<6.5&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>(kd-3.5)/3.) discard; }':''}
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vP; varying vec2 vU; ${K2?'uniform sampler2D uIH,uIT;':''} ${sab.length?`uniform vec3 uSab[${sab.length}];`:''} ${ozn?ozn[2]:''}\n${LAV}\n${ek}`).replace('#include <map_fragment>',`${egil?'{ float kd=length(vViewPosition); if(kd<6.5&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))>(kd-3.5)/3.) discard; }':''}
   #ifdef USE_MAP
    vec4 mt=texture2D(map,vMapUv,${ad==='canavar'?'0.':'-.6'}); diffuseColor*=mt; { float l=dot(diffuseColor.rgb,vec3(.3,.59,.11)); diffuseColor.rgb=pow(max(mix(vec3(l),diffuseColor.rgb,1.22),0.),vec3(.82)); }
   #endif`).replace('#include <opaque_fragment>',`
