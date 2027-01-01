@@ -2,19 +2,19 @@
 // Herkes kendi pozunu saniyede birkaç kez sunucuya yazar, ötekilerinkini tek bir akıştan dinler; çarpışma yok, herkes kendi oyununu oynar.
 // Sunucu Firebase Realtime Database: yalnız fetch ve EventSource kullanılır, ek kütüphane yok. Adres ag-ayar.js'de; boşsa hiçbir şey yapılmaz.
 import * as T from 'three'
-import {adamYap} from './oyuncak.js'
+import {adamYap} from './oyuncak.js?v=13'
 import {kodla,coz,KOD} from './stil.js'
 import {kanatYap} from './kanat.js'
 import {AG} from './ag-ayar.js'
 const yerel=/^(127\.0\.0\.1|localhost)$/.test(location.hostname), KOK=((yerel&&new URLSearchParams(location.search).get('ag'))||AG).replace(/\/$/,''), YOL=KOK+'/akis/o'
-const N=46+KOD, ACI=[7,8,9,10,43,44], GEC=180, kar=(a,b,k)=>a+(b-a)*k, aci=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
+const DUNYA=4, N=46+KOD, ACI=[7,8,9,10,43,44], GEC=180, kar=(a,b,k)=>a+(b-a)*k, aci=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
 export function agKur({A,Z,D,dag,KAR,sahne,yer}){
   const bos=()=>{}; if(!KOK) return Object.assign(bos,{say:()=>0})
   const ben=Math.random().toString(36).slice(2,10), oteki=new Map(), kukla=[], EN=matchMedia('(pointer:coarse)').matches?3:5, kisi=document.getElementById('kisi')
   let es=null, ofs=null, enT=0, sonG=0, sonS='', yolda=false, yazili=false, kur=0
   // ---- gönder
   const topla=()=>{ const k=A.kok, r=k.rotation, p=k.position, th=A.tahta, q=th.quaternion, ky=A.kay, d=Z.ayakD
-    const v=[3,(A.cepli()?16:0)|(D.uc?32:0),D.yzN|0,D.ucS||0,p.x,p.y,p.z,r.x,r.y,r.z,A.ic.rotation.x,A.ic.position.y,
+    const v=[DUNYA,(A.cepli()?16:0)|(D.uc?32:0),D.yzN|0,D.ucS||0,p.x,p.y,p.z,r.x,r.y,r.z,A.ic.rotation.x,A.ic.position.y,
       ...Z.kalca.toArray(),...Z.ayaklar[0].toArray(),...Z.ayaklar[1].toArray(),...Z.eller[0].toArray(),...Z.eller[1].toArray(),Z.don,Z.egil,Z.yat,Z.bas,Z.basX,Z.basZ,d?d[0]:-1.35,d?d[1]:-1.35,Z.ayakE||0,
       th.position.x,th.position.y,th.position.z,q.x,q.y,q.z,q.w,ky.rotation.x,ky.rotation.z,ky.position.y,...kodla(KAR)] // son sayılar: karakterin görünüşü
     return v.map((x,i)=>i<3||i>45?x:Math.round(x*100)).join(',') }
@@ -42,9 +42,9 @@ export function agKur({A,Z,D,dag,KAR,sahne,yer}){
     const h=yer(V[4],V[6],V[5]+.6), s=Math.max(.35,1-(V[5]-h)*.07); m.golge.position.set(V[4],h+.04,V[6]); m.golge.scale.setScalar(s); m.golge.visible=V[5]-h<14 }
   let sonSay=-1
   const adim=t=>{ const now=performance.now(), oyun=D.mod==='oyun'&&!document.hidden; if(oyun){ baglan(); yaz(now) } else cik()
-    const sn=ofs!=null?Date.now()+ofs:enT, w=3, gor=[]; for(const o of oteki.values()){ const yas=sn-o.t; if(yas>45000&&!o.sil){ o.sil=1; sil(o.id) } const v=o.l[o.l.length-1].v; if(!oyun||yas>6000||v[0]!==w){ birak(o); continue } o.u=(v[4]-D.x)**2+(v[6]-D.z)**2; gor.push(o) }
+    const sn=ofs!=null?Date.now()+ofs:enT, w=DUNYA, gor=[]; for(const o of oteki.values()){ const yas=sn-o.t; if(yas>45000&&!o.sil){ o.sil=1; sil(o.id) } const v=o.l[o.l.length-1].v; if(!oyun||yas>6000||v[0]!==w){ birak(o); continue } o.u=(v[4]-D.x)**2+(v[6]-D.z)**2; gor.push(o) }
     gor.sort((a,b)=>a.u-b.u); for(const o of gor.slice(EN)) birak(o)
     for(const o of gor.slice(0,EN)){ if(!o.k){ let k=kukla.find(k=>!k.o); if(!k){ if(now-kur<400) continue; kur=now; kukla.push(k=kuklaYap()) } k.o=o; o.k=k; k.a.kok.visible=true } oynat(o.k,o,now,t) }
-    if(gor.length!==sonSay&&kisi){ sonSay=gor.length; kisi.textContent=sonSay?`Evde seninle ${sonSay+1} kişi kayıyor`:''; kisi.classList.toggle('var',!!sonSay) } }
+    if(gor.length!==sonSay&&kisi){ sonSay=gor.length; kisi.textContent=sonSay?`Evde ${sonSay+1} kişi kayıyorsunuz`:''; kisi.classList.toggle('var',!!sonSay) } }
   return Object.assign(adim,{say:()=>[...oteki.values()].filter(o=>o.k).length,ben,oteki})
 }

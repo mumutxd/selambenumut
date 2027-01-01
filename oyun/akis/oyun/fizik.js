@@ -1,17 +1,17 @@
 // Katı dünya: görünen modellerin üçgenlerinden çıkarılmış sütunlar. Her yarım birimlik karede [alt, üst] dolu aralıklar durur; gördüğün neyse çarptığın odur.
 // Eşya değişince yeniden üretilir: calisma/akis-oyunu/model/isik/kati.txt (oyna.html?kati=1). Rampa, çukur ve kavisli yüzeyler burada yok; onların yüksekliği formülden gelir.
-import * as T from 'three'; import {H,KIVRIM} from './arazi.js'; import {YOL} from './yollar.js'
+import * as T from 'three'; import {H,KIVRIM,kot} from './arazi.js'; import {YOL} from './yollar.js'
 const {min,max,floor,ceil,abs,hypot,round}=Math
-export const HUC=.5, X0=-242, Z0=-172, NX=1248, NZ=688, YT=-16, YK=.02
+export const HUC=.5, X0=-322, Z0=-262, NX=1288, NZ=1088, YT=-16, YK=.02
 let bas=null, ara=null
 export const hazir=()=>!!bas
 // ---- Üretim: üçgenleri karelere böler
 export function pisir(kok){ const S=new Map(), v=[new T.Vector3(),new T.Vector3(),new T.Vector3()]; kok.updateMatrixWorld(true)
   const koy=(i,j,a,b)=>{ const k=j*NX+i; let l=S.get(k); if(!l) S.set(k,l=[]); for(const q of l) if(a<=q[1]+.3&&b>=q[0]-.3){ q[0]=min(q[0],a); q[1]=max(q[1],b); return } l.push([a,b]) }
   const kes=(P,e,c,s)=>{ const o=[]; for(let i=0;i<P.length;i++){ const a=P[i],b=P[(i+1)%P.length],u=(a[e]-c)*s,w=(b[e]-c)*s; if(u>=0) o.push(a); if(u>=0!==w>=0){ const t=u/(u-w); o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]) } } return o }
-  let n=0; kok.traverse(o=>{ if(!o.isMesh||o.userData.golge||o.userData.cam||o.material.colorWrite===false||/^(tavan|su|akan|ray)$/.test(o.material.name)||o.material.isShaderMaterial) return; for(let p=o;p;p=p.parent) if(!p.visible) return
+  let n=0; kok.traverse(o=>{ if(!o.isMesh||o.userData.golge||o.userData.cam||o.material.colorWrite===false||/^(tavan|su|akan|ray|zemin)$/.test(o.material.name)||o.material.isShaderMaterial) return; for(let p=o;p&&!o.userData.kati;p=p.parent) if(!p.visible) return
     const g=o.geometry,p=g.attributes.position,ix=g.index,N=ix?ix.count:p.count; for(let t=0;t<N;t+=3){ for(let k=0;k<3;k++) v[k].fromBufferAttribute(p,ix?ix.getX(t+k):t+k).applyMatrix4(o.matrixWorld)
-      const [a,b,c]=v, x0=min(a.x,b.x,c.x),x1=max(a.x,b.x,c.x),z0=min(a.z,b.z,c.z),z1=max(a.z,b.z,c.z); if(max(a.y,b.y,c.y)>79&&x1-x0>200) continue; n++
+      const [a,b,c]=v, x0=min(a.x,b.x,c.x),x1=max(a.x,b.x,c.x),z0=min(a.z,b.z,c.z),z1=max(a.z,b.z,c.z); n++
       const P=[[a.x,a.y,a.z],[b.x,b.y,b.z],[c.x,c.y,c.z]]; for(let i=max(0,floor((x0-X0)/HUC));i<=min(NX-1,floor((x1-X0)/HUC));i++){ const xa=X0+i*HUC; let Q=kes(P,0,xa,1); if(Q.length>2) Q=kes(Q,0,xa+HUC,-1); if(Q.length<3) continue
         for(let j=max(0,floor((z0-Z0)/HUC));j<=min(NZ-1,floor((z1-Z0)/HUC));j++){ const za=Z0+j*HUC; let R=kes(Q,2,za,1); if(R.length>2) R=kes(R,2,za+HUC,-1); if(R.length<3) continue; let ya=1e9,yb=-1e9; for(const r of R){ ya=min(ya,r[1]); yb=max(yb,r[1]) } koy(i,j,ya,yb) } } } })
   // formüllü yüzeylerin kendi kabuğunu sil
