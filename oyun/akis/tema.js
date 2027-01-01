@@ -1,5 +1,5 @@
 // Sert sokak görünümü: düz temiz renk, keskin kenarlı nane gölge, aydınlık gündüz. Bütün dünya bu tek boyayı kullanır.
-import * as T from 'three'
+import * as T from 'three'; import {AZ} from './kalite.js'
 export const TEMA=true, GUNES=new T.Vector3(-.46,1,.52).normalize(), GUC=3
 export const K2=typeof location!=='undefined'&&!/[?&]eski\b/.test(location.search)
 const bir4=new T.DataTexture(new Uint8Array([150,110,95,255]),1,1); bir4.needsUpdate=true; const sif=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1); sif.needsUpdate=true
@@ -40,7 +40,11 @@ export function cel({renk='#fff',map=null,desen='',ek='',ozn='',cift=0,ad='',say
    #include <opaque_fragment>`) }
  m.customProgramCacheKey=()=>(K2?'k2':'')+'cel'+desen+ek+(ozn?ozn.join():'')+golge+kendi+parlak+egil+(map?(ad==='canavar'):''); return m }
 // K2: yumuşak iç ışık. Pencereden yatık giren güneş, sıcak yansıma, ıslak yüzeyde pencere parıltısı.
-const YUMUSAK=`{ vec3 V=normalize(vViewPosition), L=directionalLights[0].direction, N=normal; float nl0=max(dot(normal,L),0.), sh=clamp(gn/max(nl0,.10),0.,1.);
+const YUMUSAK=AZ?`{ vec3 V=normalize(vViewPosition), L=directionalLights[0].direction, N=normal; float nl0=max(dot(N,L),0.), sh=clamp(gn/max(nl0,.10),0.,1.); vec3 wN=wn; float pen=1.; if(vP.z<1.5&&vP.y<77.5){ vec2 w=vec2(vP.x+.62*vP.z,vP.y-.50*vP.z); float yu=.6+.030*abs(vP.z); vec2 k=abs(vec2(mod(w.x+20.,86.)-43.,w.y-40.))-vec2(23.,25.); float p=1.-smoothstep(-yu,yu,max(k.x,k.y)); pen=mix(.20,1.,p); }
+ float nl=max((dot(N,L)+.22)/1.22,0.); vec2 hu=(vP.xz+vec2(320.,260.))/vec2(640.,540.); vec4 ih=texture2D(uIH,vec2(hu.x,1.-hu.y)); float yk=vP.y-texture2D(uIT,hu).r, dis=step(1.5,vP.z), yy=smoothstep(0.,15.,yk); ao*=mix(max(ih.a,.72*step(abs(wN.y),.35)*(1.-dis)),1.,yy);
+ vec3 gunesR=mix(vec3(1.62,1.20,.72),vec3(1.32,1.16,.86),dis), usti=mix(vec3(.82,.70,.62),vec3(.80,.88,.95),dis), alti=mix(vec3(.74,.50,.38),vec3(.58,.62,.42),dis); alti=mix(alti,ih.rgb*1.25+.06,.65*(1.-yy*.7)); usti=mix(usti,usti*(.72+ih.rgb*.8),.5*(1.-yy));
+ vec3 c=alb*(gunesR*nl*sh*pen*mix(.7,1.,ao)+mix(alti,usti,wN.y*.5+.5)*ao*mix(.80,.74,dis)); float yn=1.-abs(dot(N,V)); c+=alb*sqrt(alb)*sss*vec3(.42,.20,.16)*yn*mix(.5,1.,ao)+vec3(.72,.60,.54)*(.045+.9*yn*yn*yn*yn*yn)*isl*mix(.4,1.,ao);
+ outgoingLight=c/(1.+max(c-.72,0.)*.55); }`:`{ vec3 V=normalize(vViewPosition), L=directionalLights[0].direction, N=normal; float nl0=max(dot(normal,L),0.), sh=clamp(gn/max(nl0,.10),0.,1.);
  if(kb!=0.){ vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),r1=cross(py,N),r2=cross(N,px); float d=dot(px,r1); vec3 g=sign(d)*(dFdx(kb)*r1+dFdy(kb)*r2); N=normalize(max(abs(d),1e-6)*N-g); }
  vec3 wN=inverseTransformDirection(N,viewMatrix); float pen=1.; if(vP.z<1.5&&vP.y<77.5){ vec2 w=vec2(vP.x+.62*vP.z,vP.y-.50*vP.z); float yu=.6+.030*abs(vP.z); vec2 k=abs(vec2(mod(w.x+20.,86.)-43.,w.y-40.))-vec2(23.,25.); float p=1.-smoothstep(-yu,yu,max(k.x,k.y)); p*=smoothstep(.0,yu,abs(mod(w.x+20.,86.)-43.)-.9)*.35+.65; pen=mix(.20,1.,p); }
  float nl=max((dot(N,L)+.22)/1.22,0.); vec2 hu=(vP.xz+wN.xz*3.5*step(abs(wN.y),.5)+vec2(320.,260.))/vec2(640.,540.); vec4 ih=texture2D(uIH,vec2(hu.x,1.-hu.y)); float yk=vP.y-texture2D(uIT,hu).r, dis=step(1.5,vP.z), yy=smoothstep(0.,15.,yk); ao*=mix(max(ih.a,.72*step(abs(wN.y),.35)*(1.-dis)),1.,yy);
