@@ -11,7 +11,7 @@ const OYUNLAR=[
    bilgi:{Motor:'Unity',Platform:'Mobil',Rolüm:'Kod ve oyun tasarımı'}},
   {ad:'Akış',gorsel:'assets/oyunlar/akis.webp',alt:'Akış oyununun kapağı: mor tüylü bir canavarın kocaman ağzından kaykaylarıyla fırlayan dört küçük canavar',renk:'#23edff',ekran:'akis',
    not:'Kaykaycı canavarların evinde geçen bir kaykay oyunu. Dört karakterden birini paketinden çıkar, salondan bahçeye kadar kay. Evde 12 görev var, televizyonda çalan şarkının klibi dönüyor. Aynı anda açan herkes aynı evde kayar.',
-   oyna:'oyun/akis/index.html?v=17',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
+   oyna:'oyun/akis/index.html?v=18',bilgi:{Motor:'three.js',Platform:'Tarayıcı, indirmeden'}},
 ]
 const BOS=1, M='#1d0120', $=s=>document.querySelector(s), masa=$('#masa'), kitap=$('.kitap'), etiket=$('.etiketler'), oklar=$('.oklar')
 const SAYFA=[...OYUNLAR,...Array.from({length:BOS},(_,i)=>({ad:'Yeni oyun',bos:i+1,renk:['#bd9dff','#23edff'][i%2]}))], N=SAYFA.length
